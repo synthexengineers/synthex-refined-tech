@@ -1,0 +1,26 @@
+{
+  "id": "SRT-CRD-01",
+  "slug": "metric-card",
+  "name": "Tarjeta Métrica Bento",
+  "category": "data-display",
+  "description": "Contenedor bento para KPIs, facturación o contabilidad con valor numérico grande, etiqueta y tendencia.",
+  "frameworks": {
+    "html": {
+      "available": true,
+      "snippet": "<div class=\"p-4 rounded-xl bg-[#1E1E1E] border border-[#2A2A2A] flex flex-col gap-1 w-56 font-sans\">\n  <span class=\"text-[10px] text-[#8E8E93] uppercase font-mono tracking-wider\">Facturación 3T</span>\n  <span class=\"text-2xl font-bold text-white font-mono\">14.850 €</span>\n  <span class=\"text-[11px] text-[#E0F9B5] font-mono\">↑ +12.4% vs anterior</span>\n</div>"
+    },
+    "angular": {
+      "available": true,
+      "selector": "st-metric-card",
+      "import": "import { MetricCardComponent } from '@synthex/refined-tech/angular';",
+      "snippet": "<st-metric-card label=\"Facturación 3T\" value=\"14.850 €\" trend=\"+12.4% vs anterior\"></st-metric-card>"
+    },
+    "react": {
+      "available": true,
+      "component": "MetricCard",
+      "import": "import { MetricCard } from '@synthex/refined-tech/react';",
+      "snippet": "<MetricCard label=\"Facturación 3T\" value=\"14.850 €\" trend=\"+12.4% vs anterior\" />"
+    }
+  },
+  "ai_prompt_tag": "[SynthexComponent: metric-card | Angular: <st-metric-card> | React: <MetricCard> | Style: Bento Card #1E1E1E / Border #2A2A2A / White Large Figure / Pistachio Trend]"
+}

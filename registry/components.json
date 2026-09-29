@@ -1,0 +1,451 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SynthexComponentRegistry",
+  "description": "Catálogo canónico de componentes Synthex Refined Tech con identificadores cruzados por framework y estado de disponibilidad",
+  "version": "1.2.0",
+  "updated_at": "2026-09-29",
+  "components": [
+    {
+      "id": "SRT-BDG-01",
+      "slug": "badge-status",
+      "name": "Badge de Estado Técnico",
+      "category": "feedback",
+      "description": "Etiqueta técnica sobria para condiciones operativas (sellado, verificado, en cola) con tipografía monospaced y alto contraste.",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-badge-status",
+          "import": "import { BadgeStatusComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-badge-status label=\"Ledger Sellado\" status=\"success\"></st-badge-status>"
+        },
+        "react": {
+          "available": true,
+          "component": "BadgeStatus",
+          "import": "import { BadgeStatus } from '@synthex/refined-tech/react';",
+          "snippet": "<BadgeStatus label=\"Ledger Sellado\" status=\"success\" />"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<span class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-[#1E1E1E] text-[#E0F9B5] border border-[#2A2A2A]\">\n  <span class=\"w-1.5 h-1.5 rounded-full bg-[#E0F9B5]\"></span>\n  Ledger Sellado\n</span>"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: badge-status | Angular: <st-badge-status> | React: <BadgeStatus> | Style: Dark Container #1E1E1E / Static Pistachio Dot #E0F9B5 / Mono Font]"
+    },
+    {
+      "id": "SRT-CRD-02",
+      "slug": "bento-grid-card",
+      "name": "Tarjeta Bento de Ingeniería",
+      "category": "cards",
+      "description": "Contenedor bento modular extraído de la web corporativa, con micro-borde de 1px, acento pistacho y diseño técnico sobrio.",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-bento-card",
+          "import": "import { BentoCardComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-bento-card title=\"Ciberseguridad\" description=\"Encadenamiento SHA-256 e inmutabilidad\"></st-bento-card>"
+        },
+        "react": {
+          "available": true,
+          "component": "BentoGridCard",
+          "import": "import { BentoGridCard } from '@synthex/refined-tech/react';",
+          "snippet": "<BentoGridCard title=\"Ciberseguridad\" description=\"Encadenamiento SHA-256 e inmutabilidad\" />"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<div class=\"p-5 rounded-2xl bg-[#1A1A1A] border border-[#2A2A2A] hover:border-[#E0F9B5]/40 transition-all flex flex-col gap-2 w-64 font-sans\">\n  <div class=\"w-7 h-7 rounded-lg bg-[#E0F9B5]/10 border border-[#E0F9B5]/20 flex items-center justify-center text-[#E0F9B5]\">\n    <svg class=\"w-4 h-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z\"/></svg>\n  </div>\n  <h4 class=\"text-xs font-semibold text-white\">Ciberseguridad y Criptografía</h4>\n  <p class=\"text-[11px] text-[#8E8E93] leading-relaxed\">Encadenamiento SHA-256 e inmutabilidad garantizada.</p>\n</div>"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: bento-grid-card | Angular: <st-bento-card> | React: <BentoGridCard> | Style: Bento Card #1A1A1A / Border #2A2A2A / Pistachio Icon Box]"
+    },
+    {
+      "id": "SRT-BTN-03",
+      "slug": "button-outline",
+      "name": "Botón Contorno Técnico",
+      "category": "actions",
+      "description": "Botón de contorno transparente con micro-borde Verde Pistacho (#E0F9B5) y texto Pistacho sobre fondo oscuro.",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-button-outline",
+          "import": "import { ButtonOutlineComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-button-outline (onClick)=\"handleExport()\">Exportar Ledger</st-button-outline>"
+        },
+        "react": {
+          "available": true,
+          "component": "ButtonOutline",
+          "import": "import { ButtonOutline } from '@synthex/refined-tech/react';",
+          "snippet": "<ButtonOutline />"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<button class=\"bg-transparent text-[#E0F9B5] border border-[#E0F9B5]/70 hover:bg-[#E0F9B5]/10 hover:border-[#E0F9B5] px-4 py-2 rounded-md font-medium text-xs transition-colors shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer font-sans\">\n  Exportar Ledger\n</button>"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: button-outline | Angular: <st-button-outline> | Style: Transparent / Pistachio Border #E0F9B5]"
+    },
+    {
+      "id": "SRT-BTN-01",
+      "slug": "button-primary",
+      "name": "Botón Primario Pistacho",
+      "category": "actions",
+      "description": "Botón de acción principal con fondo Verde Pistacho (#E0F9B5), texto Negro Carbón (#111111) y micro-transición suave.",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-button-primary",
+          "import": "import { ButtonPrimaryComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-button-primary (onClick)=\"handleSubmit()\">Confirmar Acción</st-button-primary>"
+        },
+        "react": {
+          "available": true,
+          "component": "ButtonPrimary",
+          "import": "import { ButtonPrimary } from '@synthex/refined-tech/react';",
+          "snippet": "<ButtonPrimary onClick={handleSubmit}>Confirmar Acción</ButtonPrimary>"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<button class=\"bg-[#E0F9B5] text-[#111111] hover:bg-[#CCF586] px-4 py-2 rounded-md font-medium text-xs transition-colors shadow-sm active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer\">\n  Confirmar Acción\n</button>"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: button-primary | Angular: <st-button-primary> | React: <ButtonPrimary> | Style: Pistachio #E0F9B5 / Charcoal #111111]"
+    },
+    {
+      "id": "SRT-BTN-02",
+      "slug": "button-secondary",
+      "name": "Botón Secundario Pizarra",
+      "category": "actions",
+      "description": "Botón de acción secundaria con fondo Gris Pizarra (#1E1E1E), micro-borde (#2A2A2A) y texto blanco.",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-button-secondary",
+          "import": "import { ButtonSecondaryComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-button-secondary (onClick)=\"handleCancel()\">Cancelar</st-button-secondary>"
+        },
+        "react": {
+          "available": true,
+          "component": "ButtonSecondary",
+          "import": "import { ButtonSecondary } from '@synthex/refined-tech/react';",
+          "snippet": "<ButtonSecondary />"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<button class=\"bg-[#1E1E1E] text-white border border-[#2A2A2A] hover:bg-[#2A2A2A] hover:border-[#3A3A3A] px-4 py-2 rounded-md font-medium text-xs transition-colors shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer font-sans\">\n  Cancelar\n</button>"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: button-secondary | Angular: <st-button-secondary> | Style: Slate #1E1E1E / Border #2A2A2A]"
+    },
+    {
+      "id": "SRT-CMD-01",
+      "slug": "command-k-trigger",
+      "name": "Disparador Command K",
+      "category": "navigation",
+      "description": "Botón de cabecera con atajo de teclado integrado (Ctrl+K) para invocar la paleta de comandos de búsqueda semántica.",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-command-k-trigger",
+          "import": "import { CommandKTriggerComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-command-k-trigger (onOpen)=\"openPalette()\"></st-command-k-trigger>"
+        },
+        "react": {
+          "available": true,
+          "component": "CommandKTrigger",
+          "import": "import { CommandKTrigger } from '@synthex/refined-tech/react';",
+          "snippet": "<CommandKTrigger onOpen={openPalette} />"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<button class=\"flex items-center justify-between gap-3 bg-[#1E1E1E] text-[#8E8E93] border border-[#2A2A2A] px-3 py-1.5 rounded-md text-xs hover:border-[#E0F9B5]/40 transition-colors w-48 cursor-pointer\">\n  <span class=\"flex items-center gap-1.5\">\n    <svg class=\"w-3.5 h-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z\"/></svg>\n    <span>Buscar o ejecutar...</span>\n  </span>\n  <kbd class=\"bg-[#111111] border border-[#2A2A2A] text-[10px] px-1.5 py-0.5 rounded text-white font-mono\">Ctrl K</kbd>\n</button>"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: command-k-trigger | Angular: <st-command-k-trigger> | React: <CommandKTrigger> | Style: Slate Container #1E1E1E / Muted Text / Keyboard Badge]"
+    },
+    {
+      "id": "SRT-GSAP-FBT01",
+      "slug": "gsap-footer-bounce",
+      "name": "Rebote Elástico de Footer GSAP",
+      "category": "animations",
+      "description": "Animación cinemática oficial de Synthex para curvas SVG de fondo con interpolación elástica (elastic.out) en scroll o disparador.",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-footer-bounce",
+          "import": "import { FooterBounceComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-footer-bounce [color]=\"'#E0F9B5'\"></st-footer-bounce>"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<div class=\"w-full h-16 bg-[#111111] border border-[#2A2A2A] rounded-xl overflow-hidden flex items-center justify-center cursor-pointer relative\">\n  <svg class=\"w-full h-12\" viewBox=\"0 0 1440 320\" preserveAspectRatio=\"none\">\n    <path fill=\"#E0F9B5\" d=\"M 0,160 Q 720,160 1440,160 L 1440,320 L 0,320 Z\"></path>\n  </svg>\n  <span class=\"absolute text-xs font-mono text-[#111111] font-bold\">\n    Rebote Elástico GSAP\n  </span>\n</div>"
+        },
+        "react": {
+          "available": true,
+          "component": "FooterBounce",
+          "import": "import { FooterBounce } from '@synthex/refined-tech/react';",
+          "snippet": "<FooterBounce />"
+        }
+      },
+      "ai_prompt_tag": "[SynthexAnimation: gsap-footer-bounce | Angular: <st-footer-bounce> | GSAP Elastic Curve M 0,160 Q 720,160 | Ease: elastic.out(1.8, 0.22)]"
+    },
+    {
+      "id": "SRT-GSAP-MAG01",
+      "slug": "gsap-magnetic-button",
+      "name": "Botón con Atracción Magnética GSAP",
+      "category": "animations",
+      "description": "Componente interactivo con atracción magnética del cursor mediante interpolación suave GSAP quickTo.",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-magnetic-button",
+          "import": "import { MagneticButtonComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-magnetic-button [strength]=\"0.35\" (onClick)=\"handleClick()\">Imán GSAP</st-magnetic-button>"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<button class=\"js-mag-btn px-4 py-2.5 rounded-lg bg-[#1E1E1E] text-white border border-[#2A2A2A] text-sm font-medium hover:border-[#E0F9B5] transition-colors cursor-pointer select-none inline-flex items-center gap-2\">\n  <span class=\"w-2 h-2 rounded-full bg-[#E0F9B5]\"></span>\n  <span>Imán GSAP</span>\n</button>"
+        },
+        "react": {
+          "available": true,
+          "component": "MagneticButton",
+          "import": "import { MagneticButton } from '@synthex/refined-tech/react';",
+          "snippet": "<MagneticButton />"
+        }
+      },
+      "ai_prompt_tag": "[SynthexAnimation: gsap-magnetic-button | Angular: <st-magnetic-button> | GSAP quickTo | Strength: 0.35]"
+    },
+    {
+      "id": "SRT-GSAP-PRE01",
+      "slug": "gsap-preloader",
+      "name": "Preload Metamorfosis Geométrica GSAP",
+      "category": "animations",
+      "description": "Animación cinemática oficial de Synthex con metamorfosis progresiva de polígonos elementales (triángulos, rectángulos, círculos, cuadrados y rombos) hacia el logotipo oficial Synthex mediante GSAP MorphSVGPlugin.",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-preloader",
+          "import": "import { PreloaderComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-preloader (onFinish)=\"handleLoaded()\"></st-preloader>"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<!-- Preloader Cinemático Oficial Synthex (Metamorfosis Geométrica con MorphSVG) -->\n<div class=\"p-6 bg-[#111111] border border-[#2A2A2A] rounded-xl flex flex-col items-center justify-center gap-4 w-full\">\n  <svg\n    id=\"preloader-master-svg\"\n    xmlns=\"http://www.w3.org/2000/svg\"\n    viewBox=\"0 0 350 100\"\n    class=\"w-full max-w-[420px] overflow-visible\"\n  >\n    <defs>\n      <path id=\"target-bracket-left\" d=\"M 40 29 L 18 50 L 40 71 L 44.5 66.5 L 27 50 L 44.5 33.5 Z\" />\n      <path id=\"target-slash\" d=\"M 50.5 70 L 64.5 30 L 68.5 31.5 L 54.5 71.5 Z\" />\n      <path id=\"target-bracket-right\" d=\"M 74 29 L 96 50 L 74 71 L 69.5 66.5 L 87 50 L 69.5 33.5 Z\" />\n      <path id=\"target-char-s\" d=\"M135.12 68.59L135.12 68.59Q130.42 68.59 127.02 67.08Q123.62 65.57 120.86 62.38L120.86 62.38L126.37 56.93Q128.21 59.09 130.42 60.22Q132.64 61.36 135.66 61.36L135.66 61.36Q138.36 61.36 139.84 60.39Q141.33 59.41 141.33 57.69L141.33 57.69Q141.33 55.90 140.03 54.82Q138.74 53.74 136.71 53.02Q134.69 52.29 132.39 51.45Q130.10 50.61 128.05 49.34Q125.99 48.07 124.72 45.97Q123.46 43.86 123.46 40.51L123.46 40.51Q123.46 37.00 125.16 34.49Q126.86 31.98 129.88 30.63Q132.91 29.28 136.85 29.28L136.85 29.28Q140.84 29.28 144.16 30.71Q147.49 32.14 149.65 34.52L149.65 34.52L144.14 39.97Q142.41 38.19 140.66 37.33Q138.90 36.46 136.69 36.46L136.69 36.46Q134.42 36.46 133.15 37.30Q131.88 38.14 131.88 39.70L131.88 39.70Q131.88 41.38 133.15 42.35Q134.42 43.32 136.47 44.05Q138.52 44.78 140.82 45.62Q143.11 46.45 145.14 47.78Q147.16 49.10 148.46 51.29Q149.75 53.47 149.75 56.93L149.75 56.93Q149.75 62.44 145.87 65.52Q141.98 68.59 135.12 68.59Z\" />\n      <path id=\"target-char-y\" d=\"M164.23 79.07L155.75 79.07L161.69 66.22L151.70 41.76L160.61 41.76L165.85 57.74L171.19 41.76L180.10 41.76L168.87 68.11L164.23 79.07Z\" />\n      <path id=\"target-char-n\" d=\"M191.50 68L183.23 68L183.23 41.76L191.50 41.76L191.50 43.86Q194.41 41.22 198.84 41.22L198.84 41.22Q201.70 41.22 203.97 42.59Q206.24 43.97 207.53 46.24Q208.83 48.51 208.83 51.21L208.83 51.21L208.83 68L200.57 68L200.57 53.04Q200.57 50.99 199.30 49.72Q198.03 48.45 196.09 48.45L196.09 48.45Q194.09 48.45 192.79 49.72Q191.50 50.99 191.50 53.04L191.50 53.04L191.50 68Z\" />\n      <path id=\"target-char-t\" d=\"M226.11 68L217.85 68L217.85 48.78L211.91 48.78L211.91 41.76L217.85 41.76L217.85 30.90L226.11 30.90L226.11 41.76L232.05 41.76L232.05 48.78L226.11 48.78L226.11 68Z\" />\n      <path id=\"target-char-h\" d=\"M243.93 68L235.67 68L235.67 28.80L243.93 28.80L243.93 43.70Q246.74 41.22 251.00 41.22L251.00 41.22Q254.03 41.22 256.35 42.48Q258.67 43.75 259.97 46.02Q261.26 48.29 261.26 51.21L261.26 51.21L261.26 68L253.00 68L253.00 53.04Q253.00 50.99 251.73 49.72Q250.46 48.45 248.52 48.45L248.52 48.45Q246.52 48.45 245.23 49.72Q243.93 50.99 243.93 53.04L243.93 53.04L243.93 68Z\" />\n      <path id=\"target-char-e\" d=\"M279.52 68.59L279.52 68.59Q275.25 68.59 271.93 66.84Q268.61 65.08 266.72 61.98Q264.83 58.87 264.83 54.88L264.83 54.88Q264.83 50.94 266.69 47.86Q268.55 44.78 271.74 42.97Q274.93 41.16 278.92 41.16L278.92 41.16Q282.76 41.16 285.75 42.86Q288.75 44.56 290.45 47.51Q292.15 50.45 292.15 54.28L292.15 54.28Q292.15 55.74 291.77 57.58L291.77 57.58L272.98 57.63Q273.63 59.85 275.30 61.03Q276.98 62.22 279.46 62.22L279.46 62.22Q283.40 62.22 285.73 59.52L285.73 59.52L290.26 64.06Q288.32 66.33 285.56 67.46Q282.81 68.59 279.52 68.59ZM278.98 47.48L278.98 47.48Q276.71 47.48 275.14 48.67Q273.58 49.86 272.98 51.96L272.98 51.96L284.43 51.91Q283.40 47.48 278.98 47.48Z\" />\n      <path id=\"target-char-x\" d=\"M302.52 68L293.50 68L302.90 54.61L293.99 41.76L303.65 41.76L308.03 48.88L312.46 41.76L321.42 41.76L312.67 54.45L321.96 68L312.40 68L307.54 60.17L302.52 68Z\" />\n    </defs>\n    <g id=\"preloader-morph-group\">\n      <path id=\"morph-shape-0\" d=\"M 18 50 L 44 32 L 44 68 Z\" fill=\"#E0F9B5\" />\n      <path id=\"morph-shape-1\" d=\"M 54 30 L 63 30 L 63 70 L 54 70 Z\" fill=\"#E0F9B5\" />\n      <path id=\"morph-shape-2\" d=\"M 96 50 L 70 68 L 70 32 Z\" fill=\"#E0F9B5\" />\n      <path id=\"morph-shape-3\" d=\"M 135 34 A 16 16 0 1 0 135 66 A 16 16 0 1 0 135 34 Z\" fill=\"#FFFFFF\" />\n      <path id=\"morph-shape-4\" d=\"M 152 40 L 180 40 L 166 75 Z\" fill=\"#FFFFFF\" />\n      <path id=\"morph-shape-5\" d=\"M 183 41 L 209 41 L 209 67 L 183 67 Z\" fill=\"#FFFFFF\" />\n      <path id=\"morph-shape-6\" d=\"M 215 31 L 229 31 L 229 68 L 215 68 Z\" fill=\"#FFFFFF\" />\n      <path id=\"morph-shape-7\" d=\"M 235 29 L 261 29 L 261 68 L 235 68 Z\" fill=\"#FFFFFF\" />\n      <path id=\"morph-shape-8\" d=\"M 278 41 A 14 14 0 1 0 278 69 A 14 14 0 1 0 278 41 Z\" fill=\"#FFFFFF\" />\n      <path id=\"morph-shape-9\" d=\"M 308 41 L 322 55 L 308 69 L 294 55 Z\" fill=\"#FFFFFF\" />\n    </g>\n  </svg>\n</div>"
+        },
+        "react": {
+          "available": true,
+          "component": "Preloader",
+          "import": "import { Preloader } from '@synthex/refined-tech/react';",
+          "snippet": "<Preloader />"
+        }
+      },
+      "ai_prompt_tag": "[SynthexAnimation: gsap-preloader | Angular: <st-preloader> | GSAP MorphSVGPlugin / Geometric Morph to Synthex Brand Identity]"
+    },
+    {
+      "id": "SRT-INP-01",
+      "slug": "input-text",
+      "name": "Campo de Entrada con Micro-Borde",
+      "category": "inputs",
+      "description": "Campo de formulario técnico con fondo oscuro, micro-borde de 1px y anillo de enfoque Verde Pistacho.",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-input-text",
+          "import": "import { InputTextComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-input-text placeholder=\"B12345678\" [(value)]=\"cif\"></st-input-text>"
+        },
+        "react": {
+          "available": true,
+          "component": "InputText",
+          "import": "import { InputText } from '@synthex/refined-tech/react';",
+          "snippet": "<InputText placeholder=\"B12345678\" value={cif} onChange={e => setCif(e.target.value)} />"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<input\n  type=\"text\"\n  class=\"bg-[#111111] border border-[#2A2A2A] focus:border-[#E0F9B5] focus:outline-none focus:ring-1 focus:ring-[#E0F9B5] text-white px-3 py-1.5 rounded-md text-xs font-mono transition-all w-48 placeholder-[#8E8E93]\"\n  placeholder=\"B12345678\"\n/>"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: input-text | Angular: <st-input-text> | React: <InputText> | Style: Charcoal #111111 / Border #2A2A2A / Focus Pistachio #E0F9B5]"
+    },
+    {
+      "id": "SRT-MLC-01",
+      "slug": "magic-link-card",
+      "name": "Tarjeta Acceso Magic Link",
+      "category": "feedback",
+      "description": "Tarjeta de acceso sin credenciales mediante enlace criptográfico temporal para el portal de clientes de Synthex Ledger.",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-magic-link-card",
+          "import": "import { MagicLinkCardComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-magic-link-card [email]=\"'cliente@empresa.com'\" (onResend)=\"handleResend()\"></st-magic-link-card>"
+        },
+        "react": {
+          "available": true,
+          "component": "MagicLinkCard",
+          "import": "import { MagicLinkCard } from '@synthex/refined-tech/react';",
+          "snippet": "<MagicLinkCard />"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<div class=\"p-6 rounded-2xl bg-[#1A1A1A] border border-[#2A2A2A] max-w-sm w-full text-center flex flex-col items-center gap-3 font-sans\">\n  <div class=\"w-10 h-10 rounded-xl bg-[#E0F9B5]/10 border border-[#E0F9B5]/20 flex items-center justify-center text-[#E0F9B5]\">\n    <svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\">\n      <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z\"/>\n    </svg>\n  </div>\n  <h3 class=\"text-sm font-semibold text-white\">Revisa tu bandeja de entrada</h3>\n  <p class=\"text-xs text-[#8E8E93] leading-relaxed\">\n    Hemos enviado un enlace de acceso seguro a <span class=\"text-white font-mono\">cliente@empresa.com</span>.\n  </p>\n  <button type=\"button\" class=\"mt-2 text-xs text-[#E0F9B5] hover:underline cursor-pointer\">\n    Reenviar enlace de acceso\n  </button>\n</div>"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: magic-link-card | Angular: <st-magic-link-card> | Style: Slate Card #1A1A1A / Border #2A2A2A / Pistachio Verification Accent]"
+    },
+    {
+      "id": "SRT-ICN-01",
+      "slug": "manifesto-icon-box",
+      "name": "Caja Isotipo Squircle",
+      "category": "cards",
+      "description": "Contenedor squircle oficial en Verde Pistacho (#E0F9B5) con el isotipo </> canónico de Synthex en Negro Carbón (#111111).",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-icon-box",
+          "import": "import { ManifestoIconBoxComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-icon-box [size]=\"40\"></st-icon-box>"
+        },
+        "react": {
+          "available": true,
+          "component": "ManifestoIconBox",
+          "import": "import { ManifestoIconBox } from '@synthex/refined-tech/react';",
+          "snippet": "<ManifestoIconBox size={40} />"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<div class=\"w-10 h-10 rounded-xl bg-[#E0F9B5] flex items-center justify-center shadow-sm\">\n  <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"24\" height=\"24\">\n    <g stroke=\"#111111\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" transform=\"translate(41, 56)\">\n      <polyline points=\"40,24 14,46 40,68\" />\n      <line x1=\"53\" y1=\"72\" x2=\"69\" y2=\"20\" />\n      <polyline points=\"82,24 108,46 82,68\" />\n    </g>\n  </svg>\n</div>"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: manifesto-icon-box | Squircle Pistachio #E0F9B5 / Official Pure SVG Logo #111111]"
+    },
+    {
+      "id": "SRT-CRD-01",
+      "slug": "metric-card",
+      "name": "Tarjeta Métrica Bento",
+      "category": "data-display",
+      "description": "Contenedor bento para KPIs, facturación o contabilidad con valor numérico grande, etiqueta y tendencia.",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-metric-card",
+          "import": "import { MetricCardComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-metric-card label=\"Facturación 3T\" value=\"14.850 €\" trend=\"+12.4% vs anterior\"></st-metric-card>"
+        },
+        "react": {
+          "available": true,
+          "component": "MetricCard",
+          "import": "import { MetricCard } from '@synthex/refined-tech/react';",
+          "snippet": "<MetricCard label=\"Facturación 3T\" value=\"14.850 €\" trend=\"+12.4% vs anterior\" />"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<div class=\"p-4 rounded-xl bg-[#1E1E1E] border border-[#2A2A2A] flex flex-col gap-1 w-56 font-sans\">\n  <span class=\"text-[10px] text-[#8E8E93] uppercase font-mono tracking-wider\">Facturación 3T</span>\n  <span class=\"text-2xl font-bold text-white font-mono\">14.850 €</span>\n  <span class=\"text-[11px] text-[#E0F9B5] font-mono\">↑ +12.4% vs anterior</span>\n</div>"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: metric-card | Angular: <st-metric-card> | React: <MetricCard> | Style: Bento Card #1E1E1E / Border #2A2A2A / White Large Figure / Pistachio Trend]"
+    },
+    {
+      "id": "SRT-TBL-01",
+      "slug": "table-ledger-row",
+      "name": "Fila de Ledger Criptográfico",
+      "category": "data-display",
+      "description": "Fila técnica de tabla para Synthex Ledger con hash SHA-256 truncado copiable, marca de tiempo y verificación de bloque.",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-ledger-row",
+          "import": "import { TableLedgerRowComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-ledger-row [index]=\"1042\" [hash]=\"'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'\" [timestamp]=\"'2026-09-29 12:30:00'\" [verified]=\"true\"></st-ledger-row>"
+        },
+        "react": {
+          "available": true,
+          "component": "TableLedgerRow",
+          "import": "import { TableLedgerRow } from '@synthex/refined-tech/react';",
+          "snippet": "<TableLedgerRow />"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<div class=\"flex items-center justify-between py-2 px-3 bg-[#111111] hover:bg-[#161616] border-b border-[#2A2A2A] text-xs font-mono transition-colors\">\n  <div class=\"flex items-center gap-3\">\n    <span class=\"text-[#8E8E93] w-12 font-medium\">#1042</span>\n    <button type=\"button\" class=\"text-[#E0F9B5] hover:underline cursor-pointer select-none font-medium\">\n      e3b0c442...b855\n    </button>\n  </div>\n  <div class=\"flex items-center gap-4\">\n    <span class=\"text-[#8E8E93] text-[11px]\">2026-09-29 12:30:00</span>\n    <span class=\"inline-flex items-center gap-1.5 text-[11px] text-[#E0F9B5]\">\n      <span class=\"w-1.5 h-1.5 rounded-full bg-[#E0F9B5]\"></span>\n      Sellado\n    </span>\n  </div>\n</div>"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: table-ledger-row | Angular: <st-ledger-row> | Style: Mono Font / Charcoal Background / Pistachio Hash]"
+    },
+    {
+      "id": "SRT-TMR-01",
+      "slug": "timer-widget",
+      "name": "Widget de Cronómetro Monospace",
+      "category": "data-display",
+      "description": "Contador de tiempo en vivo de alta precisión para control horario e imputación a proyectos en Synthex Ledger. Cero clichés de IA.",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-timer-widget",
+          "import": "import { TimerWidgetComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-timer-widget [time]=\"'01:42:18'\" [active]=\"true\" (onToggle)=\"toggleTimer()\"></st-timer-widget>"
+        },
+        "react": {
+          "available": true,
+          "component": "TimerWidget",
+          "import": "import { TimerWidget } from '@synthex/refined-tech/react';",
+          "snippet": "<TimerWidget time=\"01:42:18\" active={true} onToggle={toggleTimer} />"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<div class=\"inline-flex items-center gap-3 bg-[#111111] border border-[#2A2A2A] px-3 py-1.5 rounded-lg font-mono text-xs\">\n  <span class=\"w-2 h-2 rounded-full bg-[#E0F9B5]\"></span>\n  <span class=\"text-white font-bold tracking-wider\">01:42:18</span>\n  <button class=\"text-[11px] text-[#E0F9B5] hover:underline cursor-pointer\">Pausar</button>\n</div>"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: timer-widget | Angular: <st-timer-widget> | React: <TimerWidget> | Style: Charcoal #111111 / Border #2A2A2A / Mono Font / Quiet Luxury]"
+    },
+    {
+      "id": "SRT-TGL-01",
+      "slug": "toggle-switch",
+      "name": "Interruptor Toggle Booleano",
+      "category": "inputs",
+      "description": "Interruptor de activación rápida para opciones binarias (ej. Toggle de Envíos de Correo Automático / Manual).",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-toggle-switch",
+          "import": "import { ToggleSwitchComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-toggle-switch label=\"Activo\" [(checked)]=\"isActive\"></st-toggle-switch>"
+        },
+        "react": {
+          "available": true,
+          "component": "ToggleSwitch",
+          "import": "import { ToggleSwitch } from '@synthex/refined-tech/react';",
+          "snippet": "<ToggleSwitch label=\"Activo\" checked={isActive} onChange={setIsActive} />"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<label class=\"inline-flex items-center gap-2 cursor-pointer font-sans\">\n  <input type=\"checkbox\" checked class=\"sr-only peer\">\n  <div class=\"w-8 h-4 bg-[#2A2A2A] rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#111111] after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-[#E0F9B5] relative\"></div>\n  <span class=\"text-xs text-white font-medium\">Activo</span>\n</label>"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: toggle-switch | Angular: <st-toggle-switch> | React: <ToggleSwitch> | Style: Slate Rail #2A2A2A / Checked Pistachio #E0F9B5]"
+    },
+    {
+      "id": "SRT-SWT-01",
+      "slug": "workspace-switcher",
+      "name": "Selector de Workspace Multi-Empresa",
+      "category": "navigation",
+      "description": "Menú desplegable para alternar empresas propias en Synthex Ledger con isotipo vectorial squircle oficial.",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-workspace-switcher",
+          "import": "import { WorkspaceSwitcherComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-workspace-switcher [workspaces]=\"myWorkspaces\" (onSelect)=\"changeOrg($event)\"></st-workspace-switcher>"
+        },
+        "react": {
+          "available": true,
+          "component": "WorkspaceSwitcher",
+          "import": "import { WorkspaceSwitcher } from '@synthex/refined-tech/react';",
+          "snippet": "<WorkspaceSwitcher />"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<div class=\"relative inline-block font-sans text-xs\">\n  <button type=\"button\" class=\"flex items-center gap-2 bg-[#111111] border border-[#2A2A2A] hover:border-[#E0F9B5]/40 px-3 py-1.5 rounded-lg text-white transition-colors cursor-pointer\">\n    <div class=\"w-4 h-4 rounded bg-[#E0F9B5] flex items-center justify-center\">\n      <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"12\" height=\"12\">\n        <g stroke=\"#111111\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" transform=\"translate(41, 56)\">\n          <polyline points=\"40,24 14,46 40,68\" />\n          <line x1=\"53\" y1=\"72\" x2=\"69\" y2=\"20\" />\n          <polyline points=\"82,24 108,46 82,68\" />\n        </g>\n      </svg>\n    </div>\n    <span class=\"font-medium text-white\">Synthex Matriz</span>\n    <span class=\"text-[#8E8E93] text-[10px]\">▾</span>\n  </button>\n</div>"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: workspace-switcher | Angular: <st-workspace-switcher> | Style: Charcoal #111111 / Squircle Pistachio Logo #E0F9B5]"
+    }
+  ]
+}

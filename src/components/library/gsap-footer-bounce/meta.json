@@ -1,0 +1,26 @@
+{
+  "id": "SRT-GSAP-FBT01",
+  "slug": "gsap-footer-bounce",
+  "name": "Rebote Elástico de Footer GSAP",
+  "category": "animations",
+  "description": "Animación cinemática oficial de Synthex para curvas SVG de fondo con interpolación elástica (elastic.out) en scroll o disparador.",
+  "frameworks": {
+    "angular": {
+      "available": true,
+      "selector": "st-footer-bounce",
+      "import": "import { FooterBounceComponent } from '@synthex/refined-tech/angular';",
+      "snippet": "<st-footer-bounce [color]=\"'#E0F9B5'\"></st-footer-bounce>"
+    },
+    "html": {
+      "available": true,
+      "snippet": "<div class=\"w-full h-16 bg-[#111111] border border-[#2A2A2A] rounded-xl overflow-hidden flex items-center justify-center cursor-pointer relative\">\n  <svg class=\"w-full h-12\" viewBox=\"0 0 1440 320\" preserveAspectRatio=\"none\">\n    <path fill=\"#E0F9B5\" d=\"M 0,160 Q 720,160 1440,160 L 1440,320 L 0,320 Z\"></path>\n  </svg>\n  <span class=\"absolute text-xs font-mono text-[#111111] font-bold\">\n    Rebote Elástico GSAP\n  </span>\n</div>"
+    },
+    "react": {
+      "available": true,
+      "component": "FooterBounce",
+      "import": "import { FooterBounce } from '@synthex/refined-tech/react';",
+      "snippet": "<FooterBounce />"
+    }
+  },
+  "ai_prompt_tag": "[SynthexAnimation: gsap-footer-bounce | Angular: <st-footer-bounce> | GSAP Elastic Curve M 0,160 Q 720,160 | Ease: elastic.out(1.8, 0.22)]"
+}

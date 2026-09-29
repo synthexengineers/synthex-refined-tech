@@ -1,0 +1,83 @@
+import { describe, it, expect } from 'vitest';
+import componentsRegistry from '../registry/components.json';
+
+describe('Synthex Refined Tech: Integridad del Registro y Módulos de Librería', () => {
+  it('el registro debe contener exactamente los 17 componentes canónicos', () => {
+    expect(componentsRegistry.components).toBeDefined();
+    expect(componentsRegistry.components.length).toBe(17);
+  });
+
+  it('todos los 17 componentes deben tener disponibles Angular, React y HTML', () => {
+    componentsRegistry.components.forEach((c) => {
+      expect(c.frameworks, `Componente ${c.slug} debe tener frameworks definidos`).toBeDefined();
+      expect(c.frameworks.angular?.available, `Componente ${c.slug} debe tener Angular disponible`).toBe(true);
+      expect(c.frameworks.react?.available, `Componente ${c.slug} debe tener React disponible`).toBe(true);
+      expect(c.frameworks.html?.available, `Componente ${c.slug} debe tener HTML disponible`).toBe(true);
+    });
+  });
+
+  it('debe existir el módulo de tokens con la paleta oficial canónica', async () => {
+    const tokens = await import('../tokens/index');
+    expect(tokens.colors).toBeDefined();
+    expect(tokens.colors.charcoal).toBe('#111111');
+    expect(tokens.colors.pistachio).toBe('#E0F9B5');
+    expect(tokens.colors.electric).toBe('#CCF586');
+    expect(tokens.colors.slateSurface).toBe('#1E1E1E');
+    expect(tokens.colors.slateBorder).toBe('#2A2A2A');
+    expect(tokens.colors.gold).toBe('#D4AF37');
+    expect(tokens.colors.snow).toBe('#F4FDE4');
+    expect(tokens.colors.muted).toBe('#8E8E93');
+  });
+
+  it('debe existir el barril de Angular con los 17 componentes', async () => {
+    const angularExports = await import('../src/components/library/angular/index');
+    expect(Object.keys(angularExports).length).toBeGreaterThanOrEqual(17);
+    expect(angularExports.ButtonPrimaryComponent).toBeDefined();
+    expect(angularExports.ButtonSecondaryComponent).toBeDefined();
+    expect(angularExports.ButtonOutlineComponent).toBeDefined();
+    expect(angularExports.TimerWidgetComponent).toBeDefined();
+    expect(angularExports.CommandKTriggerComponent).toBeDefined();
+    expect(angularExports.MetricCardComponent).toBeDefined();
+    expect(angularExports.BentoCardComponent).toBeDefined();
+    expect(angularExports.BadgeStatusComponent).toBeDefined();
+    expect(angularExports.InputTextComponent).toBeDefined();
+    expect(angularExports.ToggleSwitchComponent).toBeDefined();
+    expect(angularExports.ManifestoIconBoxComponent).toBeDefined();
+    expect(angularExports.WorkspaceSwitcherComponent).toBeDefined();
+    expect(angularExports.TableLedgerRowComponent).toBeDefined();
+    expect(angularExports.MagicLinkCardComponent).toBeDefined();
+    expect(angularExports.PreloaderComponent).toBeDefined();
+    expect(angularExports.FooterBounceComponent).toBeDefined();
+    expect(angularExports.MagneticButtonComponent).toBeDefined();
+  });
+
+  it('debe existir el barril de React con los 17 componentes', async () => {
+    const reactExports = await import('../src/components/library/react/index');
+    expect(Object.keys(reactExports).length).toBeGreaterThanOrEqual(17);
+    expect(reactExports.ButtonPrimary).toBeDefined();
+    expect(reactExports.ButtonSecondary).toBeDefined();
+    expect(reactExports.ButtonOutline).toBeDefined();
+    expect(reactExports.TimerWidget).toBeDefined();
+    expect(reactExports.CommandKTrigger).toBeDefined();
+    expect(reactExports.MetricCard).toBeDefined();
+    expect(reactExports.BentoGridCard).toBeDefined();
+    expect(reactExports.BadgeStatus).toBeDefined();
+    expect(reactExports.InputText).toBeDefined();
+    expect(reactExports.ToggleSwitch).toBeDefined();
+    expect(reactExports.ManifestoIconBox).toBeDefined();
+    expect(reactExports.WorkspaceSwitcher).toBeDefined();
+    expect(reactExports.TableLedgerRow).toBeDefined();
+    expect(reactExports.MagicLinkCard).toBeDefined();
+    expect(reactExports.Preloader).toBeDefined();
+    expect(reactExports.FooterBounce).toBeDefined();
+    expect(reactExports.MagneticButton).toBeDefined();
+  });
+
+  it('debe existir el punto de entrada raíz de la librería (src/index.ts)', async () => {
+    const mainExports = await import('../src/index');
+    expect(mainExports.tokens).toBeDefined();
+    expect(mainExports.registry).toBeDefined();
+    expect(mainExports.colors).toBeDefined();
+    expect(mainExports.colors.pistachio).toBe('#E0F9B5');
+  });
+});

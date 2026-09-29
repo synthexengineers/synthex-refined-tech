@@ -1,0 +1,26 @@
+{
+  "id": "SRT-BDG-01",
+  "slug": "badge-status",
+  "name": "Badge de Estado Técnico",
+  "category": "feedback",
+  "description": "Etiqueta técnica sobria para condiciones operativas (sellado, verificado, en cola) con tipografía monospaced y alto contraste.",
+  "frameworks": {
+    "html": {
+      "available": true,
+      "snippet": "<span class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-[#1E1E1E] text-[#E0F9B5] border border-[#2A2A2A]\">\n  <span class=\"w-1.5 h-1.5 rounded-full bg-[#E0F9B5]\"></span>\n  Ledger Sellado\n</span>"
+    },
+    "angular": {
+      "available": true,
+      "selector": "st-badge-status",
+      "import": "import { BadgeStatusComponent } from '@synthex/refined-tech/angular';",
+      "snippet": "<st-badge-status label=\"Ledger Sellado\" status=\"success\"></st-badge-status>"
+    },
+    "react": {
+      "available": true,
+      "component": "BadgeStatus",
+      "import": "import { BadgeStatus } from '@synthex/refined-tech/react';",
+      "snippet": "<BadgeStatus label=\"Ledger Sellado\" status=\"success\" />"
+    }
+  },
+  "ai_prompt_tag": "[SynthexComponent: badge-status | Angular: <st-badge-status> | React: <BadgeStatus> | Style: Dark Container #1E1E1E / Static Pistachio Dot #E0F9B5 / Mono Font]"
+}

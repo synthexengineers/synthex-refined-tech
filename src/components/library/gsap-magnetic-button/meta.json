@@ -1,0 +1,26 @@
+{
+  "id": "SRT-GSAP-MAG01",
+  "slug": "gsap-magnetic-button",
+  "name": "Botón con Atracción Magnética GSAP",
+  "category": "animations",
+  "description": "Componente interactivo con atracción magnética del cursor mediante interpolación suave GSAP quickTo.",
+  "frameworks": {
+    "angular": {
+      "available": true,
+      "selector": "st-magnetic-button",
+      "import": "import { MagneticButtonComponent } from '@synthex/refined-tech/angular';",
+      "snippet": "<st-magnetic-button [strength]=\"0.35\" (onClick)=\"handleClick()\">Imán GSAP</st-magnetic-button>"
+    },
+    "html": {
+      "available": true,
+      "snippet": "<button class=\"js-mag-btn px-4 py-2.5 rounded-lg bg-[#1E1E1E] text-white border border-[#2A2A2A] text-sm font-medium hover:border-[#E0F9B5] transition-colors cursor-pointer select-none inline-flex items-center gap-2\">\n  <span class=\"w-2 h-2 rounded-full bg-[#E0F9B5]\"></span>\n  <span>Imán GSAP</span>\n</button>"
+    },
+    "react": {
+      "available": true,
+      "component": "MagneticButton",
+      "import": "import { MagneticButton } from '@synthex/refined-tech/react';",
+      "snippet": "<MagneticButton />"
+    }
+  },
+  "ai_prompt_tag": "[SynthexAnimation: gsap-magnetic-button | Angular: <st-magnetic-button> | GSAP quickTo | Strength: 0.35]"
+}

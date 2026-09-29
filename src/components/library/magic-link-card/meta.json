@@ -1,0 +1,26 @@
+{
+  "id": "SRT-MLC-01",
+  "slug": "magic-link-card",
+  "name": "Tarjeta Acceso Magic Link",
+  "category": "feedback",
+  "description": "Tarjeta de acceso sin credenciales mediante enlace criptográfico temporal para el portal de clientes de Synthex Ledger.",
+  "frameworks": {
+    "angular": {
+      "available": true,
+      "selector": "st-magic-link-card",
+      "import": "import { MagicLinkCardComponent } from '@synthex/refined-tech/angular';",
+      "snippet": "<st-magic-link-card [email]=\"'cliente@empresa.com'\" (onResend)=\"handleResend()\"></st-magic-link-card>"
+    },
+    "react": {
+      "available": true,
+      "component": "MagicLinkCard",
+      "import": "import { MagicLinkCard } from '@synthex/refined-tech/react';",
+      "snippet": "<MagicLinkCard />"
+    },
+    "html": {
+      "available": true,
+      "snippet": "<div class=\"p-6 rounded-2xl bg-[#1A1A1A] border border-[#2A2A2A] max-w-sm w-full text-center flex flex-col items-center gap-3 font-sans\">\n  <div class=\"w-10 h-10 rounded-xl bg-[#E0F9B5]/10 border border-[#E0F9B5]/20 flex items-center justify-center text-[#E0F9B5]\">\n    <svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\">\n      <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z\"/>\n    </svg>\n  </div>\n  <h3 class=\"text-sm font-semibold text-white\">Revisa tu bandeja de entrada</h3>\n  <p class=\"text-xs text-[#8E8E93] leading-relaxed\">\n    Hemos enviado un enlace de acceso seguro a <span class=\"text-white font-mono\">cliente@empresa.com</span>.\n  </p>\n  <button type=\"button\" class=\"mt-2 text-xs text-[#E0F9B5] hover:underline cursor-pointer\">\n    Reenviar enlace de acceso\n  </button>\n</div>"
+    }
+  },
+  "ai_prompt_tag": "[SynthexComponent: magic-link-card | Angular: <st-magic-link-card> | Style: Slate Card #1A1A1A / Border #2A2A2A / Pistachio Verification Accent]"
+}

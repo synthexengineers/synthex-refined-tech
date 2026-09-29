@@ -1,0 +1,26 @@
+{
+  "id": "SRT-TMR-01",
+  "slug": "timer-widget",
+  "name": "Widget de Cronómetro Monospace",
+  "category": "data-display",
+  "description": "Contador de tiempo en vivo de alta precisión para control horario e imputación a proyectos en Synthex Ledger. Cero clichés de IA.",
+  "frameworks": {
+    "html": {
+      "available": true,
+      "snippet": "<div class=\"inline-flex items-center gap-3 bg-[#111111] border border-[#2A2A2A] px-3 py-1.5 rounded-lg font-mono text-xs\">\n  <span class=\"w-2 h-2 rounded-full bg-[#E0F9B5]\"></span>\n  <span class=\"text-white font-bold tracking-wider\">01:42:18</span>\n  <button class=\"text-[11px] text-[#E0F9B5] hover:underline cursor-pointer\">Pausar</button>\n</div>"
+    },
+    "angular": {
+      "available": true,
+      "selector": "st-timer-widget",
+      "import": "import { TimerWidgetComponent } from '@synthex/refined-tech/angular';",
+      "snippet": "<st-timer-widget [time]=\"'01:42:18'\" [active]=\"true\" (onToggle)=\"toggleTimer()\"></st-timer-widget>"
+    },
+    "react": {
+      "available": true,
+      "component": "TimerWidget",
+      "import": "import { TimerWidget } from '@synthex/refined-tech/react';",
+      "snippet": "<TimerWidget time=\"01:42:18\" active={true} onToggle={toggleTimer} />"
+    }
+  },
+  "ai_prompt_tag": "[SynthexComponent: timer-widget | Angular: <st-timer-widget> | React: <TimerWidget> | Style: Charcoal #111111 / Border #2A2A2A / Mono Font / Quiet Luxury]"
+}

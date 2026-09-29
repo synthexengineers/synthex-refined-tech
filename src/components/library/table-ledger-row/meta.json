@@ -1,0 +1,26 @@
+{
+  "id": "SRT-TBL-01",
+  "slug": "table-ledger-row",
+  "name": "Fila de Ledger Criptográfico",
+  "category": "data-display",
+  "description": "Fila técnica de tabla para Synthex Ledger con hash SHA-256 truncado copiable, marca de tiempo y verificación de bloque.",
+  "frameworks": {
+    "angular": {
+      "available": true,
+      "selector": "st-ledger-row",
+      "import": "import { TableLedgerRowComponent } from '@synthex/refined-tech/angular';",
+      "snippet": "<st-ledger-row [index]=\"1042\" [hash]=\"'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'\" [timestamp]=\"'2026-09-29 12:30:00'\" [verified]=\"true\"></st-ledger-row>"
+    },
+    "react": {
+      "available": true,
+      "component": "TableLedgerRow",
+      "import": "import { TableLedgerRow } from '@synthex/refined-tech/react';",
+      "snippet": "<TableLedgerRow />"
+    },
+    "html": {
+      "available": true,
+      "snippet": "<div class=\"flex items-center justify-between py-2 px-3 bg-[#111111] hover:bg-[#161616] border-b border-[#2A2A2A] text-xs font-mono transition-colors\">\n  <div class=\"flex items-center gap-3\">\n    <span class=\"text-[#8E8E93] w-12 font-medium\">#1042</span>\n    <button type=\"button\" class=\"text-[#E0F9B5] hover:underline cursor-pointer select-none font-medium\">\n      e3b0c442...b855\n    </button>\n  </div>\n  <div class=\"flex items-center gap-4\">\n    <span class=\"text-[#8E8E93] text-[11px]\">2026-09-29 12:30:00</span>\n    <span class=\"inline-flex items-center gap-1.5 text-[11px] text-[#E0F9B5]\">\n      <span class=\"w-1.5 h-1.5 rounded-full bg-[#E0F9B5]\"></span>\n      Sellado\n    </span>\n  </div>\n</div>"
+    }
+  },
+  "ai_prompt_tag": "[SynthexComponent: table-ledger-row | Angular: <st-ledger-row> | Style: Mono Font / Charcoal Background / Pistachio Hash]"
+}

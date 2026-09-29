@@ -1,0 +1,48 @@
+/**
+ * Synthex Refined Tech — Tokens CSS Oficiales
+ * Derivado de brand/02-guidelines/tokens.json y vault/Arquitecturas/Synthex - Sistema de Diseño y Guía de Estilo Visual.md
+ */
+
+:root {
+  /* Paleta Canónica */
+  --st-color-charcoal: #111111;
+  --st-color-charcoal-rgb: 17, 17, 17;
+  
+  --st-color-slate-surface: #1E1E1E;
+  --st-color-slate-surface-rgb: 30, 30, 30;
+  
+  --st-color-slate-border: #2A2A2A;
+  --st-color-slate-border-rgb: 42, 42, 42;
+  
+  --st-color-pistachio: #E0F9B5;
+  --st-color-pistachio-rgb: 224, 249, 181;
+  
+  --st-color-electric: #CCF586;
+  --st-color-electric-rgb: 204, 245, 134;
+  
+  --st-color-snow: #F4FDE4;
+  --st-color-snow-rgb: 244, 253, 228;
+  
+  --st-color-gold: #D4AF37;
+  --st-color-gold-rgb: 212, 175, 55;
+  
+  /* Textos y Contraste */
+  --st-color-text-pure: #FFFFFF;
+  --st-color-text-muted: #8E8E93;
+  --st-color-text-dark: #111111;
+  
+  /* Tipografía */
+  --st-font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --st-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --st-font-mono: 'JetBrains Mono', monospace;
+  
+  /* Geometría y Sombras */
+  --st-radius-sm: 6px;
+  --st-radius-md: 10px;
+  --st-radius-lg: 16px;
+  --st-radius-full: 9999px;
+  
+  --st-border-thin: 1px solid var(--st-color-slate-border);
+  --st-shadow-subtle: 0 4px 14px rgba(0, 0, 0, 0.25);
+  --st-shadow-glow-pistachio: 0 0 20px rgba(224, 249, 181, 0.15);
+}

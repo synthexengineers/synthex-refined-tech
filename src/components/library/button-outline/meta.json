@@ -1,0 +1,26 @@
+{
+  "id": "SRT-BTN-03",
+  "slug": "button-outline",
+  "name": "Botón Contorno Técnico",
+  "category": "actions",
+  "description": "Botón de contorno transparente con micro-borde Verde Pistacho (#E0F9B5) y texto Pistacho sobre fondo oscuro.",
+  "frameworks": {
+    "angular": {
+      "available": true,
+      "selector": "st-button-outline",
+      "import": "import { ButtonOutlineComponent } from '@synthex/refined-tech/angular';",
+      "snippet": "<st-button-outline (onClick)=\"handleExport()\">Exportar Ledger</st-button-outline>"
+    },
+    "react": {
+      "available": true,
+      "component": "ButtonOutline",
+      "import": "import { ButtonOutline } from '@synthex/refined-tech/react';",
+      "snippet": "<ButtonOutline />"
+    },
+    "html": {
+      "available": true,
+      "snippet": "<button class=\"bg-transparent text-[#E0F9B5] border border-[#E0F9B5]/70 hover:bg-[#E0F9B5]/10 hover:border-[#E0F9B5] px-4 py-2 rounded-md font-medium text-xs transition-colors shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer font-sans\">\n  Exportar Ledger\n</button>"
+    }
+  },
+  "ai_prompt_tag": "[SynthexComponent: button-outline | Angular: <st-button-outline> | Style: Transparent / Pistachio Border #E0F9B5]"
+}

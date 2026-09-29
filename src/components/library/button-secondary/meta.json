@@ -1,0 +1,26 @@
+{
+  "id": "SRT-BTN-02",
+  "slug": "button-secondary",
+  "name": "Botón Secundario Pizarra",
+  "category": "actions",
+  "description": "Botón de acción secundaria con fondo Gris Pizarra (#1E1E1E), micro-borde (#2A2A2A) y texto blanco.",
+  "frameworks": {
+    "angular": {
+      "available": true,
+      "selector": "st-button-secondary",
+      "import": "import { ButtonSecondaryComponent } from '@synthex/refined-tech/angular';",
+      "snippet": "<st-button-secondary (onClick)=\"handleCancel()\">Cancelar</st-button-secondary>"
+    },
+    "react": {
+      "available": true,
+      "component": "ButtonSecondary",
+      "import": "import { ButtonSecondary } from '@synthex/refined-tech/react';",
+      "snippet": "<ButtonSecondary />"
+    },
+    "html": {
+      "available": true,
+      "snippet": "<button class=\"bg-[#1E1E1E] text-white border border-[#2A2A2A] hover:bg-[#2A2A2A] hover:border-[#3A3A3A] px-4 py-2 rounded-md font-medium text-xs transition-colors shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer font-sans\">\n  Cancelar\n</button>"
+    }
+  },
+  "ai_prompt_tag": "[SynthexComponent: button-secondary | Angular: <st-button-secondary> | Style: Slate #1E1E1E / Border #2A2A2A]"
+}

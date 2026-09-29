@@ -1,0 +1,26 @@
+{
+  "id": "SRT-TGL-01",
+  "slug": "toggle-switch",
+  "name": "Interruptor Toggle Booleano",
+  "category": "inputs",
+  "description": "Interruptor de activación rápida para opciones binarias (ej. Toggle de Envíos de Correo Automático / Manual).",
+  "frameworks": {
+    "html": {
+      "available": true,
+      "snippet": "<label class=\"inline-flex items-center gap-2 cursor-pointer font-sans\">\n  <input type=\"checkbox\" checked class=\"sr-only peer\">\n  <div class=\"w-8 h-4 bg-[#2A2A2A] rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#111111] after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-[#E0F9B5] relative\"></div>\n  <span class=\"text-xs text-white font-medium\">Activo</span>\n</label>"
+    },
+    "angular": {
+      "available": true,
+      "selector": "st-toggle-switch",
+      "import": "import { ToggleSwitchComponent } from '@synthex/refined-tech/angular';",
+      "snippet": "<st-toggle-switch label=\"Activo\" [(checked)]=\"isActive\"></st-toggle-switch>"
+    },
+    "react": {
+      "available": true,
+      "component": "ToggleSwitch",
+      "import": "import { ToggleSwitch } from '@synthex/refined-tech/react';",
+      "snippet": "<ToggleSwitch label=\"Activo\" checked={isActive} onChange={setIsActive} />"
+    }
+  },
+  "ai_prompt_tag": "[SynthexComponent: toggle-switch | Angular: <st-toggle-switch> | React: <ToggleSwitch> | Style: Slate Rail #2A2A2A / Checked Pistachio #E0F9B5]"
+}
