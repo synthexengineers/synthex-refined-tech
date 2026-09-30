@@ -3,7 +3,7 @@
   "title": "SynthexComponentRegistry",
   "description": "Catálogo canónico de componentes Synthex Refined Tech con identificadores cruzados por framework y estado de disponibilidad",
   "version": "1.2.0",
-  "updated_at": "2026-09-29",
+  "updated_at": "2026-09-30",
   "components": [
     {
       "id": "SRT-BDG-01",

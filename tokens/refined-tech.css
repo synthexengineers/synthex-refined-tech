@@ -36,11 +36,36 @@
   --st-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --st-font-mono: 'JetBrains Mono', monospace;
   
-  /* Geometría y Sombras */
+  /* Geometría y Radios de Borde */
   --st-radius-sm: 6px;
-  --st-radius-md: 10px;
-  --st-radius-lg: 16px;
+  --st-radius-md: 8px;
+  --st-radius-lg: 12px;
+  --st-radius-xl: 16px;
+  --st-radius-2xl: 24px;
+  --st-radius-squircle: 52px;
   --st-radius-full: 9999px;
+  
+  /* Escala Modular de Espaciado (Gap, Margin, Padding) */
+  --st-space-0-5: 2px;
+  --st-space-1: 4px;
+  --st-space-1-5: 6px;
+  --st-space-2: 8px;
+  --st-space-3: 12px;
+  --st-space-4: 16px;
+  --st-space-5: 20px;
+  --st-space-6: 24px;
+  --st-space-8: 32px;
+  --st-space-10: 40px;
+  --st-space-12: 48px;
+  --st-space-16: 64px;
+
+  /* Alturas y Dimensiones Interactivas Calibradas */
+  --st-height-input: 44px;
+  --st-height-btn-primary: 44px;
+  --st-height-btn-secondary: 36px;
+  --st-height-btn-micro: 32px;
+  --st-height-topbar: 64px;
+  --st-width-sidebar: 256px;
   
   --st-border-thin: 1px solid var(--st-color-slate-border);
   --st-shadow-subtle: 0 4px 14px rgba(0, 0, 0, 0.25);

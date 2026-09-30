@@ -24,8 +24,14 @@ export interface RefinedTechTailwindPreset extends Partial<Config> {
         sm: string;
         md: string;
         lg: string;
+        xl: string;
+        '2xl': string;
         squircle: string;
+        full: string;
       };
+      spacing?: Record<string, string>;
+      height?: Record<string, string>;
+      width?: Record<string, string>;
       boxShadow: {
         subtle: string;
         glowPistachio: string;

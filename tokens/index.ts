@@ -26,10 +26,36 @@ export const fonts = {
 
 export const radii = {
   sm: '6px',
-  md: '10px',
-  lg: '16px',
+  md: '8px',
+  lg: '12px',
+  xl: '16px',
+  '2xl': '24px',
   squircle: '52px',
   full: '9999px',
+} as const;
+
+export const spacing = {
+  '0.5': '2px',
+  '1': '4px',
+  '1.5': '6px',
+  '2': '8px',
+  '3': '12px',
+  '4': '16px',
+  '5': '20px',
+  '6': '24px',
+  '8': '32px',
+  '10': '40px',
+  '12': '48px',
+  '16': '64px',
+} as const;
+
+export const heights = {
+  input: '44px',
+  btnPrimary: '44px',
+  btnSecondary: '36px',
+  btnMicro: '32px',
+  topbar: '64px',
+  sidebarWidth: '256px',
 } as const;
 
 export const shadows = {
@@ -46,6 +72,8 @@ export const tokens = {
   colors,
   fonts,
   radii,
+  spacing,
+  heights,
   shadows,
   borders,
 } as const;
@@ -53,6 +81,8 @@ export const tokens = {
 export type Colors = typeof colors;
 export type Fonts = typeof fonts;
 export type Radii = typeof radii;
+export type Spacing = typeof spacing;
+export type Heights = typeof heights;
 export type Shadows = typeof shadows;
 export type Borders = typeof borders;
 export type Tokens = typeof tokens;
