@@ -1,0 +1,26 @@
+{
+  "id": "SRT-INP-02",
+  "slug": "dropdown-select",
+  "name": "Selector Desplegable Primario",
+  "category": "forms",
+  "description": "Selector desplegable primario con estilo oscuro SRT (bg-charcoal), borde sutil (border-slateBorder), foco pistacho (border-pistachio), icono chevron SVG y opciones tipográficas.",
+  "frameworks": {
+    "html": {
+      "available": true,
+      "snippet": "<div class=\"relative w-full\">\n  <select class=\"w-full appearance-none bg-charcoal border border-slateBorder hover:border-slateBorder-focus rounded-xl px-4 py-2.5 pr-10 text-sm text-white focus:outline-none focus:border-pistachio disabled:opacity-60 transition-colors cursor-pointer shadow-inner\">\n    <option value=\"1\" class=\"bg-charcoal text-white\">Opción A</option>\n    <option value=\"2\" class=\"bg-charcoal text-white\">Opción B</option>\n  </select>\n  <div class=\"pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-muted\">\n    <svg class=\"w-4 h-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\">\n      <path d=\"M19 9l-7 7-7-7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n    </svg>\n  </div>\n</div>"
+    },
+    "angular": {
+      "available": true,
+      "selector": "st-dropdown-select",
+      "import": "import { DropdownSelectComponent } from '@synthex/refined-tech/angular';",
+      "snippet": "<st-dropdown-select [options]=\"opciones\" [(value)]=\"seleccionado\" label=\"Proyecto\" />"
+    },
+    "react": {
+      "available": true,
+      "component": "DropdownSelect",
+      "import": "import { DropdownSelect } from '@synthex/refined-tech/react';",
+      "snippet": "<DropdownSelect options={opciones} value={seleccionado} onChange={setSeleccionado} label=\"Proyecto\" />"
+    }
+  },
+  "ai_prompt_tag": "[SynthexComponent: dropdown-select | Angular: <st-dropdown-select> | Style: Charcoal Container / Pistachio Focus #E0F9B5 / Chevron SVG]"
+}

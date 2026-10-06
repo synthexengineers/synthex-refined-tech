@@ -1,0 +1,26 @@
+<div class="relative inline-flex items-center group/tooltip font-sans select-none js-help-tooltip">
+  <!-- Botón Trigger Discreto con Icono '?' -->
+  <button
+    type="button"
+    class="w-5 h-5 rounded-full bg-slateSurface border border-slateBorder text-muted hover:text-pistachio hover:border-pistachio/50 flex items-center justify-center text-xs font-mono transition-colors cursor-help focus:outline-none focus:border-pistachio"
+    aria-label="Más información"
+  >
+    ?
+  </button>
+
+  <!-- Burbuja Flotante de Ayuda Flotante (Tooltip) -->
+  <div
+    class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-2 rounded-xl bg-charcoal border border-slateBorder shadow-2xl text-xs text-white/90 whitespace-normal w-56 text-center opacity-0 scale-95 pointer-events-none group-hover/tooltip:opacity-100 group-hover/tooltip:scale-100 group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:scale-100 transition-all duration-200 ease-out z-50 origin-bottom"
+    role="tooltip"
+  >
+    <div class="flex items-center justify-center gap-1.5 mb-1 text-pistachio font-semibold font-mono text-xs">
+      <span class="w-1.5 h-1.5 rounded-full bg-pistachio"></span>
+      <span>Información Técnica</span>
+    </div>
+    <p class="text-xs text-muted leading-relaxed">
+      Los registros sellados en el ledger garantizan inmutabilidad mediante firmas SHA-256 encadenadas.
+    </p>
+    <!-- Flecha indicadora inferior -->
+    <div class="absolute top-full left-1/2 -translate-x-1/2 -mt-1 w-2 h-2 bg-charcoal border-r border-b border-slateBorder rotate-45"></div>
+  </div>
+</div>

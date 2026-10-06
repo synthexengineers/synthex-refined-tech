@@ -1,0 +1,26 @@
+{
+  "id": "SRT-DRP-02",
+  "slug": "animated-dropdown",
+  "name": "Desplegable con Animación Suave",
+  "category": "forms",
+  "description": "Menú desplegable con apertura fluida, transición suave de escala, opacidad y traslación vertical (cubic-bezier), rotación animada de chevron y soporte para selección activa y cierre exterior.",
+  "frameworks": {
+    "html": {
+      "available": true,
+      "snippet": "<div class=\"relative inline-block w-64 font-sans text-left js-animated-dropdown\">\n  <!-- Botón Trigger con Chevron animado -->\n  <button\n    type=\"button\"\n    class=\"w-full flex items-center justify-between gap-3 bg-charcoal border border-slateBorder hover:border-slateBorder-focus px-4 py-2.5 rounded-xl text-sm text-white focus:outline-none focus:border-pistachio transition-all cursor-pointer shadow-inner group\"\n    aria-haspopup=\"listbox\"\n    aria-expanded=\"false\"\n  >\n    <div class=\"flex items-center gap-2 truncate\">\n      <span class=\"w-2 h-2 rounded-full bg-pistachio shrink-0\"></span>\n      <span class=\"truncate js-dropdown-label\">Seleccionar opción</span>\n    </div>\n    <svg\n      class=\"w-4 h-4 text-muted transition-transform duration-200 ease-out group-hover:text-white shrink-0 js-dropdown-chevron\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      stroke-width=\"2\"\n      viewBox=\"0 0 24 24\"\n    >\n      <path d=\"M19 9l-7 7-7-7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n    </svg>\n  </button>\n\n  <!-- Panel Desplegable Flotante con animación suave -->\n  <div\n    class=\"absolute left-0 mt-2 w-full bg-slateSurface-card border border-slateBorder rounded-xl shadow-2xl py-1.5 z-40 overflow-hidden transition-all duration-200 ease-out origin-top opacity-0 scale-95 pointer-events-none js-dropdown-panel\"\n    role=\"listbox\"\n  >\n    <div class=\"px-3.5 py-1.5 text-xs font-mono text-muted uppercase tracking-wider border-b border-slateBorder/50\">\n      Opciones Disponibles\n    </div>\n    <button\n      type=\"button\"\n      class=\"w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-white flex items-center justify-between text-xs transition-colors cursor-pointer js-dropdown-item\"\n      data-value=\"opt-1\"\n    >\n      <span class=\"font-medium text-white\">Opción Primaria A</span>\n      <span class=\"text-pistachio font-bold\">✓</span>\n    </button>\n    <button\n      type=\"button\"\n      class=\"w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-muted hover:text-white flex items-center justify-between text-xs transition-colors cursor-pointer js-dropdown-item\"\n      data-value=\"opt-2\"\n    >\n      <span>Opción Secundaria B</span>\n    </button>\n    <button\n      type=\"button\"\n      class=\"w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-muted hover:text-white flex items-center justify-between text-xs transition-colors cursor-pointer js-dropdown-item\"\n      data-value=\"opt-3\"\n    >\n      <span>Opción Extendida C</span>\n    </button>\n  </div>\n</div>"
+    },
+    "angular": {
+      "available": true,
+      "selector": "st-animated-dropdown",
+      "import": "import { AnimatedDropdownComponent } from '@synthex/refined-tech/angular';",
+      "snippet": "<st-animated-dropdown [items]=\"opciones\" [(value)]=\"seleccion\" placeholder=\"Elegir entorno...\" />"
+    },
+    "react": {
+      "available": true,
+      "component": "AnimatedDropdown",
+      "import": "import { AnimatedDropdown } from '@synthex/refined-tech/react';",
+      "snippet": "<AnimatedDropdown items={opciones} value={seleccion} onChange={setSeleccion} placeholder=\"Elegir entorno...\" />"
+    }
+  },
+  "ai_prompt_tag": "[SynthexComponent: animated-dropdown | Angular: <st-animated-dropdown> | Style: Charcoal #111111 / Smooth Origin-Top Scale / Pistachio Accent #E0F9B5 / Chevron Rotation]"
+}
