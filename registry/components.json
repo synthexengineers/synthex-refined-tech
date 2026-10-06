@@ -3,8 +3,34 @@
   "title": "SynthexComponentRegistry",
   "description": "Catálogo canónico de componentes Synthex Refined Tech con identificadores cruzados por framework y estado de disponibilidad",
   "version": "1.2.0",
-  "updated_at": "2026-09-30",
+  "updated_at": "2026-10-06",
   "components": [
+    {
+      "id": "SRT-DRP-02",
+      "slug": "animated-dropdown",
+      "name": "Desplegable con Animación Suave",
+      "category": "forms",
+      "description": "Menú desplegable con apertura fluida, transición suave de escala, opacidad y traslación vertical (cubic-bezier), rotación animada de chevron y soporte para selección activa y cierre exterior.",
+      "frameworks": {
+        "html": {
+          "available": true,
+          "snippet": "<div class=\"relative inline-block w-64 font-sans text-left js-animated-dropdown\">\n  <!-- Botón Trigger con Chevron animado -->\n  <button\n    type=\"button\"\n    class=\"w-full flex items-center justify-between gap-3 bg-charcoal border border-slateBorder hover:border-slateBorder-focus px-4 py-2.5 rounded-xl text-sm text-white focus:outline-none focus:border-pistachio transition-all cursor-pointer shadow-inner group\"\n    aria-haspopup=\"listbox\"\n    aria-expanded=\"false\"\n  >\n    <div class=\"flex items-center gap-2 truncate\">\n      <span class=\"w-2 h-2 rounded-full bg-pistachio shrink-0\"></span>\n      <span class=\"truncate js-dropdown-label\">Seleccionar opción</span>\n    </div>\n    <svg\n      class=\"w-4 h-4 text-muted transition-transform duration-200 ease-out group-hover:text-white shrink-0 js-dropdown-chevron\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      stroke-width=\"2\"\n      viewBox=\"0 0 24 24\"\n    >\n      <path d=\"M19 9l-7 7-7-7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n    </svg>\n  </button>\n\n  <!-- Panel Desplegable Flotante con animación suave -->\n  <div\n    class=\"absolute left-0 mt-2 w-full bg-slateSurface-card border border-slateBorder rounded-xl shadow-2xl py-1.5 z-40 overflow-hidden transition-all duration-200 ease-out origin-top opacity-0 scale-95 pointer-events-none js-dropdown-panel\"\n    role=\"listbox\"\n  >\n    <div class=\"px-3.5 py-1.5 text-xs font-mono text-muted uppercase tracking-wider border-b border-slateBorder/50\">\n      Opciones Disponibles\n    </div>\n    <button\n      type=\"button\"\n      class=\"w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-white flex items-center justify-between text-xs transition-colors cursor-pointer js-dropdown-item\"\n      data-value=\"opt-1\"\n    >\n      <span class=\"font-medium text-white\">Opción Primaria A</span>\n      <span class=\"text-pistachio font-bold\">✓</span>\n    </button>\n    <button\n      type=\"button\"\n      class=\"w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-muted hover:text-white flex items-center justify-between text-xs transition-colors cursor-pointer js-dropdown-item\"\n      data-value=\"opt-2\"\n    >\n      <span>Opción Secundaria B</span>\n    </button>\n    <button\n      type=\"button\"\n      class=\"w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-muted hover:text-white flex items-center justify-between text-xs transition-colors cursor-pointer js-dropdown-item\"\n      data-value=\"opt-3\"\n    >\n      <span>Opción Extendida C</span>\n    </button>\n  </div>\n</div>"
+        },
+        "angular": {
+          "available": true,
+          "selector": "st-animated-dropdown",
+          "import": "import { AnimatedDropdownComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-animated-dropdown [items]=\"opciones\" [(value)]=\"seleccion\" placeholder=\"Elegir entorno...\" />"
+        },
+        "react": {
+          "available": true,
+          "component": "AnimatedDropdown",
+          "import": "import { AnimatedDropdown } from '@synthex/refined-tech/react';",
+          "snippet": "<AnimatedDropdown items={opciones} value={seleccion} onChange={setSeleccion} placeholder=\"Elegir entorno...\" />"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: animated-dropdown | Angular: <st-animated-dropdown> | Style: Charcoal #111111 / Smooth Origin-Top Scale / Pistachio Accent #E0F9B5 / Chevron Rotation]"
+    },
     {
       "id": "SRT-BDG-01",
       "slug": "badge-status",
@@ -26,7 +52,7 @@
         },
         "html": {
           "available": true,
-          "snippet": "<span class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-[#1E1E1E] text-[#E0F9B5] border border-[#2A2A2A]\">\n  <span class=\"w-1.5 h-1.5 rounded-full bg-[#E0F9B5]\"></span>\n  Ledger Sellado\n</span>"
+          "snippet": "<span class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-slateSurface text-pistachio border border-slateBorder\">\r\n  <span class=\"w-1.5 h-1.5 rounded-full bg-pistachio\"></span>\r\n  Ledger Sellado\r\n</span>"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: badge-status | Angular: <st-badge-status> | React: <BadgeStatus> | Style: Dark Container #1E1E1E / Static Pistachio Dot #E0F9B5 / Mono Font]"
@@ -52,7 +78,7 @@
         },
         "html": {
           "available": true,
-          "snippet": "<div class=\"p-5 rounded-2xl bg-[#1A1A1A] border border-[#2A2A2A] hover:border-[#E0F9B5]/40 transition-all flex flex-col gap-2 w-64 font-sans\">\n  <div class=\"w-7 h-7 rounded-lg bg-[#E0F9B5]/10 border border-[#E0F9B5]/20 flex items-center justify-center text-[#E0F9B5]\">\n    <svg class=\"w-4 h-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z\"/></svg>\n  </div>\n  <h4 class=\"text-xs font-semibold text-white\">Ciberseguridad y Criptografía</h4>\n  <p class=\"text-[11px] text-[#8E8E93] leading-relaxed\">Encadenamiento SHA-256 e inmutabilidad garantizada.</p>\n</div>"
+          "snippet": "<div class=\"p-5 rounded-2xl bg-slateSurface-card border border-slateBorder hover:border-pistachio/40 transition-all flex flex-col gap-2 w-64 font-sans\">\n  <div class=\"w-7 h-7 rounded-lg bg-pistachio/10 border border-pistachio/20 flex items-center justify-center text-pistachio\">\n    <svg class=\"w-4 h-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z\"/></svg>\n  </div>\n  <h4 class=\"text-xs font-semibold text-white\">Ciberseguridad y Criptografía</h4>\n  <p class=\"text-xs text-muted leading-relaxed\">Encadenamiento SHA-256 e inmutabilidad garantizada.</p>\n</div>"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: bento-grid-card | Angular: <st-bento-card> | React: <BentoGridCard> | Style: Bento Card #1A1A1A / Border #2A2A2A / Pistachio Icon Box]"
@@ -78,7 +104,7 @@
         },
         "html": {
           "available": true,
-          "snippet": "<button class=\"bg-transparent text-[#E0F9B5] border border-[#E0F9B5]/70 hover:bg-[#E0F9B5]/10 hover:border-[#E0F9B5] px-4 py-2 rounded-md font-medium text-xs transition-colors shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer font-sans\">\n  Exportar Ledger\n</button>"
+          "snippet": "<button class=\"bg-transparent text-pistachio border border-pistachio/70 hover:bg-pistachio/10 hover:border-pistachio px-4 py-2 rounded-md font-medium text-xs transition-colors shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer font-sans\">\r\n  Exportar Ledger\r\n</button>"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: button-outline | Angular: <st-button-outline> | Style: Transparent / Pistachio Border #E0F9B5]"
@@ -104,7 +130,7 @@
         },
         "html": {
           "available": true,
-          "snippet": "<button class=\"bg-[#E0F9B5] text-[#111111] hover:bg-[#CCF586] px-4 py-2 rounded-md font-medium text-xs transition-colors shadow-sm active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer\">\n  Confirmar Acción\n</button>"
+          "snippet": "<button class=\"bg-pistachio text-charcoal hover:bg-pistachio-hover px-4 py-2 rounded-md font-medium text-xs transition-colors shadow-sm active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer\">\r\n  Confirmar Acción\r\n</button>"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: button-primary | Angular: <st-button-primary> | React: <ButtonPrimary> | Style: Pistachio #E0F9B5 / Charcoal #111111]"
@@ -130,7 +156,7 @@
         },
         "html": {
           "available": true,
-          "snippet": "<button class=\"bg-[#1E1E1E] text-white border border-[#2A2A2A] hover:bg-[#2A2A2A] hover:border-[#3A3A3A] px-4 py-2 rounded-md font-medium text-xs transition-colors shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer font-sans\">\n  Cancelar\n</button>"
+          "snippet": "<button class=\"bg-slateSurface text-white border border-slateBorder hover:bg-slateBorder hover:border-slateBorder-focus px-4 py-2 rounded-md font-medium text-xs transition-colors shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer font-sans\">\r\n  Cancelar\r\n</button>"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: button-secondary | Angular: <st-button-secondary> | Style: Slate #1E1E1E / Border #2A2A2A]"
@@ -156,10 +182,36 @@
         },
         "html": {
           "available": true,
-          "snippet": "<button class=\"flex items-center justify-between gap-3 bg-[#1E1E1E] text-[#8E8E93] border border-[#2A2A2A] px-3 py-1.5 rounded-md text-xs hover:border-[#E0F9B5]/40 transition-colors w-48 cursor-pointer\">\n  <span class=\"flex items-center gap-1.5\">\n    <svg class=\"w-3.5 h-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z\"/></svg>\n    <span>Buscar o ejecutar...</span>\n  </span>\n  <kbd class=\"bg-[#111111] border border-[#2A2A2A] text-[10px] px-1.5 py-0.5 rounded text-white font-mono\">Ctrl K</kbd>\n</button>"
+          "snippet": "<button class=\"flex items-center justify-between gap-3 bg-slateSurface text-muted border border-slateBorder px-3 py-1.5 rounded-md text-xs hover:border-pistachio/40 transition-colors w-48 cursor-pointer\">\n  <span class=\"flex items-center gap-1.5\">\n    <svg class=\"w-3.5 h-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z\"/></svg>\n    <span>Buscar o ejecutar...</span>\n  </span>\n  <kbd class=\"bg-charcoal border border-slateBorder text-xs px-1.5 py-0.5 rounded text-white font-mono\">Ctrl K</kbd>\n</button>"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: command-k-trigger | Angular: <st-command-k-trigger> | React: <CommandKTrigger> | Style: Slate Container #1E1E1E / Muted Text / Keyboard Badge]"
+    },
+    {
+      "id": "SRT-INP-02",
+      "slug": "dropdown-select",
+      "name": "Selector Desplegable Primario",
+      "category": "forms",
+      "description": "Selector desplegable primario con estilo oscuro SRT (bg-charcoal), borde sutil (border-slateBorder), foco pistacho (border-pistachio), icono chevron SVG y opciones tipográficas.",
+      "frameworks": {
+        "html": {
+          "available": true,
+          "snippet": "<div class=\"relative w-full\">\n  <select class=\"w-full appearance-none bg-charcoal border border-slateBorder hover:border-slateBorder-focus rounded-xl px-4 py-2.5 pr-10 text-sm text-white focus:outline-none focus:border-pistachio disabled:opacity-60 transition-colors cursor-pointer shadow-inner\">\n    <option value=\"1\" class=\"bg-charcoal text-white\">Opción A</option>\n    <option value=\"2\" class=\"bg-charcoal text-white\">Opción B</option>\n  </select>\n  <div class=\"pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-muted\">\n    <svg class=\"w-4 h-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\">\n      <path d=\"M19 9l-7 7-7-7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n    </svg>\n  </div>\n</div>"
+        },
+        "angular": {
+          "available": true,
+          "selector": "st-dropdown-select",
+          "import": "import { DropdownSelectComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-dropdown-select [options]=\"opciones\" [(value)]=\"seleccionado\" label=\"Proyecto\" />"
+        },
+        "react": {
+          "available": true,
+          "component": "DropdownSelect",
+          "import": "import { DropdownSelect } from '@synthex/refined-tech/react';",
+          "snippet": "<DropdownSelect options={opciones} value={seleccionado} onChange={setSeleccionado} label=\"Proyecto\" />"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: dropdown-select | Angular: <st-dropdown-select> | Style: Charcoal Container / Pistachio Focus #E0F9B5 / Chevron SVG]"
     },
     {
       "id": "SRT-GSAP-FBT01",
@@ -176,7 +228,7 @@
         },
         "html": {
           "available": true,
-          "snippet": "<div class=\"w-full h-16 bg-[#111111] border border-[#2A2A2A] rounded-xl overflow-hidden flex items-center justify-center cursor-pointer relative\">\n  <svg class=\"w-full h-12\" viewBox=\"0 0 1440 320\" preserveAspectRatio=\"none\">\n    <path fill=\"#E0F9B5\" d=\"M 0,160 Q 720,160 1440,160 L 1440,320 L 0,320 Z\"></path>\n  </svg>\n  <span class=\"absolute text-xs font-mono text-[#111111] font-bold\">\n    Rebote Elástico GSAP\n  </span>\n</div>"
+          "snippet": "<div class=\"w-full h-16 bg-charcoal border border-slateBorder rounded-xl overflow-hidden flex items-center justify-center cursor-pointer relative\">\r\n  <svg class=\"w-full h-12\" viewBox=\"0 0 1440 320\" preserveAspectRatio=\"none\">\r\n    <path fill=\"#E0F9B5\" d=\"M 0,160 Q 720,160 1440,160 L 1440,320 L 0,320 Z\"></path>\r\n  </svg>\r\n  <span class=\"absolute text-xs font-mono text-charcoal font-bold\">\r\n    Rebote Elástico GSAP\r\n  </span>\r\n</div>"
         },
         "react": {
           "available": true,
@@ -202,7 +254,7 @@
         },
         "html": {
           "available": true,
-          "snippet": "<button class=\"js-mag-btn px-4 py-2.5 rounded-lg bg-[#1E1E1E] text-white border border-[#2A2A2A] text-sm font-medium hover:border-[#E0F9B5] transition-colors cursor-pointer select-none inline-flex items-center gap-2\">\n  <span class=\"w-2 h-2 rounded-full bg-[#E0F9B5]\"></span>\n  <span>Imán GSAP</span>\n</button>"
+          "snippet": "<button class=\"js-mag-btn px-4 py-2.5 rounded-lg bg-slateSurface text-white border border-slateBorder text-sm font-medium hover:border-pistachio transition-colors cursor-pointer select-none inline-flex items-center gap-2\">\r\n  <span class=\"w-2 h-2 rounded-full bg-pistachio\"></span>\r\n  <span>Imán GSAP</span>\r\n</button>"
         },
         "react": {
           "available": true,
@@ -228,7 +280,7 @@
         },
         "html": {
           "available": true,
-          "snippet": "<!-- Preloader Cinemático Oficial Synthex (Metamorfosis Geométrica con MorphSVG) -->\n<div class=\"p-6 bg-[#111111] border border-[#2A2A2A] rounded-xl flex flex-col items-center justify-center gap-4 w-full\">\n  <svg\n    id=\"preloader-master-svg\"\n    xmlns=\"http://www.w3.org/2000/svg\"\n    viewBox=\"0 0 350 100\"\n    class=\"w-full max-w-[420px] overflow-visible\"\n  >\n    <defs>\n      <path id=\"target-bracket-left\" d=\"M 40 29 L 18 50 L 40 71 L 44.5 66.5 L 27 50 L 44.5 33.5 Z\" />\n      <path id=\"target-slash\" d=\"M 50.5 70 L 64.5 30 L 68.5 31.5 L 54.5 71.5 Z\" />\n      <path id=\"target-bracket-right\" d=\"M 74 29 L 96 50 L 74 71 L 69.5 66.5 L 87 50 L 69.5 33.5 Z\" />\n      <path id=\"target-char-s\" d=\"M135.12 68.59L135.12 68.59Q130.42 68.59 127.02 67.08Q123.62 65.57 120.86 62.38L120.86 62.38L126.37 56.93Q128.21 59.09 130.42 60.22Q132.64 61.36 135.66 61.36L135.66 61.36Q138.36 61.36 139.84 60.39Q141.33 59.41 141.33 57.69L141.33 57.69Q141.33 55.90 140.03 54.82Q138.74 53.74 136.71 53.02Q134.69 52.29 132.39 51.45Q130.10 50.61 128.05 49.34Q125.99 48.07 124.72 45.97Q123.46 43.86 123.46 40.51L123.46 40.51Q123.46 37.00 125.16 34.49Q126.86 31.98 129.88 30.63Q132.91 29.28 136.85 29.28L136.85 29.28Q140.84 29.28 144.16 30.71Q147.49 32.14 149.65 34.52L149.65 34.52L144.14 39.97Q142.41 38.19 140.66 37.33Q138.90 36.46 136.69 36.46L136.69 36.46Q134.42 36.46 133.15 37.30Q131.88 38.14 131.88 39.70L131.88 39.70Q131.88 41.38 133.15 42.35Q134.42 43.32 136.47 44.05Q138.52 44.78 140.82 45.62Q143.11 46.45 145.14 47.78Q147.16 49.10 148.46 51.29Q149.75 53.47 149.75 56.93L149.75 56.93Q149.75 62.44 145.87 65.52Q141.98 68.59 135.12 68.59Z\" />\n      <path id=\"target-char-y\" d=\"M164.23 79.07L155.75 79.07L161.69 66.22L151.70 41.76L160.61 41.76L165.85 57.74L171.19 41.76L180.10 41.76L168.87 68.11L164.23 79.07Z\" />\n      <path id=\"target-char-n\" d=\"M191.50 68L183.23 68L183.23 41.76L191.50 41.76L191.50 43.86Q194.41 41.22 198.84 41.22L198.84 41.22Q201.70 41.22 203.97 42.59Q206.24 43.97 207.53 46.24Q208.83 48.51 208.83 51.21L208.83 51.21L208.83 68L200.57 68L200.57 53.04Q200.57 50.99 199.30 49.72Q198.03 48.45 196.09 48.45L196.09 48.45Q194.09 48.45 192.79 49.72Q191.50 50.99 191.50 53.04L191.50 53.04L191.50 68Z\" />\n      <path id=\"target-char-t\" d=\"M226.11 68L217.85 68L217.85 48.78L211.91 48.78L211.91 41.76L217.85 41.76L217.85 30.90L226.11 30.90L226.11 41.76L232.05 41.76L232.05 48.78L226.11 48.78L226.11 68Z\" />\n      <path id=\"target-char-h\" d=\"M243.93 68L235.67 68L235.67 28.80L243.93 28.80L243.93 43.70Q246.74 41.22 251.00 41.22L251.00 41.22Q254.03 41.22 256.35 42.48Q258.67 43.75 259.97 46.02Q261.26 48.29 261.26 51.21L261.26 51.21L261.26 68L253.00 68L253.00 53.04Q253.00 50.99 251.73 49.72Q250.46 48.45 248.52 48.45L248.52 48.45Q246.52 48.45 245.23 49.72Q243.93 50.99 243.93 53.04L243.93 53.04L243.93 68Z\" />\n      <path id=\"target-char-e\" d=\"M279.52 68.59L279.52 68.59Q275.25 68.59 271.93 66.84Q268.61 65.08 266.72 61.98Q264.83 58.87 264.83 54.88L264.83 54.88Q264.83 50.94 266.69 47.86Q268.55 44.78 271.74 42.97Q274.93 41.16 278.92 41.16L278.92 41.16Q282.76 41.16 285.75 42.86Q288.75 44.56 290.45 47.51Q292.15 50.45 292.15 54.28L292.15 54.28Q292.15 55.74 291.77 57.58L291.77 57.58L272.98 57.63Q273.63 59.85 275.30 61.03Q276.98 62.22 279.46 62.22L279.46 62.22Q283.40 62.22 285.73 59.52L285.73 59.52L290.26 64.06Q288.32 66.33 285.56 67.46Q282.81 68.59 279.52 68.59ZM278.98 47.48L278.98 47.48Q276.71 47.48 275.14 48.67Q273.58 49.86 272.98 51.96L272.98 51.96L284.43 51.91Q283.40 47.48 278.98 47.48Z\" />\n      <path id=\"target-char-x\" d=\"M302.52 68L293.50 68L302.90 54.61L293.99 41.76L303.65 41.76L308.03 48.88L312.46 41.76L321.42 41.76L312.67 54.45L321.96 68L312.40 68L307.54 60.17L302.52 68Z\" />\n    </defs>\n    <g id=\"preloader-morph-group\">\n      <path id=\"morph-shape-0\" d=\"M 18 50 L 44 32 L 44 68 Z\" fill=\"#E0F9B5\" />\n      <path id=\"morph-shape-1\" d=\"M 54 30 L 63 30 L 63 70 L 54 70 Z\" fill=\"#E0F9B5\" />\n      <path id=\"morph-shape-2\" d=\"M 96 50 L 70 68 L 70 32 Z\" fill=\"#E0F9B5\" />\n      <path id=\"morph-shape-3\" d=\"M 135 34 A 16 16 0 1 0 135 66 A 16 16 0 1 0 135 34 Z\" fill=\"#FFFFFF\" />\n      <path id=\"morph-shape-4\" d=\"M 152 40 L 180 40 L 166 75 Z\" fill=\"#FFFFFF\" />\n      <path id=\"morph-shape-5\" d=\"M 183 41 L 209 41 L 209 67 L 183 67 Z\" fill=\"#FFFFFF\" />\n      <path id=\"morph-shape-6\" d=\"M 215 31 L 229 31 L 229 68 L 215 68 Z\" fill=\"#FFFFFF\" />\n      <path id=\"morph-shape-7\" d=\"M 235 29 L 261 29 L 261 68 L 235 68 Z\" fill=\"#FFFFFF\" />\n      <path id=\"morph-shape-8\" d=\"M 278 41 A 14 14 0 1 0 278 69 A 14 14 0 1 0 278 41 Z\" fill=\"#FFFFFF\" />\n      <path id=\"morph-shape-9\" d=\"M 308 41 L 322 55 L 308 69 L 294 55 Z\" fill=\"#FFFFFF\" />\n    </g>\n  </svg>\n</div>"
+          "snippet": "<!-- Preloader Cinemático Oficial Synthex (Metamorfosis Geométrica con MorphSVG) -->\r\n<div class=\"p-6 bg-charcoal border border-slateBorder rounded-xl flex flex-col items-center justify-center gap-4 w-full\">\r\n  <svg\r\n    id=\"preloader-master-svg\"\r\n    xmlns=\"http://www.w3.org/2000/svg\"\r\n    viewBox=\"0 0 350 100\"\r\n    class=\"w-full max-w-[420px] overflow-visible\"\r\n  >\r\n    <defs>\r\n      <path id=\"target-bracket-left\" d=\"M 40 29 L 18 50 L 40 71 L 44.5 66.5 L 27 50 L 44.5 33.5 Z\" />\r\n      <path id=\"target-slash\" d=\"M 50.5 70 L 64.5 30 L 68.5 31.5 L 54.5 71.5 Z\" />\r\n      <path id=\"target-bracket-right\" d=\"M 74 29 L 96 50 L 74 71 L 69.5 66.5 L 87 50 L 69.5 33.5 Z\" />\r\n      <path id=\"target-char-s\" d=\"M135.12 68.59L135.12 68.59Q130.42 68.59 127.02 67.08Q123.62 65.57 120.86 62.38L120.86 62.38L126.37 56.93Q128.21 59.09 130.42 60.22Q132.64 61.36 135.66 61.36L135.66 61.36Q138.36 61.36 139.84 60.39Q141.33 59.41 141.33 57.69L141.33 57.69Q141.33 55.90 140.03 54.82Q138.74 53.74 136.71 53.02Q134.69 52.29 132.39 51.45Q130.10 50.61 128.05 49.34Q125.99 48.07 124.72 45.97Q123.46 43.86 123.46 40.51L123.46 40.51Q123.46 37.00 125.16 34.49Q126.86 31.98 129.88 30.63Q132.91 29.28 136.85 29.28L136.85 29.28Q140.84 29.28 144.16 30.71Q147.49 32.14 149.65 34.52L149.65 34.52L144.14 39.97Q142.41 38.19 140.66 37.33Q138.90 36.46 136.69 36.46L136.69 36.46Q134.42 36.46 133.15 37.30Q131.88 38.14 131.88 39.70L131.88 39.70Q131.88 41.38 133.15 42.35Q134.42 43.32 136.47 44.05Q138.52 44.78 140.82 45.62Q143.11 46.45 145.14 47.78Q147.16 49.10 148.46 51.29Q149.75 53.47 149.75 56.93L149.75 56.93Q149.75 62.44 145.87 65.52Q141.98 68.59 135.12 68.59Z\" />\r\n      <path id=\"target-char-y\" d=\"M164.23 79.07L155.75 79.07L161.69 66.22L151.70 41.76L160.61 41.76L165.85 57.74L171.19 41.76L180.10 41.76L168.87 68.11L164.23 79.07Z\" />\r\n      <path id=\"target-char-n\" d=\"M191.50 68L183.23 68L183.23 41.76L191.50 41.76L191.50 43.86Q194.41 41.22 198.84 41.22L198.84 41.22Q201.70 41.22 203.97 42.59Q206.24 43.97 207.53 46.24Q208.83 48.51 208.83 51.21L208.83 51.21L208.83 68L200.57 68L200.57 53.04Q200.57 50.99 199.30 49.72Q198.03 48.45 196.09 48.45L196.09 48.45Q194.09 48.45 192.79 49.72Q191.50 50.99 191.50 53.04L191.50 53.04L191.50 68Z\" />\r\n      <path id=\"target-char-t\" d=\"M226.11 68L217.85 68L217.85 48.78L211.91 48.78L211.91 41.76L217.85 41.76L217.85 30.90L226.11 30.90L226.11 41.76L232.05 41.76L232.05 48.78L226.11 48.78L226.11 68Z\" />\r\n      <path id=\"target-char-h\" d=\"M243.93 68L235.67 68L235.67 28.80L243.93 28.80L243.93 43.70Q246.74 41.22 251.00 41.22L251.00 41.22Q254.03 41.22 256.35 42.48Q258.67 43.75 259.97 46.02Q261.26 48.29 261.26 51.21L261.26 51.21L261.26 68L253.00 68L253.00 53.04Q253.00 50.99 251.73 49.72Q250.46 48.45 248.52 48.45L248.52 48.45Q246.52 48.45 245.23 49.72Q243.93 50.99 243.93 53.04L243.93 53.04L243.93 68Z\" />\r\n      <path id=\"target-char-e\" d=\"M279.52 68.59L279.52 68.59Q275.25 68.59 271.93 66.84Q268.61 65.08 266.72 61.98Q264.83 58.87 264.83 54.88L264.83 54.88Q264.83 50.94 266.69 47.86Q268.55 44.78 271.74 42.97Q274.93 41.16 278.92 41.16L278.92 41.16Q282.76 41.16 285.75 42.86Q288.75 44.56 290.45 47.51Q292.15 50.45 292.15 54.28L292.15 54.28Q292.15 55.74 291.77 57.58L291.77 57.58L272.98 57.63Q273.63 59.85 275.30 61.03Q276.98 62.22 279.46 62.22L279.46 62.22Q283.40 62.22 285.73 59.52L285.73 59.52L290.26 64.06Q288.32 66.33 285.56 67.46Q282.81 68.59 279.52 68.59ZM278.98 47.48L278.98 47.48Q276.71 47.48 275.14 48.67Q273.58 49.86 272.98 51.96L272.98 51.96L284.43 51.91Q283.40 47.48 278.98 47.48Z\" />\r\n      <path id=\"target-char-x\" d=\"M302.52 68L293.50 68L302.90 54.61L293.99 41.76L303.65 41.76L308.03 48.88L312.46 41.76L321.42 41.76L312.67 54.45L321.96 68L312.40 68L307.54 60.17L302.52 68Z\" />\r\n    </defs>\r\n    <g id=\"preloader-morph-group\">\r\n      <path id=\"morph-shape-0\" d=\"M 18 50 L 44 32 L 44 68 Z\" fill=\"#E0F9B5\" />\r\n      <path id=\"morph-shape-1\" d=\"M 54 30 L 63 30 L 63 70 L 54 70 Z\" fill=\"#E0F9B5\" />\r\n      <path id=\"morph-shape-2\" d=\"M 96 50 L 70 68 L 70 32 Z\" fill=\"#E0F9B5\" />\r\n      <path id=\"morph-shape-3\" d=\"M 135 34 A 16 16 0 1 0 135 66 A 16 16 0 1 0 135 34 Z\" fill=\"#FFFFFF\" />\r\n      <path id=\"morph-shape-4\" d=\"M 152 40 L 180 40 L 166 75 Z\" fill=\"#FFFFFF\" />\r\n      <path id=\"morph-shape-5\" d=\"M 183 41 L 209 41 L 209 67 L 183 67 Z\" fill=\"#FFFFFF\" />\r\n      <path id=\"morph-shape-6\" d=\"M 215 31 L 229 31 L 229 68 L 215 68 Z\" fill=\"#FFFFFF\" />\r\n      <path id=\"morph-shape-7\" d=\"M 235 29 L 261 29 L 261 68 L 235 68 Z\" fill=\"#FFFFFF\" />\r\n      <path id=\"morph-shape-8\" d=\"M 278 41 A 14 14 0 1 0 278 69 A 14 14 0 1 0 278 41 Z\" fill=\"#FFFFFF\" />\r\n      <path id=\"morph-shape-9\" d=\"M 308 41 L 322 55 L 308 69 L 294 55 Z\" fill=\"#FFFFFF\" />\r\n    </g>\r\n  </svg>\r\n</div>"
         },
         "react": {
           "available": true,
@@ -238,6 +290,32 @@
         }
       },
       "ai_prompt_tag": "[SynthexAnimation: gsap-preloader | Angular: <st-preloader> | GSAP MorphSVGPlugin / Geometric Morph to Synthex Brand Identity]"
+    },
+    {
+      "id": "SRT-TLP-01",
+      "slug": "help-tooltip",
+      "name": "Tooltip de Ayuda Flotante",
+      "category": "feedback",
+      "description": "Burbuja de ayuda contextual accesible con icono técnico '?' discreto, despliegue flotante suave en hover/focus con micro-flecha, micro-borde SRT de 1px, fondo charcoal y tipografía legible.",
+      "frameworks": {
+        "html": {
+          "available": true,
+          "snippet": "<div class=\"relative inline-flex items-center group/tooltip font-sans select-none js-help-tooltip\">\n  <!-- Botón Trigger Discreto con Icono '?' -->\n  <button\n    type=\"button\"\n    class=\"w-5 h-5 rounded-full bg-slateSurface border border-slateBorder text-muted hover:text-pistachio hover:border-pistachio/50 flex items-center justify-center text-xs font-mono transition-colors cursor-help focus:outline-none focus:border-pistachio\"\n    aria-label=\"Más información\"\n  >\n    ?\n  </button>\n\n  <!-- Burbuja Flotante de Ayuda Flotante (Tooltip) -->\n  <div\n    class=\"absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-2 rounded-xl bg-charcoal border border-slateBorder shadow-2xl text-xs text-white/90 whitespace-normal w-56 text-center opacity-0 scale-95 pointer-events-none group-hover/tooltip:opacity-100 group-hover/tooltip:scale-100 group-focus-within/tooltip:opacity-100 group-focus-within/tooltip:scale-100 transition-all duration-200 ease-out z-50 origin-bottom\"\n    role=\"tooltip\"\n  >\n    <div class=\"flex items-center justify-center gap-1.5 mb-1 text-pistachio font-semibold font-mono text-xs\">\n      <span class=\"w-1.5 h-1.5 rounded-full bg-pistachio\"></span>\n      <span>Información Técnica</span>\n    </div>\n    <p class=\"text-xs text-muted leading-relaxed\">\n      Los registros sellados en el ledger garantizan inmutabilidad mediante firmas SHA-256 encadenadas.\n    </p>\n    <!-- Flecha indicadora inferior -->\n    <div class=\"absolute top-full left-1/2 -translate-x-1/2 -mt-1 w-2 h-2 bg-charcoal border-r border-b border-slateBorder rotate-45\"></div>\n  </div>\n</div>"
+        },
+        "angular": {
+          "available": true,
+          "selector": "st-help-tooltip",
+          "import": "import { HelpTooltipComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-help-tooltip text=\"Firmas criptográficas SHA-256 encadenadas\" title=\"Información\" />"
+        },
+        "react": {
+          "available": true,
+          "component": "HelpTooltip",
+          "import": "import { HelpTooltip } from '@synthex/refined-tech/react';",
+          "snippet": "<HelpTooltip text=\"Firmas criptográficas SHA-256 encadenadas\" title=\"Información\" />"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: help-tooltip | Angular: <st-help-tooltip> | Style: Charcoal #111111 / Smooth Origin-Bottom / Slate Border #2A2A2A / Pistachio Accent #E0F9B5]"
     },
     {
       "id": "SRT-INP-01",
@@ -260,7 +338,7 @@
         },
         "html": {
           "available": true,
-          "snippet": "<input\n  type=\"text\"\n  class=\"bg-[#111111] border border-[#2A2A2A] focus:border-[#E0F9B5] focus:outline-none focus:ring-1 focus:ring-[#E0F9B5] text-white px-3 py-1.5 rounded-md text-xs font-mono transition-all w-48 placeholder-[#8E8E93]\"\n  placeholder=\"B12345678\"\n/>"
+          "snippet": "<input\r\n  type=\"text\"\r\n  class=\"bg-charcoal border border-slateBorder focus:border-pistachio focus:outline-none focus:ring-1 focus:ring-pistachio text-white px-3 py-1.5 rounded-md text-xs font-mono transition-all w-48 placeholder-muted\"\r\n  placeholder=\"B12345678\"\r\n/>"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: input-text | Angular: <st-input-text> | React: <InputText> | Style: Charcoal #111111 / Border #2A2A2A / Focus Pistachio #E0F9B5]"
@@ -286,7 +364,7 @@
         },
         "html": {
           "available": true,
-          "snippet": "<div class=\"p-6 rounded-2xl bg-[#1A1A1A] border border-[#2A2A2A] max-w-sm w-full text-center flex flex-col items-center gap-3 font-sans\">\n  <div class=\"w-10 h-10 rounded-xl bg-[#E0F9B5]/10 border border-[#E0F9B5]/20 flex items-center justify-center text-[#E0F9B5]\">\n    <svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\">\n      <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z\"/>\n    </svg>\n  </div>\n  <h3 class=\"text-sm font-semibold text-white\">Revisa tu bandeja de entrada</h3>\n  <p class=\"text-xs text-[#8E8E93] leading-relaxed\">\n    Hemos enviado un enlace de acceso seguro a <span class=\"text-white font-mono\">cliente@empresa.com</span>.\n  </p>\n  <button type=\"button\" class=\"mt-2 text-xs text-[#E0F9B5] hover:underline cursor-pointer\">\n    Reenviar enlace de acceso\n  </button>\n</div>"
+          "snippet": "<div class=\"p-6 rounded-2xl bg-slateSurface-card border border-slateBorder max-w-sm w-full text-center flex flex-col items-center gap-3 font-sans\">\r\n  <div class=\"w-10 h-10 rounded-xl bg-pistachio/10 border border-pistachio/20 flex items-center justify-center text-pistachio\">\r\n    <svg class=\"w-5 h-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\">\r\n      <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z\"/>\r\n    </svg>\r\n  </div>\r\n  <h3 class=\"text-sm font-semibold text-white\">Revisa tu bandeja de entrada</h3>\r\n  <p class=\"text-xs text-muted leading-relaxed\">\r\n    Hemos enviado un enlace de acceso seguro a <span class=\"text-white font-mono\">cliente@empresa.com</span>.\r\n  </p>\r\n  <button type=\"button\" class=\"mt-2 text-xs text-pistachio hover:underline cursor-pointer\">\r\n    Reenviar enlace de acceso\r\n  </button>\r\n</div>"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: magic-link-card | Angular: <st-magic-link-card> | Style: Slate Card #1A1A1A / Border #2A2A2A / Pistachio Verification Accent]"
@@ -312,7 +390,7 @@
         },
         "html": {
           "available": true,
-          "snippet": "<div class=\"w-10 h-10 rounded-xl bg-[#E0F9B5] flex items-center justify-center shadow-sm\">\n  <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"24\" height=\"24\">\n    <g stroke=\"#111111\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" transform=\"translate(41, 56)\">\n      <polyline points=\"40,24 14,46 40,68\" />\n      <line x1=\"53\" y1=\"72\" x2=\"69\" y2=\"20\" />\n      <polyline points=\"82,24 108,46 82,68\" />\n    </g>\n  </svg>\n</div>"
+          "snippet": "<div class=\"w-10 h-10 rounded-xl bg-pistachio flex items-center justify-center shadow-sm\">\r\n  <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"24\" height=\"24\">\r\n    <g stroke=\"#111111\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" transform=\"translate(41, 56)\">\r\n      <polyline points=\"40,24 14,46 40,68\" />\r\n      <line x1=\"53\" y1=\"72\" x2=\"69\" y2=\"20\" />\r\n      <polyline points=\"82,24 108,46 82,68\" />\r\n    </g>\r\n  </svg>\r\n</div>"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: manifesto-icon-box | Squircle Pistachio #E0F9B5 / Official Pure SVG Logo #111111]"
@@ -338,10 +416,36 @@
         },
         "html": {
           "available": true,
-          "snippet": "<div class=\"p-4 rounded-xl bg-[#1E1E1E] border border-[#2A2A2A] flex flex-col gap-1 w-56 font-sans\">\n  <span class=\"text-[10px] text-[#8E8E93] uppercase font-mono tracking-wider\">Facturación 3T</span>\n  <span class=\"text-2xl font-bold text-white font-mono\">14.850 €</span>\n  <span class=\"text-[11px] text-[#E0F9B5] font-mono\">↑ +12.4% vs anterior</span>\n</div>"
+          "snippet": "<div class=\"p-4 rounded-xl bg-slateSurface border border-slateBorder flex flex-col gap-1 w-56 font-sans\">\n  <span class=\"text-xs text-muted uppercase font-mono tracking-wider\">Facturación 3T</span>\n  <span class=\"text-2xl font-bold text-white font-mono\">14.850 €</span>\n  <span class=\"text-xs text-pistachio font-mono\">↑ +12.4% vs anterior</span>\n</div>"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: metric-card | Angular: <st-metric-card> | React: <MetricCard> | Style: Bento Card #1E1E1E / Border #2A2A2A / White Large Figure / Pistachio Trend]"
+    },
+    {
+      "id": "SRT-MOD-01",
+      "slug": "modal-dialog",
+      "name": "Diálogo Modal Accesible SRT",
+      "category": "overlays",
+      "description": "Diálogo modal con cobertura total de viewport (fixed inset-0 w-screen h-screen), backdrop difuminado (bg-black/80 backdrop-blur-md), cierre al clic exterior, botón de cierre 'X' SVG refinado y contenedor scrolleable.",
+      "frameworks": {
+        "html": {
+          "available": true,
+          "snippet": "<div class=\"fixed inset-0 w-screen h-screen z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md\">\n  <div class=\"w-full max-w-lg bg-charcoal-card border border-slateBorder rounded-2xl p-6 sm:p-8 space-y-5 shadow-2xl relative\">\n    <div class=\"flex items-center justify-between pb-3 border-b border-slateBorder/60\">\n      <h2 class=\"text-xl font-bold text-white font-display\">Confirmar Operación</h2>\n      <button class=\"w-8 h-8 rounded-lg text-muted hover:text-white hover:bg-slateSurface transition-colors flex items-center justify-center cursor-pointer\">\n        <svg class=\"w-4 h-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\">\n          <path d=\"M18 6L6 18M6 6l12 12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n        </svg>\n      </button>\n    </div>\n    <div class=\"text-sm text-white/80 leading-relaxed\">\n      Contenido descriptivo del diálogo modal con tipografía refinada y micro-bordes canónicos.\n    </div>\n    <div class=\"flex items-center justify-end gap-3 pt-2\">\n      <button class=\"px-4 py-2 rounded-lg text-xs font-mono text-muted bg-slateSurface border border-slateBorder hover:text-white transition-colors\">\n        Cancelar\n      </button>\n      <button class=\"px-4 py-2 rounded-lg text-xs font-mono text-charcoal bg-pistachio hover:bg-pistachio-hover font-semibold transition-colors\">\n        Confirmar\n      </button>\n    </div>\n  </div>\n</div>"
+        },
+        "angular": {
+          "available": true,
+          "selector": "st-modal-dialog",
+          "import": "import { ModalDialogComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-modal-dialog [visible]=\"abierto\" [title]=\"'Título'\" (closed)=\"abierto = false\">\n  <p>Contenido</p>\n</st-modal-dialog>"
+        },
+        "react": {
+          "available": true,
+          "component": "ModalDialog",
+          "import": "import { ModalDialog } from '@synthex/refined-tech/react';",
+          "snippet": "<ModalDialog isOpen={abierto} onClose={() => setAbierto(false)} title=\"Título\">\n  <p>Contenido</p>\n</ModalDialog>"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: modal-dialog | Angular: <st-modal-dialog> | Backdrop: w-screen h-screen bg-black/80 backdrop-blur-md | Close: Backdrop Click + SVG X]"
     },
     {
       "id": "SRT-TBL-01",
@@ -364,7 +468,7 @@
         },
         "html": {
           "available": true,
-          "snippet": "<div class=\"flex items-center justify-between py-2 px-3 bg-[#111111] hover:bg-[#161616] border-b border-[#2A2A2A] text-xs font-mono transition-colors\">\n  <div class=\"flex items-center gap-3\">\n    <span class=\"text-[#8E8E93] w-12 font-medium\">#1042</span>\n    <button type=\"button\" class=\"text-[#E0F9B5] hover:underline cursor-pointer select-none font-medium\">\n      e3b0c442...b855\n    </button>\n  </div>\n  <div class=\"flex items-center gap-4\">\n    <span class=\"text-[#8E8E93] text-[11px]\">2026-09-29 12:30:00</span>\n    <span class=\"inline-flex items-center gap-1.5 text-[11px] text-[#E0F9B5]\">\n      <span class=\"w-1.5 h-1.5 rounded-full bg-[#E0F9B5]\"></span>\n      Sellado\n    </span>\n  </div>\n</div>"
+          "snippet": "<div class=\"flex items-center justify-between py-2 px-3 bg-charcoal hover:bg-charcoal-surface border-b border-slateBorder text-xs font-mono transition-colors\">\n  <div class=\"flex items-center gap-3\">\n    <span class=\"text-muted w-12 font-medium\">#1042</span>\n    <button type=\"button\" class=\"text-pistachio hover:underline cursor-pointer select-none font-medium\">\n      e3b0c442...b855\n    </button>\n  </div>\n  <div class=\"flex items-center gap-4\">\n    <span class=\"text-muted text-xs\">2026-09-29 12:30:00</span>\n    <span class=\"inline-flex items-center gap-1.5 text-xs text-pistachio\">\n      <span class=\"w-1.5 h-1.5 rounded-full bg-pistachio\"></span>\n      Sellado\n    </span>\n  </div>\n</div>"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: table-ledger-row | Angular: <st-ledger-row> | Style: Mono Font / Charcoal Background / Pistachio Hash]"
@@ -390,7 +494,7 @@
         },
         "html": {
           "available": true,
-          "snippet": "<div class=\"inline-flex items-center gap-3 bg-[#111111] border border-[#2A2A2A] px-3 py-1.5 rounded-lg font-mono text-xs\">\n  <span class=\"w-2 h-2 rounded-full bg-[#E0F9B5]\"></span>\n  <span class=\"text-white font-bold tracking-wider\">01:42:18</span>\n  <button class=\"text-[11px] text-[#E0F9B5] hover:underline cursor-pointer\">Pausar</button>\n</div>"
+          "snippet": "<div class=\"inline-flex items-center gap-3 bg-charcoal border border-slateBorder px-3 py-1.5 rounded-lg font-mono text-xs\">\n  <span class=\"w-2 h-2 rounded-full bg-pistachio\"></span>\n  <span class=\"text-white font-bold tracking-wider\">01:42:18</span>\n  <button class=\"text-xs text-pistachio hover:underline cursor-pointer font-mono\">Pausar</button>\n</div>"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: timer-widget | Angular: <st-timer-widget> | React: <TimerWidget> | Style: Charcoal #111111 / Border #2A2A2A / Mono Font / Quiet Luxury]"
@@ -416,7 +520,7 @@
         },
         "html": {
           "available": true,
-          "snippet": "<label class=\"inline-flex items-center gap-2 cursor-pointer font-sans\">\n  <input type=\"checkbox\" checked class=\"sr-only peer\">\n  <div class=\"w-8 h-4 bg-[#2A2A2A] rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#111111] after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-[#E0F9B5] relative\"></div>\n  <span class=\"text-xs text-white font-medium\">Activo</span>\n</label>"
+          "snippet": "<label class=\"inline-flex items-center gap-2 cursor-pointer font-sans\">\r\n  <input type=\"checkbox\" checked class=\"sr-only peer\">\r\n  <div class=\"w-8 h-4 bg-slateBorder rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-charcoal after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-pistachio relative\"></div>\r\n  <span class=\"text-xs text-white font-medium\">Activo</span>\r\n</label>"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: toggle-switch | Angular: <st-toggle-switch> | React: <ToggleSwitch> | Style: Slate Rail #2A2A2A / Checked Pistachio #E0F9B5]"
@@ -442,7 +546,7 @@
         },
         "html": {
           "available": true,
-          "snippet": "<div class=\"relative inline-block font-sans text-xs\">\n  <button type=\"button\" class=\"flex items-center gap-2 bg-[#111111] border border-[#2A2A2A] hover:border-[#E0F9B5]/40 px-3 py-1.5 rounded-lg text-white transition-colors cursor-pointer\">\n    <div class=\"w-4 h-4 rounded bg-[#E0F9B5] flex items-center justify-center\">\n      <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"12\" height=\"12\">\n        <g stroke=\"#111111\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" transform=\"translate(41, 56)\">\n          <polyline points=\"40,24 14,46 40,68\" />\n          <line x1=\"53\" y1=\"72\" x2=\"69\" y2=\"20\" />\n          <polyline points=\"82,24 108,46 82,68\" />\n        </g>\n      </svg>\n    </div>\n    <span class=\"font-medium text-white\">Synthex Matriz</span>\n    <span class=\"text-[#8E8E93] text-[10px]\">▾</span>\n  </button>\n</div>"
+          "snippet": "<div class=\"relative inline-block font-sans text-xs\">\n  <button type=\"button\" class=\"flex items-center gap-2 bg-charcoal border border-slateBorder hover:border-pistachio/40 px-3 py-1.5 rounded-lg text-white transition-colors cursor-pointer\">\n    <div class=\"w-4 h-4 rounded bg-pistachio flex items-center justify-center\">\n      <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"12\" height=\"12\">\n        <g stroke=\"#111111\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" transform=\"translate(41, 56)\">\n          <polyline points=\"40,24 14,46 40,68\" />\n          <line x1=\"53\" y1=\"72\" x2=\"69\" y2=\"20\" />\n          <polyline points=\"82,24 108,46 82,68\" />\n        </g>\n      </svg>\n    </div>\n    <span class=\"font-medium text-white\">Synthex Matriz</span>\n    <span class=\"text-muted text-xs font-mono\">▾</span>\n  </button>\n</div>"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: workspace-switcher | Angular: <st-workspace-switcher> | Style: Charcoal #111111 / Squircle Pistachio Logo #E0F9B5]"

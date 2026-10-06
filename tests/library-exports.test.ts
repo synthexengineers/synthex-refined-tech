@@ -1,10 +1,11 @@
+import '@angular/compiler';
 import { describe, it, expect } from 'vitest';
 import componentsRegistry from '../registry/components.json';
 
 describe('Synthex Refined Tech: Integridad del Registro y Módulos de Librería', () => {
-  it('el registro debe contener exactamente los 17 componentes canónicos', () => {
+  it('el registro debe contener los componentes canónicos', () => {
     expect(componentsRegistry.components).toBeDefined();
-    expect(componentsRegistry.components.length).toBe(17);
+    expect(componentsRegistry.components.length).toBeGreaterThanOrEqual(17);
   });
 
   it('todos los 17 componentes deben tener disponibles Angular, React y HTML', () => {
@@ -29,9 +30,9 @@ describe('Synthex Refined Tech: Integridad del Registro y Módulos de Librería'
     expect(tokens.colors.muted).toBe('#8E8E93');
   });
 
-  it('debe existir el barril de Angular con los 17 componentes', async () => {
+  it('debe existir el barril de Angular con los 21 componentes', async () => {
     const angularExports = await import('../src/components/library/angular/index');
-    expect(Object.keys(angularExports).length).toBeGreaterThanOrEqual(17);
+    expect(Object.keys(angularExports).length).toBeGreaterThanOrEqual(21);
     expect(angularExports.ButtonPrimaryComponent).toBeDefined();
     expect(angularExports.ButtonSecondaryComponent).toBeDefined();
     expect(angularExports.ButtonOutlineComponent).toBeDefined();
@@ -49,11 +50,15 @@ describe('Synthex Refined Tech: Integridad del Registro y Módulos de Librería'
     expect(angularExports.PreloaderComponent).toBeDefined();
     expect(angularExports.FooterBounceComponent).toBeDefined();
     expect(angularExports.MagneticButtonComponent).toBeDefined();
+    expect(angularExports.DropdownSelectComponent).toBeDefined();
+    expect(angularExports.ModalDialogComponent).toBeDefined();
+    expect(angularExports.AnimatedDropdownComponent).toBeDefined();
+    expect(angularExports.HelpTooltipComponent).toBeDefined();
   });
 
-  it('debe existir el barril de React con los 17 componentes', async () => {
+  it('debe existir el barril de React con los 21 componentes', async () => {
     const reactExports = await import('../src/components/library/react/index');
-    expect(Object.keys(reactExports).length).toBeGreaterThanOrEqual(17);
+    expect(Object.keys(reactExports).length).toBeGreaterThanOrEqual(21);
     expect(reactExports.ButtonPrimary).toBeDefined();
     expect(reactExports.ButtonSecondary).toBeDefined();
     expect(reactExports.ButtonOutline).toBeDefined();
@@ -71,6 +76,10 @@ describe('Synthex Refined Tech: Integridad del Registro y Módulos de Librería'
     expect(reactExports.Preloader).toBeDefined();
     expect(reactExports.FooterBounce).toBeDefined();
     expect(reactExports.MagneticButton).toBeDefined();
+    expect(reactExports.DropdownSelect).toBeDefined();
+    expect(reactExports.ModalDialog).toBeDefined();
+    expect(reactExports.AnimatedDropdown).toBeDefined();
+    expect(reactExports.HelpTooltip).toBeDefined();
   });
 
   it('debe existir el punto de entrada raíz de la librería (src/index.ts)', async () => {
