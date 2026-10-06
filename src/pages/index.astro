@@ -19,13 +19,13 @@ const components = componentsData.components;
 
     <!-- Estado Vacío -->
     <div id="empty-state" class="hidden flex-col items-center justify-center py-24 text-center">
-      <div class="w-12 h-12 rounded-xl bg-[#1E1E1E] border border-slateBorder flex items-center justify-center text-[#8E8E93] mb-3">
+      <div class="w-12 h-12 rounded-xl bg-slateSurface border border-slateBorder flex items-center justify-center text-muted mb-3">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
         </svg>
       </div>
       <p class="text-sm font-mono text-white font-medium">No se encontraron componentes</p>
-      <p class="text-xs font-mono text-[#8E8E93] mt-1">Prueba con otros términos de búsqueda o selecciona otra categoría o tecnología.</p>
+      <p class="text-xs font-mono text-muted mt-1">Prueba con otros términos de búsqueda o selecciona otra categoría o tecnología.</p>
     </div>
   </main>
 
@@ -39,9 +39,9 @@ const components = componentsData.components;
   <!-- Toast Discreto y Legible de Confirmación -->
   <div
     id="toast"
-    class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 bg-[#1B1B1B] border border-[#2A2A2A] px-4 py-2.5 rounded-xl shadow-2xl text-xs md:text-sm font-mono text-white transition-all duration-200"
+    class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 bg-slateSurface border border-slateBorder px-4 py-2.5 rounded-xl shadow-2xl text-xs md:text-sm font-mono text-white transition-all duration-200"
   >
-    <span class="w-2 h-2 rounded-full bg-[#E0F9B5]"></span>
+    <span class="w-2 h-2 rounded-full bg-pistachio"></span>
     <span id="toast-text">Acción confirmada</span>
   </div>
 
@@ -96,10 +96,10 @@ const components = componentsData.components;
         btn.addEventListener('click', () => {
           catButtons.forEach((b) => {
             b.classList.remove('active', 'bg-white', 'text-charcoal');
-            b.classList.add('text-[#8E8E93]');
+            b.classList.add('text-muted');
           });
           btn.classList.add('active', 'bg-white', 'text-charcoal');
-          btn.classList.remove('text-[#8E8E93]');
+          btn.classList.remove('text-muted');
           currentCategory = btn.getAttribute('data-cat') || 'all';
           renderGrid();
         });
@@ -110,11 +110,11 @@ const components = componentsData.components;
       techButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
           techButtons.forEach((b) => {
-            b.classList.remove('active', 'bg-[#E0F9B5]', 'text-[#111111]', 'font-semibold', 'shadow-sm');
-            b.classList.add('text-[#8E8E93]', 'font-medium');
+            b.classList.remove('active', 'bg-pistachio', 'text-charcoal', 'font-semibold', 'shadow-sm');
+            b.classList.add('text-muted', 'font-medium');
           });
-          btn.classList.add('active', 'bg-[#E0F9B5]', 'text-[#111111]', 'font-semibold', 'shadow-sm');
-          btn.classList.remove('text-[#8E8E93]', 'font-medium');
+          btn.classList.add('active', 'bg-pistachio', 'text-charcoal', 'font-semibold', 'shadow-sm');
+          btn.classList.remove('text-muted', 'font-medium');
           currentTech = btn.getAttribute('data-tech') || 'all';
           renderGrid();
         });
@@ -171,7 +171,7 @@ const components = componentsData.components;
           c.slug === 'gsap-preloader' ||
           c.slug === 'magic-link-card';
 
-        card.className = `bg-[#181818] border border-slateBorder/80 rounded-xl overflow-hidden flex flex-col h-full hover:border-[#E0F9B5]/40 transition-all duration-200 group shadow-lg ${
+        card.className = `bg-charcoal-surface border border-slateBorder/80 rounded-xl overflow-hidden flex flex-col h-full hover:border-pistachio/40 transition-all duration-200 group shadow-lg ${
           isWide ? 'col-span-1 md:col-span-2' : 'col-span-1'
         }`;
 
@@ -179,83 +179,83 @@ const components = componentsData.components;
         let previewHtml = '';
         if (c.slug === 'button-primary') {
           previewHtml = `
-            <button class="bg-[#E0F9B5] text-[#111111] hover:bg-[#CCF586] px-5 py-2.5 rounded-lg font-medium text-sm transition-colors shadow-sm active:scale-95 cursor-pointer font-sans js-action-btn" data-msg="Acción confirmada">
+            <button class="bg-pistachio text-charcoal hover:bg-pistachio-hover px-5 py-2.5 rounded-lg font-medium text-sm transition-colors shadow-sm active:scale-95 cursor-pointer font-sans js-action-btn" data-msg="Acción confirmada">
               Confirmar Acción
             </button>
           `;
         } else if (c.slug === 'button-secondary') {
           previewHtml = `
-            <button class="bg-[#1E1E1E] text-white border border-[#2A2A2A] hover:bg-[#2A2A2A] px-5 py-2.5 rounded-lg font-medium text-sm transition-colors cursor-pointer font-sans js-action-btn" data-msg="Operación cancelada">
+            <button class="bg-slateSurface text-white border border-slateBorder hover:bg-slateBorder px-5 py-2.5 rounded-lg font-medium text-sm transition-colors cursor-pointer font-sans js-action-btn" data-msg="Operación cancelada">
               Cancelar
             </button>
           `;
         } else if (c.slug === 'button-outline') {
           previewHtml = `
-            <button class="bg-transparent text-[#E0F9B5] border border-[#E0F9B5]/70 hover:bg-[#E0F9B5]/10 px-5 py-2.5 rounded-lg font-medium text-sm transition-colors cursor-pointer font-sans js-action-btn" data-msg="Exportando registro de ledger...">
+            <button class="bg-transparent text-pistachio border border-pistachio/70 hover:bg-pistachio/10 px-5 py-2.5 rounded-lg font-medium text-sm transition-colors cursor-pointer font-sans js-action-btn" data-msg="Exportando registro de ledger...">
               Exportar Ledger
             </button>
           `;
         } else if (c.slug === 'timer-widget') {
           previewHtml = `
-            <div class="inline-flex items-center gap-3 bg-[#111111] border border-[#2A2A2A] px-4 py-2 rounded-xl font-mono text-sm shadow-inner select-none">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#E0F9B5]"></span>
+            <div class="inline-flex items-center gap-3 bg-charcoal border border-slateBorder px-4 py-2 rounded-xl font-mono text-sm shadow-inner select-none">
+              <span class="w-2.5 h-2.5 rounded-full bg-pistachio"></span>
               <span id="demo-timer" class="text-white font-bold tracking-wider">01:42:18</span>
-              <button id="demo-timer-btn" type="button" class="text-xs text-[#E0F9B5] hover:underline cursor-pointer font-semibold ml-1">Pausar</button>
+              <button id="demo-timer-btn" type="button" class="text-xs text-pistachio hover:underline cursor-pointer font-semibold ml-1">Pausar</button>
             </div>
           `;
         } else if (c.slug === 'command-k-trigger') {
           previewHtml = `
-            <button id="demo-command-k-btn" type="button" class="flex items-center justify-between gap-4 bg-[#1E1E1E] text-[#8E8E93] border border-[#2A2A2A] hover:border-[#E0F9B5]/60 hover:text-white px-4 py-2.5 rounded-lg text-sm transition-colors w-60 cursor-pointer shadow-sm active:scale-95">
+            <button id="demo-command-k-btn" type="button" class="flex items-center justify-between gap-4 bg-slateSurface text-muted border border-slateBorder hover:border-pistachio/60 hover:text-white px-4 py-2.5 rounded-lg text-sm transition-colors w-60 cursor-pointer shadow-sm active:scale-95">
               <span>Buscar...</span>
-              <kbd class="bg-[#111111] border border-[#2A2A2A] text-xs px-2 py-0.5 rounded text-white font-mono">Ctrl K</kbd>
+              <kbd class="bg-charcoal border border-slateBorder text-xs px-2 py-0.5 rounded text-white font-mono">Ctrl K</kbd>
             </button>
           `;
         } else if (c.slug === 'metric-card') {
           previewHtml = `
-            <div class="p-4 rounded-xl bg-[#1E1E1E] border border-[#2A2A2A] hover:border-[#E0F9B5]/40 transition-colors flex flex-col gap-1.5 w-60 shadow-md">
-              <span class="text-xs text-[#8E8E93] uppercase font-mono tracking-wider font-semibold">Facturación 3T</span>
+            <div class="p-4 rounded-xl bg-slateSurface border border-slateBorder hover:border-pistachio/40 transition-colors flex flex-col gap-1.5 w-60 shadow-md">
+              <span class="text-xs text-muted uppercase font-mono tracking-wider font-semibold">Facturación 3T</span>
               <span class="text-2xl font-bold text-white font-mono">14.850 €</span>
-              <span class="text-xs text-[#E0F9B5] font-mono font-medium">↑ +12.4% vs anterior</span>
+              <span class="text-xs text-pistachio font-mono font-medium">↑ +12.4% vs anterior</span>
             </div>
           `;
         } else if (c.slug === 'badge-status') {
           previewHtml = `
             <div class="flex flex-col items-center gap-2">
-              <button id="demo-badge-status" type="button" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs md:text-sm font-mono bg-[#1E1E1E] border border-[#2A2A2A] hover:border-slateBorder shadow-sm cursor-pointer active:scale-95 transition-all select-none" title="Haz clic para alternar estado">
-                <span class="w-2 h-2 rounded-full bg-[#E0F9B5]"></span>
-                <span class="text-[#E0F9B5]">Ledger Sellado</span>
+              <button id="demo-badge-status" type="button" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs md:text-sm font-mono bg-slateSurface border border-slateBorder hover:border-slateBorder shadow-sm cursor-pointer active:scale-95 transition-all select-none" title="Haz clic para alternar estado">
+                <span class="w-2 h-2 rounded-full bg-pistachio"></span>
+                <span class="text-pistachio">Ledger Sellado</span>
               </button>
-              <span class="text-[11px] font-mono text-[#8E8E93]">Clic para alternar estado</span>
+              <span class="text-xs font-mono text-muted">Clic para alternar estado</span>
             </div>
           `;
         } else if (c.slug === 'input-text') {
           previewHtml = `
             <div class="flex flex-col gap-1.5">
-              <input id="demo-input-text" type="text" value="B12345678" class="bg-[#111111] border border-[#2A2A2A] focus:border-[#E0F9B5] focus:outline-none text-white px-3.5 py-2 rounded-lg text-sm font-mono w-56 placeholder-[#8E8E93] shadow-inner transition-colors" placeholder="B12345678" />
-              <span id="demo-input-feedback" class="text-[11px] font-mono text-[#8E8E93]">CIF verificado con formato legal</span>
+              <input id="demo-input-text" type="text" value="B12345678" class="bg-charcoal border border-slateBorder focus:border-pistachio focus:outline-none text-white px-3.5 py-2 rounded-lg text-sm font-mono w-56 placeholder-muted shadow-inner transition-colors" placeholder="B12345678" />
+              <span id="demo-input-feedback" class="text-xs font-mono text-muted">CIF verificado con formato legal</span>
             </div>
           `;
         } else if (c.slug === 'toggle-switch') {
           previewHtml = `
             <label class="inline-flex items-center gap-3 cursor-pointer font-sans select-none">
               <input id="demo-toggle-input" type="checkbox" checked class="sr-only peer">
-              <div class="w-10 h-5 bg-[#2A2A2A] rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#111111] after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#E0F9B5] relative"></div>
+              <div class="w-10 h-5 bg-slateBorder rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-charcoal after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-pistachio relative"></div>
               <span id="demo-toggle-label" class="text-sm text-white font-medium">Activo</span>
             </label>
           `;
         } else if (c.slug === 'bento-grid-card') {
           previewHtml = `
-            <div class="p-4 rounded-xl bg-[#1E1E1E] border border-[#2A2A2A] hover:border-[#E0F9B5]/40 transition-colors flex flex-col gap-2 w-full max-w-xs shadow-md">
-              <div class="w-8 h-8 rounded-lg bg-[#E0F9B5]/10 text-[#E0F9B5] flex items-center justify-center border border-[#E0F9B5]/20">
+            <div class="p-4 rounded-xl bg-slateSurface border border-slateBorder hover:border-pistachio/40 transition-colors flex flex-col gap-2 w-full max-w-xs shadow-md">
+              <div class="w-8 h-8 rounded-lg bg-pistachio/10 text-pistachio flex items-center justify-center border border-pistachio/20">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
               </div>
               <h4 class="text-sm font-semibold text-white">Ciberseguridad</h4>
-              <p class="text-xs text-[#8E8E93] leading-relaxed">Encadenamiento SHA-256 e inmutabilidad garantizada.</p>
+              <p class="text-xs text-muted leading-relaxed">Encadenamiento SHA-256 e inmutabilidad garantizada.</p>
             </div>
           `;
         } else if (c.slug === 'manifesto-icon-box') {
           previewHtml = `
-            <div class="w-12 h-12 rounded-xl bg-[#E0F9B5] flex items-center justify-center shadow-md select-none">
+            <div class="w-12 h-12 rounded-xl bg-pistachio flex items-center justify-center shadow-md select-none">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="26" height="26">
                 <g stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(41, 56)">
                   <polyline points="40,24 14,46 40,68" />
@@ -271,7 +271,7 @@ const components = componentsData.components;
             <div class="relative inline-block js-workspace-switcher-container">
               <button
                 type="button"
-                class="js-ws-trigger flex items-center gap-2.5 bg-[#111111] border border-[#2A2A2A] hover:border-[#E0F9B5]/40 px-4 py-2.5 rounded-xl text-white text-sm cursor-pointer shadow-inner transition-all select-none group"
+                class="js-ws-trigger flex items-center gap-2.5 bg-charcoal border border-slateBorder hover:border-pistachio/40 px-4 py-2.5 rounded-xl text-white text-sm cursor-pointer shadow-inner transition-all select-none group"
               >
                 <div class="w-6 h-6 rounded-lg overflow-hidden flex-shrink-0">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
@@ -284,77 +284,77 @@ const components = componentsData.components;
                   </svg>
                 </div>
                 <span class="js-ws-label font-medium text-white">Synthex Matriz</span>
-                <span class="js-ws-arrow text-[#8E8E93] text-xs transition-transform duration-200">▾</span>
+                <span class="js-ws-arrow text-muted text-xs transition-transform duration-200">▾</span>
               </button>
 
               <!-- Dropdown menú interactivo con empresas -->
-              <div class="js-ws-dropdown hidden absolute left-0 mt-2 w-64 bg-[#1A1A1A] border border-[#2A2A2A] rounded-xl shadow-2xl z-50 py-1.5 overflow-hidden">
-                <div class="px-3.5 py-1.5 text-xs font-mono text-[#8E8E93] uppercase tracking-wider border-b border-[#2A2A2A]/50">
+              <div class="js-ws-dropdown hidden absolute left-0 mt-2 w-64 bg-slateSurface-card border border-slateBorder rounded-xl shadow-2xl z-50 py-1.5 overflow-hidden">
+                <div class="px-3.5 py-1.5 text-xs font-mono text-muted uppercase tracking-wider border-b border-slateBorder/50">
                   Workspaces Registrados
                 </div>
                 <button
                   type="button"
                   data-ws="Synthex Matriz"
-                  class="js-ws-item w-full text-left px-3.5 py-2.5 hover:bg-[#252525] text-white flex items-center justify-between text-xs transition-colors cursor-pointer"
+                  class="js-ws-item w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-white flex items-center justify-between text-xs transition-colors cursor-pointer"
                 >
                   <span class="font-medium text-white">Synthex Matriz</span>
-                  <span class="js-ws-check text-[#E0F9B5] font-bold">✓</span>
+                  <span class="js-ws-check text-pistachio font-bold">✓</span>
                 </button>
                 <button
                   type="button"
                   data-ws="Synthex GmbH (Alemania)"
-                  class="js-ws-item w-full text-left px-3.5 py-2.5 hover:bg-[#252525] text-[#8E8E93] hover:text-white flex items-center justify-between text-xs transition-colors cursor-pointer"
+                  class="js-ws-item w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-muted hover:text-white flex items-center justify-between text-xs transition-colors cursor-pointer"
                 >
                   <span>Synthex GmbH (Alemania)</span>
-                  <span class="js-ws-check text-[#E0F9B5] font-bold hidden">✓</span>
+                  <span class="js-ws-check text-pistachio font-bold hidden">✓</span>
                 </button>
                 <button
                   type="button"
                   data-ws="Synthex Ledger Corp"
-                  class="js-ws-item w-full text-left px-3.5 py-2.5 hover:bg-[#252525] text-[#8E8E93] hover:text-white flex items-center justify-between text-xs transition-colors cursor-pointer"
+                  class="js-ws-item w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-muted hover:text-white flex items-center justify-between text-xs transition-colors cursor-pointer"
                 >
                   <span>Synthex Ledger Corp</span>
-                  <span class="js-ws-check text-[#E0F9B5] font-bold hidden">✓</span>
+                  <span class="js-ws-check text-pistachio font-bold hidden">✓</span>
                 </button>
                 <button
                   type="button"
                   data-ws="Synthex Gym Cloud"
-                  class="js-ws-item w-full text-left px-3.5 py-2.5 hover:bg-[#252525] text-[#8E8E93] hover:text-white flex items-center justify-between text-xs transition-colors cursor-pointer"
+                  class="js-ws-item w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-muted hover:text-white flex items-center justify-between text-xs transition-colors cursor-pointer"
                 >
                   <span>Synthex Gym Cloud</span>
-                  <span class="js-ws-check text-[#E0F9B5] font-bold hidden">✓</span>
+                  <span class="js-ws-check text-pistachio font-bold hidden">✓</span>
                 </button>
               </div>
             </div>
           `;
         } else if (c.slug === 'table-ledger-row') {
           previewHtml = `
-            <div class="w-full bg-[#111111] border border-[#2A2A2A] hover:border-slateBorder p-3 rounded-xl flex items-center justify-between text-xs md:text-sm font-mono shadow-inner gap-4 overflow-x-auto transition-colors">
+            <div class="w-full bg-charcoal border border-slateBorder hover:border-slateBorder p-3 rounded-xl flex items-center justify-between text-xs md:text-sm font-mono shadow-inner gap-4 overflow-x-auto transition-colors">
               <div class="flex items-center gap-3">
-                <span class="text-[#8E8E93] font-semibold">#1042</span>
+                <span class="text-muted font-semibold">#1042</span>
                 <span class="text-white">2026-09-29 12:30:00</span>
               </div>
-              <button type="button" class="js-hash-copy text-[#E0F9B5] hover:underline font-medium tracking-wide cursor-pointer" title="Copiar hash SHA-256">
+              <button type="button" class="js-hash-copy text-pistachio hover:underline font-medium tracking-wide cursor-pointer" title="Copiar hash SHA-256">
                 e3b0c44298fc1c14...b855
               </button>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs text-[#E0F9B5] bg-[#1E1E1E] border border-[#2A2A2A]">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs text-pistachio bg-slateSurface border border-slateBorder">
                 ✓ Sellado
               </span>
             </div>
           `;
         } else if (c.slug === 'magic-link-card') {
           previewHtml = `
-            <div class="p-4 bg-[#111111] border border-[#2A2A2A] rounded-xl flex items-center justify-between gap-3.5 w-full max-w-sm shadow-md">
+            <div class="p-4 bg-charcoal border border-slateBorder rounded-xl flex items-center justify-between gap-3.5 w-full max-w-sm shadow-md">
               <div class="flex items-center gap-3.5">
-                <div class="w-9 h-9 rounded-lg bg-[#E0F9B5]/10 text-[#E0F9B5] flex items-center justify-center flex-shrink-0 border border-[#E0F9B5]/20">
+                <div class="w-9 h-9 rounded-lg bg-pistachio/10 text-pistachio flex items-center justify-center flex-shrink-0 border border-pistachio/20">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                 </div>
                 <div class="text-left">
                   <p class="text-sm font-semibold text-white">Enlace de Acceso Temporal</p>
-                  <p class="text-xs text-[#8E8E93] mt-0.5">Acceso sin contraseña (Magic Link)</p>
+                  <p class="text-xs text-muted mt-0.5">Acceso sin contraseña (Magic Link)</p>
                 </div>
               </div>
-              <button type="button" class="js-action-btn px-3 py-1.5 rounded-lg bg-[#1E1E1E] hover:bg-[#2A2A2A] text-white border border-[#2A2A2A] text-xs font-mono transition-colors cursor-pointer" data-msg="Enlace Magic Link copiado al portapapeles">
+              <button type="button" class="js-action-btn px-3 py-1.5 rounded-lg bg-slateSurface hover:bg-slateBorder text-white border border-slateBorder text-xs font-mono transition-colors cursor-pointer" data-msg="Enlace Magic Link copiado al portapapeles">
                 Copiar
               </button>
             </div>
@@ -363,7 +363,7 @@ const components = componentsData.components;
           // Preloader oficial idéntico a Preloader.astro con metamorfosis geométrica MorphSVG completa
           previewHtml = `
             <div class="w-full flex flex-col items-center gap-4 py-2">
-              <div class="w-full bg-[#111111] border border-[#2A2A2A] rounded-xl p-5 flex items-center justify-center shadow-inner overflow-hidden">
+              <div class="w-full bg-charcoal border border-slateBorder rounded-xl p-5 flex items-center justify-center shadow-inner overflow-hidden">
                 <svg
                   id="cat-preloader-svg"
                   xmlns="http://www.w3.org/2000/svg"
@@ -399,9 +399,9 @@ const components = componentsData.components;
               </div>
               <button
                 type="button"
-                class="js-preloader-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#1E1E1E] hover:bg-[#2A2A2A] text-white border border-[#2A2A2A] hover:border-[#E0F9B5]/50 text-xs font-mono transition-all cursor-pointer shadow-sm active:scale-95"
+                class="js-preloader-btn inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slateSurface hover:bg-slateBorder text-white border border-slateBorder hover:border-pistachio/50 text-xs font-mono transition-all cursor-pointer shadow-sm active:scale-95"
               >
-                <svg class="w-3.5 h-3.5 text-[#E0F9B5]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-3.5 h-3.5 text-pistachio" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                 </svg>
                 <span>Recargar animación (Metamorfosis GSAP)</span>
@@ -411,19 +411,19 @@ const components = componentsData.components;
         } else if (c.slug === 'gsap-footer-bounce') {
           previewHtml = `
             <div class="w-full flex flex-col items-center gap-3">
-              <div class="w-full h-16 bg-[#111111] border border-[#2A2A2A] rounded-xl overflow-hidden flex items-center justify-center cursor-pointer js-bounce-trigger relative group/bounce">
+              <div class="w-full h-16 bg-charcoal border border-slateBorder rounded-xl overflow-hidden flex items-center justify-center cursor-pointer js-bounce-trigger relative group/bounce">
                 <svg class="w-full h-12" viewBox="0 0 1440 320" preserveAspectRatio="none">
                   <path class="js-bounce-path" fill="#E0F9B5" d="M 0,160 Q 720,160 1440,160 L 1440,320 L 0,320 Z"></path>
                 </svg>
-                <span class="absolute text-xs font-mono text-[#111111] font-bold opacity-80 group-hover/bounce:opacity-100 transition-opacity">
+                <span class="absolute text-xs font-mono text-charcoal font-bold opacity-80 group-hover/bounce:opacity-100 transition-opacity">
                   Rebote Elástico GSAP
                 </span>
               </div>
               <button
                 type="button"
-                class="js-bounce-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#1E1E1E] hover:bg-[#2A2A2A] text-white border border-[#2A2A2A] hover:border-[#E0F9B5]/50 text-xs font-mono transition-all cursor-pointer shadow-sm active:scale-95"
+                class="js-bounce-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slateSurface hover:bg-slateBorder text-white border border-slateBorder hover:border-pistachio/50 text-xs font-mono transition-all cursor-pointer shadow-sm active:scale-95"
               >
-                <svg class="w-3.5 h-3.5 text-[#E0F9B5]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-3.5 h-3.5 text-pistachio" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                 </svg>
                 <span>Recargar animación</span>
@@ -433,11 +433,129 @@ const components = componentsData.components;
         } else if (c.slug === 'gsap-magnetic-button') {
           previewHtml = `
             <div class="flex flex-col items-center gap-3">
-              <button class="js-mag-btn px-5 py-2.5 rounded-lg bg-[#1E1E1E] text-white border border-[#2A2A2A] text-sm font-medium hover:border-[#E0F9B5] transition-colors relative cursor-pointer select-none shadow-sm font-sans flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-[#E0F9B5]"></span>
+              <button class="js-mag-btn px-5 py-2.5 rounded-lg bg-slateSurface text-white border border-slateBorder text-sm font-medium hover:border-pistachio transition-colors relative cursor-pointer select-none shadow-sm font-sans flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-pistachio"></span>
                 <span>Imán GSAP</span>
               </button>
-              <span class="text-xs font-mono text-[#8E8E93]">Pasa el cursor para activar atracción</span>
+              <span class="text-xs font-mono text-muted">Pasa el cursor para activar atracción</span>
+            </div>
+          `;
+        } else if (c.slug === 'dropdown-select') {
+          previewHtml = `
+            <div class="relative w-full max-w-xs font-sans">
+              <select class="w-full appearance-none bg-charcoal border border-slateBorder hover:border-slateBorder-focus rounded-xl px-4 py-2.5 pr-10 text-sm text-white focus:outline-none focus:border-pistachio transition-colors cursor-pointer shadow-inner js-demo-select">
+                <option value="1" class="bg-charcoal text-white">Synthex Ledger Core</option>
+                <option value="2" class="bg-charcoal text-white">Synthex Gym ERP</option>
+                <option value="3" class="bg-charcoal text-white">Synthex Refined Tech</option>
+              </select>
+              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-muted">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+          `;
+        } else if (c.slug === 'modal-dialog') {
+          previewHtml = `
+            <div class="w-full max-w-xs bg-charcoal border border-slateBorder rounded-xl p-4 shadow-xl space-y-3 select-none font-sans">
+              <div class="flex items-center justify-between pb-2 border-b border-slateBorder/60">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-pistachio"></span>
+                  <span class="text-xs font-semibold text-white">Confirmar Operación</span>
+                </div>
+                <button type="button" class="text-muted hover:text-white text-xs cursor-pointer js-modal-demo-btn" data-msg="Diálogo cerrado">✕</button>
+              </div>
+              <p class="text-xs text-muted leading-relaxed">¿Deseas firmar y sellar el bloque criptográfico en el ledger?</p>
+              <div class="flex items-center justify-end gap-2 pt-1">
+                <button type="button" class="px-2.5 py-1 rounded-md text-xs font-mono text-muted bg-slateSurface border border-slateBorder hover:text-white transition-colors cursor-pointer js-modal-demo-btn" data-msg="Operación cancelada">Cancelar</button>
+                <button type="button" class="px-2.5 py-1 rounded-md text-xs font-mono text-charcoal bg-pistachio hover:bg-pistachio-hover font-medium transition-colors cursor-pointer js-modal-demo-btn" data-msg="Operación confirmada con éxito">Aceptar</button>
+              </div>
+            </div>
+          `;
+        } else if (c.slug === 'animated-dropdown') {
+          previewHtml = `
+            <div class="relative inline-block w-full max-w-xs font-sans text-left js-anim-dropdown-box">
+              <button
+                type="button"
+                class="w-full flex items-center justify-between gap-3 bg-charcoal border border-slateBorder hover:border-slateBorder-focus px-4 py-2.5 rounded-xl text-sm text-white focus:outline-none focus:border-pistachio transition-all cursor-pointer shadow-inner group js-anim-drop-trigger"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <div class="flex items-center gap-2 truncate">
+                  <span class="w-2 h-2 rounded-full bg-pistachio shrink-0"></span>
+                  <span class="truncate js-anim-drop-label">Producción (Live)</span>
+                </div>
+                <svg
+                  class="w-4 h-4 text-muted transition-transform duration-200 ease-out group-hover:text-white shrink-0 js-anim-drop-chevron"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+
+              <div
+                class="hidden absolute left-0 mt-2 w-full bg-slateSurface-card border border-slateBorder rounded-xl shadow-2xl py-1.5 z-40 overflow-hidden transition-all duration-200 ease-out origin-top js-anim-drop-menu"
+                role="listbox"
+              >
+                <div class="px-3.5 py-1.5 text-xs font-mono text-muted uppercase tracking-wider border-b border-slateBorder/50">
+                  Entorno de Ejecución
+                </div>
+                <button
+                  type="button"
+                  class="w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-white flex items-center justify-between text-xs transition-colors cursor-pointer js-anim-drop-item"
+                  data-name="Producción (Live)"
+                >
+                  <span class="font-medium text-white">Producción (Live)</span>
+                  <span class="text-pistachio font-bold js-anim-drop-check">✓</span>
+                </button>
+                <button
+                  type="button"
+                  class="w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-muted hover:text-white flex items-center justify-between text-xs transition-colors cursor-pointer js-anim-drop-item"
+                  data-name="Staging (Pre-Release)"
+                >
+                  <span>Staging (Pre-Release)</span>
+                  <span class="text-pistachio font-bold js-anim-drop-check hidden">✓</span>
+                </button>
+                <button
+                  type="button"
+                  class="w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-muted hover:text-white flex items-center justify-between text-xs transition-colors cursor-pointer js-anim-drop-item"
+                  data-name="Development (Local)"
+                >
+                  <span>Development (Local)</span>
+                  <span class="text-pistachio font-bold js-anim-drop-check hidden">✓</span>
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (c.slug === 'help-tooltip') {
+          previewHtml = `
+            <div class="flex flex-col items-center gap-3 py-3">
+              <div class="relative inline-flex items-center group/demo-tooltip font-sans select-none">
+                <button
+                  type="button"
+                  class="w-7 h-7 rounded-full bg-slateSurface border border-slateBorder text-muted hover:text-pistachio hover:border-pistachio/60 flex items-center justify-center text-xs font-mono transition-all cursor-help focus:outline-none focus:border-pistachio shadow-sm"
+                  aria-label="Más información sobre firmas criptográficas"
+                >
+                  ?
+                </button>
+                <div
+                  class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3.5 py-2 rounded-xl bg-charcoal border border-slateBorder shadow-2xl text-xs text-white/90 whitespace-normal w-56 text-center opacity-0 scale-95 pointer-events-none group-hover/demo-tooltip:opacity-100 group-hover/demo-tooltip:scale-100 group-focus-within/demo-tooltip:opacity-100 group-focus-within/demo-tooltip:scale-100 transition-all duration-200 ease-out z-50 origin-bottom"
+                  role="tooltip"
+                >
+                  <div class="flex items-center justify-center gap-1.5 mb-1 text-pistachio font-semibold font-mono text-xs">
+                    <span class="w-1.5 h-1.5 rounded-full bg-pistachio"></span>
+                    <span>Información Técnica</span>
+                  </div>
+                  <p class="text-xs text-muted leading-relaxed">
+                    Firmas criptográficas SHA-256 encadenadas e inmutables.
+                  </p>
+                  <div class="absolute top-full left-1/2 -translate-x-1/2 -mt-1 w-2 h-2 bg-charcoal border-r border-b border-slateBorder rotate-45"></div>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-muted">Pasa el cursor o pulsa el icono '?'</span>
             </div>
           `;
         }
@@ -455,10 +573,10 @@ const components = componentsData.components;
               <button 
                 data-slug="${c.slug}"
                 data-fw="${fw}"
-                class="js-copy-btn px-2.5 py-1.5 rounded-md bg-[#1B1B1B] hover:bg-[#E0F9B5] hover:text-[#111111] border border-slateBorder text-xs font-mono font-semibold transition-all flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm group-copy"
+                class="js-copy-btn px-2.5 py-1.5 rounded-md bg-slateSurface hover:bg-pistachio hover:text-charcoal border border-slateBorder text-xs font-mono font-semibold transition-all flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm group-copy"
                 title="Copiar snippet para ${label}"
               >
-                <span class="${isAngular ? 'text-[#E0F9B5] font-bold group-copy-hover:text-[#111111]' : 'text-[#8E8E93]'}">✓</span>
+                <span class="${isAngular ? 'text-pistachio font-bold group-copy-hover:text-charcoal' : 'text-muted'}">✓</span>
                 <span>${label}</span>
               </button>
             `;
@@ -468,21 +586,21 @@ const components = componentsData.components;
         // IMPORTANTE: Cabecera limpia mostrando ÚNICAMENTE el nombre, SIN mostrar ningún ID
         card.innerHTML = `
           <!-- Cabecera de la Tarjeta: Solo Nombre Limpio -->
-          <div class="px-4 py-3 border-b border-slateBorder/60 bg-[#1D1D1D]/70 flex items-center justify-between">
+          <div class="px-4 py-3 border-b border-slateBorder/60 bg-slateSurface/70 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-              <span class="w-2 h-2 rounded-full bg-[#E0F9B5]"></span>
+              <span class="w-2 h-2 rounded-full bg-pistachio"></span>
               <h3 class="text-sm md:text-base font-semibold text-white tracking-wide">${c.name}</h3>
             </div>
           </div>
 
           <!-- Lienzo de Previsualización (flex-1 para expandirse dinámicamente) -->
-          <div class="p-6 grid-canvas flex-1 flex flex-col items-center justify-center border-b border-slateBorder/60 bg-[#121212]/90 min-h-[140px] relative">
+          <div class="p-6 grid-canvas flex-1 flex flex-col items-center justify-center border-b border-slateBorder/60 bg-charcoal-card/90 min-h-[140px] relative">
             ${previewHtml}
           </div>
 
           <!-- Footer Pegado Abajo con mt-auto -->
-          <div class="px-4 py-3 bg-[#161616] mt-auto flex items-center justify-between gap-3 border-t border-slateBorder/40">
-            <span class="text-xs font-mono text-[#8E8E93] font-medium flex items-center gap-1.5">
+          <div class="px-4 py-3 bg-charcoal-surface mt-auto flex items-center justify-between gap-3 border-t border-slateBorder/40">
+            <span class="text-xs font-mono text-muted font-medium flex items-center gap-1.5">
               Copiar:
             </span>
             <div class="flex items-center gap-1.5 flex-wrap justify-end">
@@ -524,6 +642,80 @@ const components = componentsData.components;
         });
       });
 
+      // SELECTOR DESPLEGABLE PRIMARIO
+      const demoSelects = document.querySelectorAll('.js-demo-select');
+      demoSelects.forEach((sel) => {
+        sel.addEventListener('change', (e) => {
+          const target = e.target as HTMLSelectElement;
+          const text = target.options[target.selectedIndex]?.text;
+          showToast(`Opción seleccionada: ${text}`);
+        });
+      });
+
+      // DIÁLOGO MODAL DEMO
+      const modalBtns = document.querySelectorAll('.js-modal-demo-btn');
+      modalBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const msg = (btn as HTMLElement).getAttribute('data-msg') || 'Diálogo';
+          showToast(msg);
+        });
+      });
+
+      // DESPLEGABLE CON ANIMACIÓN SUAVE
+      const animBoxes = document.querySelectorAll('.js-anim-dropdown-box');
+      animBoxes.forEach((box) => {
+        const trigger = box.querySelector('.js-anim-drop-trigger');
+        const menu = box.querySelector('.js-anim-drop-menu');
+        const chevron = box.querySelector('.js-anim-drop-chevron');
+        const label = box.querySelector('.js-anim-drop-label');
+        const items = box.querySelectorAll('.js-anim-drop-item');
+
+        if (trigger && menu && chevron && label) {
+          trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isHidden = menu.classList.contains('hidden');
+            if (isHidden) {
+              menu.classList.remove('hidden');
+              chevron.classList.add('rotate-180');
+            } else {
+              menu.classList.add('hidden');
+              chevron.classList.remove('rotate-180');
+            }
+          });
+
+          items.forEach((item) => {
+            item.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const name = item.getAttribute('data-name') || '';
+              label.textContent = name;
+              items.forEach((it) => {
+                const chk = it.querySelector('.js-anim-drop-check');
+                const sp = it.querySelector('span:first-child');
+                if (it === item) {
+                  chk?.classList.remove('hidden');
+                  sp?.classList.add('text-white', 'font-medium');
+                  sp?.classList.remove('text-muted');
+                } else {
+                  chk?.classList.add('hidden');
+                  sp?.classList.remove('text-white', 'font-medium');
+                  sp?.classList.add('text-muted');
+                }
+              });
+              menu.classList.add('hidden');
+              chevron.classList.remove('rotate-180');
+              showToast(`Entorno activo: ${name}`);
+            });
+          });
+
+          document.addEventListener('click', () => {
+            if (!menu.classList.contains('hidden')) {
+              menu.classList.add('hidden');
+              chevron.classList.remove('rotate-180');
+            }
+          });
+        }
+      });
+
       // SELECTOR DE WORKSPACE INTERACTIVO Y FUNCIONAL
       const wsTrigger = document.querySelector('.js-ws-trigger');
       const wsDropdown = document.querySelector('.js-ws-dropdown');
@@ -557,11 +749,11 @@ const components = componentsData.components;
               if (it === item) {
                 check?.classList.remove('hidden');
                 span?.classList.add('text-white', 'font-medium');
-                span?.classList.remove('text-[#8E8E93]');
+                span?.classList.remove('text-muted');
               } else {
                 check?.classList.add('hidden');
                 span?.classList.remove('text-white', 'font-medium');
-                span?.classList.add('text-[#8E8E93]');
+                span?.classList.add('text-muted');
               }
             });
 
@@ -604,13 +796,13 @@ const components = componentsData.components;
           timerPaused = !timerPaused;
           if (timerPaused) {
             timerBtn.textContent = 'Reanudar';
-            timerBtn.classList.remove('text-[#E0F9B5]');
-            timerBtn.classList.add('text-[#8E8E93]');
+            timerBtn.classList.remove('text-pistachio');
+            timerBtn.classList.add('text-muted');
             showToast('Cronómetro en pausa');
           } else {
             timerBtn.textContent = 'Pausar';
-            timerBtn.classList.add('text-[#E0F9B5]');
-            timerBtn.classList.remove('text-[#8E8E93]');
+            timerBtn.classList.add('text-pistachio');
+            timerBtn.classList.remove('text-muted');
             showToast('Cronómetro reanudado');
           }
         });
@@ -623,13 +815,13 @@ const components = componentsData.components;
         toggleInput.addEventListener('change', () => {
           if (toggleInput.checked) {
             toggleLabel.textContent = 'Activo';
-            toggleLabel.classList.remove('text-[#8E8E93]');
+            toggleLabel.classList.remove('text-muted');
             toggleLabel.classList.add('text-white');
             showToast('Interruptor: Activo');
           } else {
             toggleLabel.textContent = 'Inactivo';
             toggleLabel.classList.remove('text-white');
-            toggleLabel.classList.add('text-[#8E8E93]');
+            toggleLabel.classList.add('text-muted');
             showToast('Interruptor: Inactivo');
           }
         });
@@ -681,12 +873,12 @@ const components = componentsData.components;
           const val = inputText.value.trim();
           if (val.length === 9) {
             inputFeedback.textContent = 'CIF válido (9 caracteres)';
-            inputFeedback.classList.remove('text-[#8E8E93]', 'text-red-400');
-            inputFeedback.classList.add('text-[#E0F9B5]');
+            inputFeedback.classList.remove('text-muted', 'text-red-400');
+            inputFeedback.classList.add('text-pistachio');
           } else {
             inputFeedback.textContent = `${val.length}/9 caracteres introducidos`;
-            inputFeedback.classList.remove('text-[#E0F9B5]');
-            inputFeedback.classList.add('text-[#8E8E93]');
+            inputFeedback.classList.remove('text-pistachio');
+            inputFeedback.classList.add('text-muted');
           }
         });
       }
