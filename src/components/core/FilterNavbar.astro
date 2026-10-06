@@ -8,7 +8,7 @@
     <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
       <!-- Buscador Espacioso -->
       <div class="relative flex-1 max-w-md">
-        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-[#8E8E93]">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-muted">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
           </svg>
@@ -17,41 +17,41 @@
           type="text"
           id="search-input"
           placeholder="Buscar por nombre o categoría..."
-          class="w-full bg-[#161616] border border-slateBorder rounded-lg pl-10 pr-12 py-2 text-sm text-white placeholder-[#8E8E93] focus:outline-none focus:border-[#E0F9B5] transition-colors font-mono"
+          class="w-full bg-charcoal-surface border border-slateBorder rounded-lg pl-10 pr-12 py-2 text-sm text-white placeholder-muted focus:outline-none focus:border-pistachio transition-colors font-mono"
         />
         <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
-          <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-xs font-mono bg-[#1E1E1E] border border-slateBorder text-[#8E8E93] rounded">
+          <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-xs font-mono bg-slateSurface border border-slateBorder text-muted rounded">
             /
           </kbd>
         </div>
       </div>
 
       <!-- Selector de Tecnología Activa (Por defecto: Todas) -->
-      <div class="flex items-center gap-1.5 bg-[#161616] p-1.5 rounded-lg border border-slateBorder self-start md:self-auto overflow-x-auto">
-        <span class="text-xs font-mono text-[#8E8E93] px-2 font-semibold tracking-wider uppercase select-none">
+      <div class="flex items-center gap-1.5 bg-charcoal-surface p-1.5 rounded-lg border border-slateBorder self-start md:self-auto overflow-x-auto">
+        <span class="text-xs font-mono text-muted px-2 font-semibold tracking-wider uppercase select-none">
           Tecnología:
         </span>
         <button
           data-tech="all"
-          class="tech-pill active text-sm px-3.5 py-1.5 rounded-md font-semibold transition-all bg-[#E0F9B5] text-[#111111] cursor-pointer shadow-sm select-none"
+          class="tech-pill active text-sm px-3.5 py-1.5 rounded-md font-semibold transition-all bg-pistachio text-charcoal cursor-pointer shadow-sm select-none"
         >
           Todas
         </button>
         <button
           data-tech="angular"
-          class="tech-pill text-sm px-3.5 py-1.5 rounded-md font-medium transition-all text-[#8E8E93] hover:text-white cursor-pointer select-none"
+          class="tech-pill text-sm px-3.5 py-1.5 rounded-md font-medium transition-all text-muted hover:text-white cursor-pointer select-none"
         >
           Angular
         </button>
         <button
           data-tech="react"
-          class="tech-pill text-sm px-3.5 py-1.5 rounded-md font-medium transition-all text-[#8E8E93] hover:text-white cursor-pointer select-none"
+          class="tech-pill text-sm px-3.5 py-1.5 rounded-md font-medium transition-all text-muted hover:text-white cursor-pointer select-none"
         >
           React
         </button>
         <button
           data-tech="html"
-          class="tech-pill text-sm px-3.5 py-1.5 rounded-md font-medium transition-all text-[#8E8E93] hover:text-white cursor-pointer select-none"
+          class="tech-pill text-sm px-3.5 py-1.5 rounded-md font-medium transition-all text-muted hover:text-white cursor-pointer select-none"
         >
           HTML
         </button>
@@ -60,7 +60,7 @@
 
     <!-- Nivel 2: Selector de Categorías con Amplio Aire y Legibilidad -->
     <div class="flex items-center gap-2 overflow-x-auto pb-1 pt-1 no-scrollbar border-t border-slateBorder/40">
-      <span class="text-xs font-mono text-[#8E8E93] font-semibold tracking-wider uppercase select-none flex-shrink-0 pr-1">
+      <span class="text-xs font-mono text-muted font-semibold tracking-wider uppercase select-none flex-shrink-0 pr-1">
         Categoría:
       </span>
       <div class="flex items-center gap-1.5 flex-wrap md:flex-nowrap">
@@ -72,43 +72,43 @@
         </button>
         <button
           data-cat="actions"
-          class="cat-pill text-sm px-3 py-1 rounded-md font-medium transition-all text-[#8E8E93] hover:text-white hover:bg-[#1E1E1E] cursor-pointer select-none"
+          class="cat-pill text-sm px-3 py-1 rounded-md font-medium transition-all text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none"
         >
           Acciones
         </button>
         <button
           data-cat="inputs"
-          class="cat-pill text-sm px-3 py-1 rounded-md font-medium transition-all text-[#8E8E93] hover:text-white hover:bg-[#1E1E1E] cursor-pointer select-none"
+          class="cat-pill text-sm px-3 py-1 rounded-md font-medium transition-all text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none"
         >
           Entradas
         </button>
         <button
           data-cat="data-display"
-          class="cat-pill text-sm px-3 py-1 rounded-md font-medium transition-all text-[#8E8E93] hover:text-white hover:bg-[#1E1E1E] cursor-pointer select-none"
+          class="cat-pill text-sm px-3 py-1 rounded-md font-medium transition-all text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none"
         >
           Datos
         </button>
         <button
           data-cat="navigation"
-          class="cat-pill text-sm px-3 py-1 rounded-md font-medium transition-all text-[#8E8E93] hover:text-white hover:bg-[#1E1E1E] cursor-pointer select-none"
+          class="cat-pill text-sm px-3 py-1 rounded-md font-medium transition-all text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none"
         >
           Navegación
         </button>
         <button
           data-cat="feedback"
-          class="cat-pill text-sm px-3 py-1 rounded-md font-medium transition-all text-[#8E8E93] hover:text-white hover:bg-[#1E1E1E] cursor-pointer select-none"
+          class="cat-pill text-sm px-3 py-1 rounded-md font-medium transition-all text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none"
         >
           Feedback
         </button>
         <button
           data-cat="cards"
-          class="cat-pill text-sm px-3 py-1 rounded-md font-medium transition-all text-[#8E8E93] hover:text-white hover:bg-[#1E1E1E] cursor-pointer select-none"
+          class="cat-pill text-sm px-3 py-1 rounded-md font-medium transition-all text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none"
         >
           Tarjetas & Bento
         </button>
         <button
           data-cat="animations"
-          class="cat-pill text-sm px-3 py-1 rounded-md font-medium transition-all text-[#8E8E93] hover:text-[#E0F9B5] hover:bg-[#1E1E1E] cursor-pointer select-none"
+          class="cat-pill text-sm px-3 py-1 rounded-md font-medium transition-all text-muted hover:text-pistachio hover:bg-slateSurface cursor-pointer select-none"
         >
           Animaciones GSAP
         </button>

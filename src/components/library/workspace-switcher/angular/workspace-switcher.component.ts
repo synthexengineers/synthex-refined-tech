@@ -15,7 +15,7 @@ export interface WorkspaceItem {
       <button
         type="button"
         (click)="isOpen.set(!isOpen())"
-        class="flex items-center gap-2 bg-[#111111] border border-[#2A2A2A] hover:border-[#E0F9B5]/40 px-3 py-1.5 rounded-lg text-white transition-colors cursor-pointer"
+        class="flex items-center gap-2 bg-charcoal border border-slateBorder hover:border-pistachio/40 px-3 py-1.5 rounded-lg text-white transition-colors cursor-pointer"
       >
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="18" height="18">
           <rect x="10" y="10" width="180" height="180" rx="52" fill="#E0F9B5" />
@@ -26,20 +26,20 @@ export interface WorkspaceItem {
           </g>
         </svg>
         <span class="font-medium text-white">{{ currentWorkspace()?.name || 'Seleccionar Empresa' }}</span>
-        <span class="text-[#8E8E93] text-[10px]">▾</span>
+        <span class="text-muted text-xs font-mono">▾</span>
       </button>
 
       @if (isOpen()) {
-        <div class="absolute left-0 mt-1 w-52 bg-[#1A1A1A] border border-[#2A2A2A] rounded-lg shadow-xl z-50 py-1 overflow-hidden">
+        <div class="absolute left-0 mt-1 w-52 bg-slateSurface-card border border-slateBorder rounded-lg shadow-xl z-50 py-1 overflow-hidden">
           @for (item of workspaces(); track item.id) {
             <button
               type="button"
               (click)="selectWorkspace(item)"
-              class="w-full text-left px-3 py-2 hover:bg-[#2A2A2A] text-white flex items-center justify-between text-xs transition-colors"
+              class="w-full text-left px-3 py-2 hover:bg-slateBorder text-white flex items-center justify-between text-xs transition-colors"
             >
               <span>{{ item.name }}</span>
               @if (item.id === currentWorkspace()?.id) {
-                <span class="text-[#E0F9B5]">✓</span>
+                <span class="text-pistachio">✓</span>
               }
             </button>
           }

@@ -14,10 +14,10 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   className = '',
 }) => {
   return (
-    <div className={`p-4 rounded-xl bg-[#1E1E1E] border border-[#2A2A2A] flex flex-col gap-1 w-56 font-sans ${className}`}>
-      <span className="text-[10px] text-[#8E8E93] uppercase font-mono tracking-wider">{label}</span>
+    <div className={`p-4 rounded-xl bg-slateSurface border border-slateBorder flex flex-col gap-1 w-56 font-sans ${className}`}>
+      <span className="text-xs text-muted uppercase font-mono tracking-wider">{label}</span>
       <span className="text-2xl font-bold text-white font-mono">{value}</span>
-      {trend && <span className="text-[11px] text-[#E0F9B5] font-mono">↑ {trend}</span>}
+      {trend && <span className="text-xs text-pistachio font-mono">↑ {trend}</span>}
     </div>
   );
 };

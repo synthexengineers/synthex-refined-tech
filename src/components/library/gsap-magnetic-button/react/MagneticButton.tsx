@@ -50,7 +50,7 @@ export const MagneticButton: React.FC<MagneticButtonProps> = ({
       ref={btnRef}
       type={type}
       disabled={disabled}
-      className={`px-4 py-2.5 rounded-lg bg-[#1E1E1E] text-white border border-[#2A2A2A] text-sm font-medium hover:border-[#E0F9B5] transition-colors relative cursor-pointer font-sans inline-flex items-center justify-center gap-2 select-none shadow-sm active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
+      className={`px-4 py-2.5 rounded-lg bg-slateSurface text-white border border-slateBorder text-sm font-medium hover:border-pistachio transition-colors relative cursor-pointer font-sans inline-flex items-center justify-center gap-2 select-none shadow-sm active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed ${className}`}
       {...props}
     >
       {children}

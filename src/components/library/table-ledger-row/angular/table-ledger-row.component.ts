@@ -5,13 +5,13 @@ import { Component, ChangeDetectionStrategy, input, output, computed } from '@an
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="flex items-center justify-between py-2 px-3 bg-[#111111] hover:bg-[#161616] border-b border-[#2A2A2A] text-xs font-mono transition-colors">
+    <div class="flex items-center justify-between py-2 px-3 bg-charcoal hover:bg-charcoal-surface border-b border-slateBorder text-xs font-mono transition-colors">
       <div class="flex items-center gap-3">
-        <span class="text-[#8E8E93] w-12">#{{ index() }}</span>
+        <span class="text-muted w-12">#{{ index() }}</span>
         <button
           type="button"
           (click)="onCopyHash.emit(hash())"
-          class="text-[#E0F9B5] hover:underline cursor-pointer"
+          class="text-pistachio hover:underline cursor-pointer"
           title="Copiar hash completo"
         >
           {{ truncatedHash() }}
@@ -19,15 +19,15 @@ import { Component, ChangeDetectionStrategy, input, output, computed } from '@an
       </div>
 
       <div class="flex items-center gap-4">
-        <span class="text-[#8E8E93] text-[11px]">{{ timestamp() }}</span>
+        <span class="text-muted text-xs">{{ timestamp() }}</span>
         @if (verified()) {
-          <span class="inline-flex items-center gap-1 text-[11px] text-[#E0F9B5]">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#E0F9B5]"></span>
+          <span class="inline-flex items-center gap-1 text-xs text-pistachio">
+            <span class="w-1.5 h-1.5 rounded-full bg-pistachio"></span>
             Sellado
           </span>
         } @else {
-          <span class="inline-flex items-center gap-1 text-[11px] text-[#F59E0B]">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#F59E0B]"></span>
+          <span class="inline-flex items-center gap-1 text-xs text-amber-500">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
             Pendiente
           </span>
         }

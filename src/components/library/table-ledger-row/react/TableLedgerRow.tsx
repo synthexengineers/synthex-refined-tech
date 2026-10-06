@@ -32,14 +32,14 @@ export const TableLedgerRow: React.FC<TableLedgerRowProps> = ({
 
   return (
     <div
-      className={`flex items-center justify-between py-2 px-3 bg-[#111111] hover:bg-[#161616] border-b border-[#2A2A2A] text-xs font-mono transition-colors ${className}`}
+      className={`flex items-center justify-between py-2 px-3 bg-charcoal hover:bg-charcoal-surface border-b border-slateBorder text-xs font-mono transition-colors ${className}`}
     >
       <div className="flex items-center gap-3">
-        <span className="text-[#8E8E93] w-12 font-medium">#{index}</span>
+        <span className="text-muted w-12 font-medium">#{index}</span>
         <button
           type="button"
           onClick={handleCopy}
-          className="text-[#E0F9B5] hover:underline cursor-pointer select-none font-medium"
+          className="text-pistachio hover:underline cursor-pointer select-none font-medium"
           title="Copiar hash completo"
         >
           {truncatedHash}
@@ -47,15 +47,15 @@ export const TableLedgerRow: React.FC<TableLedgerRowProps> = ({
       </div>
 
       <div className="flex items-center gap-4">
-        <span className="text-[#8E8E93] text-[11px]">{timestamp}</span>
+        <span className="text-muted text-xs">{timestamp}</span>
         {verified ? (
-          <span className="inline-flex items-center gap-1.5 text-[11px] text-[#E0F9B5]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E0F9B5]"></span>
+          <span className="inline-flex items-center gap-1.5 text-xs text-pistachio">
+            <span className="w-1.5 h-1.5 rounded-full bg-pistachio"></span>
             Sellado
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1.5 text-[11px] text-[#F59E0B]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B]"></span>
+          <span className="inline-flex items-center gap-1.5 text-xs text-amber-500">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
             Pendiente
           </span>
         )}

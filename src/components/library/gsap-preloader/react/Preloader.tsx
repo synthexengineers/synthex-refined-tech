@@ -81,7 +81,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onFinish, className = '' }
   return (
     <div
       ref={containerRef}
-      className={`p-6 bg-[#111111] border border-[#2A2A2A] rounded-xl flex flex-col items-center justify-center gap-4 w-full ${className}`}
+      className={`p-6 bg-charcoal border border-slateBorder rounded-xl flex flex-col items-center justify-center gap-4 w-full ${className}`}
     >
       <svg viewBox="0 0 350 100" className="w-full max-w-[360px] overflow-visible select-none">
         <defs>
@@ -128,9 +128,9 @@ export const Preloader: React.FC<PreloaderProps> = ({ onFinish, className = '' }
       <button
         type="button"
         onClick={restart}
-        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#1E1E1E] hover:bg-[#2A2A2A] text-white border border-[#2A2A2A] hover:border-[#E0F9B5]/50 text-xs font-mono transition-all cursor-pointer shadow-sm active:scale-95"
+        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slateSurface hover:bg-slateBorder text-white border border-slateBorder hover:border-pistachio/50 text-xs font-mono transition-all cursor-pointer shadow-sm active:scale-95"
       >
-        <svg className="w-3.5 h-3.5 text-[#E0F9B5]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+        <svg className="w-3.5 h-3.5 text-pistachio" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
         </svg>
         <span>Recargar animación</span>

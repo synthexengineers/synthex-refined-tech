@@ -6,7 +6,7 @@ import gsap from 'gsap';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="relative w-full overflow-hidden bg-[#111111] border border-[#2A2A2A] rounded-xl p-4 flex flex-col items-center justify-center gap-3">
+    <div class="relative w-full overflow-hidden bg-charcoal border border-slateBorder rounded-xl p-4 flex flex-col items-center justify-center gap-3">
       <svg class="w-full h-16" viewBox="0 0 1440 320" preserveAspectRatio="none">
         <path
           #curve
@@ -17,9 +17,9 @@ import gsap from 'gsap';
       <button
         type="button"
         (click)="triggerBounce()"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1E1E1E] hover:bg-[#2A2A2A] text-white border border-[#2A2A2A] text-xs font-mono transition-colors cursor-pointer"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slateSurface hover:bg-slateBorder text-white border border-slateBorder text-xs font-mono transition-colors cursor-pointer"
       >
-        <svg class="w-3.5 h-3.5 text-[#E0F9B5]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        <svg class="w-3.5 h-3.5 text-pistachio" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
         <span>Recargar animación</span>
       </button>
     </div>

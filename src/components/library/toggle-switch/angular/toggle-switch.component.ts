@@ -12,7 +12,7 @@ import { Component, ChangeDetectionStrategy, model, input } from '@angular/core'
         (change)="checked.set($any($event.target).checked)"
         class="sr-only peer"
       >
-      <div class="w-8 h-4 bg-[#2A2A2A] rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-[#111111] after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-[#E0F9B5] relative"></div>
+      <div class="w-8 h-4 bg-slateBorder rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-charcoal after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-pistachio relative"></div>
       @if (label()) {
         <span class="text-xs text-white font-medium">{{ label() }}</span>
       }

@@ -55,7 +55,7 @@ export const WorkspaceSwitcher: React.FC<WorkspaceSwitcherProps> = ({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 bg-[#111111] border border-[#2A2A2A] hover:border-[#E0F9B5]/40 px-3 py-1.5 rounded-lg text-white transition-colors cursor-pointer"
+        className="flex items-center gap-2 bg-charcoal border border-slateBorder hover:border-pistachio/40 px-3 py-1.5 rounded-lg text-white transition-colors cursor-pointer"
       >
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="18" height="18">
           <rect x="10" y="10" width="180" height="180" rx="52" fill="#E0F9B5" />
@@ -66,20 +66,20 @@ export const WorkspaceSwitcher: React.FC<WorkspaceSwitcherProps> = ({
           </g>
         </svg>
         <span className="font-medium text-white">{selected?.name || 'Seleccionar Empresa'}</span>
-        <span className={`text-[#8E8E93] text-[10px] transition-transform ${isOpen ? 'rotate-180' : ''}`}>▾</span>
+        <span className={`text-muted text-xs font-mono transition-transform ${isOpen ? 'rotate-180' : ''}`}>▾</span>
       </button>
 
       {isOpen && (
-        <div className="absolute left-0 mt-1 w-52 bg-[#1A1A1A] border border-[#2A2A2A] rounded-lg shadow-xl z-50 py-1 overflow-hidden">
+        <div className="absolute left-0 mt-1 w-52 bg-slateSurface-card border border-slateBorder rounded-lg shadow-xl z-50 py-1 overflow-hidden">
           {workspaces.map((item) => (
             <button
               key={item.id}
               type="button"
               onClick={() => handleSelect(item)}
-              className="w-full text-left px-3 py-2 hover:bg-[#2A2A2A] text-white flex items-center justify-between text-xs transition-colors cursor-pointer"
+              className="w-full text-left px-3 py-2 hover:bg-slateBorder text-white flex items-center justify-between text-xs transition-colors cursor-pointer"
             >
               <span>{item.name}</span>
-              {item.id === selected?.id && <span className="text-[#E0F9B5]">✓</span>}
+              {item.id === selected?.id && <span className="text-pistachio">✓</span>}
             </button>
           ))}
         </div>

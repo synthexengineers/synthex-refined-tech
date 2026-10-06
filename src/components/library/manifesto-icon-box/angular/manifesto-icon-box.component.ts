@@ -8,7 +8,7 @@ import { Component, ChangeDetectionStrategy, input } from '@angular/core';
     <div
       [style.width.px]="size()"
       [style.height.px]="size()"
-      class="rounded-xl bg-[#E0F9B5] flex items-center justify-center shadow-sm"
+      class="rounded-xl bg-pistachio flex items-center justify-center shadow-sm"
     >
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" [style.width.px]="size() * 0.6" [style.height.px]="size() * 0.6">
         <g stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(41, 56)">

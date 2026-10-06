@@ -32,7 +32,7 @@ export const FooterBounce: React.FC<FooterBounceProps> = ({
 
   return (
     <div
-      className={`relative w-full overflow-hidden bg-[#111111] border border-[#2A2A2A] rounded-xl p-4 flex flex-col items-center justify-center gap-3 ${className}`}
+      className={`relative w-full overflow-hidden bg-charcoal border border-slateBorder rounded-xl p-4 flex flex-col items-center justify-center gap-3 ${className}`}
     >
       <svg className="w-full h-16" viewBox="0 0 1440 320" preserveAspectRatio="none">
         <path
@@ -44,9 +44,9 @@ export const FooterBounce: React.FC<FooterBounceProps> = ({
       <button
         type="button"
         onClick={triggerBounce}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1E1E1E] hover:bg-[#2A2A2A] text-white border border-[#2A2A2A] text-xs font-mono transition-colors cursor-pointer"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slateSurface hover:bg-slateBorder text-white border border-slateBorder text-xs font-mono transition-colors cursor-pointer"
       >
-        <svg className="w-3.5 h-3.5 text-[#E0F9B5]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+        <svg className="w-3.5 h-3.5 text-pistachio" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
           <path
             strokeLinecap="round"
             strokeLinejoin="round"

@@ -12,7 +12,7 @@ export const ManifestoIconBox: React.FC<ManifestoIconBoxProps> = ({
   return (
     <div
       style={{ width: `${size}px`, height: `${size}px` }}
-      className={`rounded-xl bg-[#E0F9B5] flex items-center justify-center shadow-sm ${className}`}
+      className={`rounded-xl bg-pistachio flex items-center justify-center shadow-sm ${className}`}
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

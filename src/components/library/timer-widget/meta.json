@@ -7,7 +7,7 @@
   "frameworks": {
     "html": {
       "available": true,
-      "snippet": "<div class=\"inline-flex items-center gap-3 bg-[#111111] border border-[#2A2A2A] px-3 py-1.5 rounded-lg font-mono text-xs\">\n  <span class=\"w-2 h-2 rounded-full bg-[#E0F9B5]\"></span>\n  <span class=\"text-white font-bold tracking-wider\">01:42:18</span>\n  <button class=\"text-[11px] text-[#E0F9B5] hover:underline cursor-pointer\">Pausar</button>\n</div>"
+      "snippet": "<div class=\"inline-flex items-center gap-3 bg-charcoal border border-slateBorder px-3 py-1.5 rounded-lg font-mono text-xs\">\n  <span class=\"w-2 h-2 rounded-full bg-pistachio\"></span>\n  <span class=\"text-white font-bold tracking-wider\">01:42:18</span>\n  <button class=\"text-xs text-pistachio hover:underline cursor-pointer font-mono\">Pausar</button>\n</div>"
     },
     "angular": {
       "available": true,
