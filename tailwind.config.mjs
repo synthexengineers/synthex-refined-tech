@@ -13,6 +13,7 @@ export default {
         charcoal: {
           DEFAULT: '#111111',
           surface: '#161616',
+          card: '#141414',
         },
         slateSurface: {
           DEFAULT: '#1E1E1E',
