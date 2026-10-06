@@ -60,7 +60,7 @@ brand/synthex-refined-tech/
 1. **Arquitectura "1 Componente = 1 ID Canónico + 1 Carpeta por Tecnología":**
    - Cada componente tiene exactamente un identificador formal (ej. `SRT-BTN-01`, `SRT-TMR-01`, `SRT-GSAP-PRE01`).
    - El código se estructura por subcarpetas de tecnología (`angular/`, `react/`, `html/`, `gsap/`) dentro de `src/components/library/<slug>/`.
-   - Cobertura completa: Los 17 componentes cuentan con implementaciones nativas en Angular 19+ y React 19+, más snippets HTML puros con clases Tailwind.
+   - Cobertura completa: Los 21 componentes cuentan con implementaciones nativas en Angular 19+ y React 19+, más snippets HTML puros con clases Tailwind.
 2. **Doble Selector Desacoplado en Navbar (Tier 1: Búsqueda y Tecnología | Tier 2: Categorías):**
    - El Navbar del catálogo organiza los controles en dos niveles amplios y sin apilamiento:
      - **Tier 1:** Buscador reactivo amplio + Selector de Tecnología (`Todas` activa por defecto, `Angular`, `React`, `HTML`).
@@ -98,3 +98,17 @@ brand/synthex-refined-tech/
     - Se invoca automáticamente en `predev`, `prebuild` y `pretest`.
     - En desarrollo (`npm run dev`), el vigilante nativo detecta adiciones o modificaciones de componentes y resincroniza en caliente.
     - Gracias al enlace simbólico del monorepo (`node_modules/@synthex/refined-tech`), los proyectos consumidores (`brand/landing`, `synthex-gym-erp/web`, `synthex-ledger/web`) reciben actualizaciones inmediatas sin pasos intermedios de compilación ni publicación.
+12. **Alineación Obligatoria con Estándares de UI de la Marca (Vault) y Cero Clases Arbitrarias:**
+    - Todo componente, plantilla, snippet y tarjeta del catálogo debe satisfacer con exactitud matemática los tokens canónicos definidos en [`vault/Arquitecturas/Synthex - Sistema de Diseño y Guía de Estilo Visual.md`](file:///a:/Daniel/Documents/Proyectos/synthex/vault/Arquitecturas/Synthex%20-%20Sistema%20de%20Dise%C3%B1o%20y%20Gu%C3%ADa%20de%20Estilo%20Visual.md).
+    - Queda terminantemente prohibido utilizar clases arbitrarias de tipografía (`text-[10px]`, `text-[11px]`, etc.) o valores hexadecimales aislados (`text-[#...]`, `bg-[#...]`, `border-[#...]`). Todo elemento debe expresarse mediante los tokens oficiales de Synthex Refined Tech (`bg-charcoal`, `bg-charcoal-card`, `bg-charcoal-surface`, `bg-slateSurface`, `border-slateBorder`, `bg-pistachio`, `text-muted`, `text-snow`, etc.).
+
+---
+
+## 4. Historial de Decisiones y Lecciones Aprendidas
+
+- **2026-10-07 (Ampliación del Catálogo a 21 Componentes, Previsualizaciones Dinámicas y TypeScript Estricto en Astro):**
+  - **Sincronización de Snippets HTML:** El sincronizador `scripts/sync-components.js` requiere estrictamente la convención de nombrado `html/snippet.html` en cada componente para extraer e inyectar automáticamente el markup en los metadatos y en `registry/components.json`.
+  - **Previsualización Bento de Componentes Nuevos:** Al incorporar componentes al registro, debe extenderse de inmediato el árbol condicional de renderizado en `src/pages/index.astro` para evitar lienzos vacíos en el visor.
+  - **Aislamiento de Tipos en TypeScript para Scripts Astro:** En funciones y manejadores de eventos anidados dentro de `<script>` en Astro, almacenar siempre referencias constantes no-nulas verificadas (`const elTrigger = trigger; const elMenu = menu;`) para garantizar que `astro check` no reporte errores `ts(18047)`.
+
+
