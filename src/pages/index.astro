@@ -171,7 +171,7 @@ const components = componentsData.components;
           c.slug === 'gsap-preloader' ||
           c.slug === 'magic-link-card';
 
-        card.className = `bg-charcoal-surface border border-slateBorder/80 rounded-xl overflow-hidden flex flex-col h-full hover:border-pistachio/40 transition-all duration-200 group shadow-lg ${
+        card.className = `bg-charcoal-surface border border-slateBorder/80 rounded-xl overflow-visible flex flex-col h-full hover:border-pistachio/40 transition-all duration-200 group shadow-lg relative ${
           isWide ? 'col-span-1 md:col-span-2' : 'col-span-1'
         }`;
 
@@ -442,16 +442,56 @@ const components = componentsData.components;
           `;
         } else if (c.slug === 'dropdown-select') {
           previewHtml = `
-            <div class="relative w-full max-w-xs font-sans">
-              <select class="w-full appearance-none bg-charcoal border border-slateBorder hover:border-slateBorder-focus rounded-xl px-4 py-2.5 pr-10 text-sm text-white focus:outline-none focus:border-pistachio transition-colors cursor-pointer shadow-inner js-demo-select">
-                <option value="1" class="bg-charcoal text-white">Synthex Ledger Core</option>
-                <option value="2" class="bg-charcoal text-white">Synthex Gym ERP</option>
-                <option value="3" class="bg-charcoal text-white">Synthex Refined Tech</option>
-              </select>
-              <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-muted">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <div class="relative w-full max-w-xs font-sans text-left js-anim-dropdown-box">
+              <button
+                type="button"
+                class="w-full flex items-center justify-between gap-3 bg-charcoal border border-slateBorder hover:border-slateBorder-focus px-4 py-2.5 rounded-xl text-sm text-white focus:outline-none focus:border-pistachio transition-all cursor-pointer shadow-inner group js-anim-drop-trigger"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <div class="flex items-center gap-2 truncate">
+                  <span class="w-2 h-2 rounded-full bg-pistachio shrink-0"></span>
+                  <span class="truncate js-anim-drop-label">Synthex Ledger Core</span>
+                </div>
+                <svg
+                  class="w-4 h-4 text-muted transition-transform duration-200 ease-out group-hover:text-white shrink-0 js-anim-drop-chevron"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
                   <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
+              </button>
+
+              <div
+                class="hidden absolute left-0 mt-2 w-full bg-slateSurface-card border border-slateBorder rounded-xl shadow-2xl py-1.5 z-50 overflow-hidden js-anim-drop-menu"
+                role="listbox"
+              >
+                <button
+                  type="button"
+                  class="w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-white flex items-center justify-between text-xs transition-colors cursor-pointer js-anim-drop-item"
+                  data-name="Synthex Ledger Core"
+                >
+                  <span class="font-medium text-white">Synthex Ledger Core</span>
+                  <span class="text-pistachio font-bold js-anim-drop-check">✓</span>
+                </button>
+                <button
+                  type="button"
+                  class="w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-muted hover:text-white flex items-center justify-between text-xs transition-colors cursor-pointer js-anim-drop-item"
+                  data-name="Synthex Gym ERP"
+                >
+                  <span>Synthex Gym ERP</span>
+                  <span class="text-pistachio font-bold js-anim-drop-check hidden">✓</span>
+                </button>
+                <button
+                  type="button"
+                  class="w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-muted hover:text-white flex items-center justify-between text-xs transition-colors cursor-pointer js-anim-drop-item"
+                  data-name="Synthex Refined Tech"
+                >
+                  <span>Synthex Refined Tech</span>
+                  <span class="text-pistachio font-bold js-anim-drop-check hidden">✓</span>
+                </button>
               </div>
             </div>
           `;
@@ -558,6 +598,188 @@ const components = componentsData.components;
               <span class="text-xs font-mono text-muted">Pasa el cursor o pulsa el icono '?'</span>
             </div>
           `;
+        } else if (c.slug === 'role-view-switcher') {
+          previewHtml = `
+            <div class="inline-flex items-center bg-charcoal-surface border border-slateBorder p-0.5 rounded-xl text-xs select-none shadow-xs font-sans">
+              <button
+                type="button"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-pistachio text-charcoal font-semibold cursor-pointer js-action-btn"
+                data-msg="Perspectiva de Administrador activa"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                <span>Admin</span>
+              </button>
+              <button
+                type="button"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-muted hover:text-white transition-colors cursor-pointer js-action-btn"
+                data-msg="Perspectiva de Colaborador activa"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                <span>Colaborador</span>
+              </button>
+            </div>
+          `;
+        } else if (c.slug === 'language-selector-pill') {
+          previewHtml = `
+            <div class="flex flex-col items-center gap-2 select-none font-sans">
+              <button
+                type="button"
+                class="js-lang-pill-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-all cursor-pointer shadow-sm group active:scale-95 select-none"
+                aria-label="Cambiar idioma / Switch language"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-pistachio shrink-0"></span>
+                <span class="js-pill-es text-pistachio font-bold">ES</span>
+                <span class="text-white/30 font-light">/</span>
+                <span class="js-pill-en text-white/40 group-hover:text-white transition-colors">EN</span>
+              </button>
+              <span class="text-xs font-mono text-muted">Clic para alternar idioma</span>
+            </div>
+          `;
+        } else if (c.slug === 'language-selector-dropdown') {
+          previewHtml = `
+            <div class="relative inline-block text-left shrink-0 font-sans js-lang-dropdown-box">
+              <button
+                type="button"
+                class="js-lang-drop-trigger flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-all cursor-pointer shadow-sm group select-none"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-pistachio shrink-0"></span>
+                <span class="js-lang-drop-current tracking-wider uppercase text-pistachio font-bold">ES</span>
+                <svg class="js-lang-drop-chevron w-3.5 h-3.5 text-white/50 transition-transform duration-200 ease-out group-hover:text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div class="js-lang-drop-menu hidden absolute left-0 mt-2 w-44 bg-charcoal border border-slateBorder rounded-xl shadow-2xl py-1.5 z-50 overflow-hidden" role="listbox">
+                <div class="px-3 py-1 text-xs font-mono text-muted uppercase tracking-wider border-b border-slateBorder/50">
+                  Idioma / Language
+                </div>
+                <button type="button" class="js-lang-drop-item w-full text-left px-3 py-2 hover:bg-slateBorder flex items-center justify-between text-xs font-mono text-white cursor-pointer" data-lang="ES">
+                  <span class="font-medium text-white">Español</span>
+                  <span class="js-check text-pistachio font-bold">✓</span>
+                </button>
+                <button type="button" class="js-lang-drop-item w-full text-left px-3 py-2 hover:bg-slateBorder flex items-center justify-between text-xs font-mono text-muted hover:text-white cursor-pointer" data-lang="EN">
+                  <span>English</span>
+                  <span class="js-check text-pistachio font-bold hidden">✓</span>
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (c.slug === 'client-trust-card') {
+          previewHtml = `
+            <div class="w-full max-w-xs font-sans">
+              <a
+                href="https://sd-kpi.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="group inline-flex items-center gap-4 px-5 py-3 rounded-2xl bg-slateSurface/60 border border-slateBorder hover:border-pistachio/50 hover:bg-slateCard/80 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-sm cursor-pointer w-full"
+              >
+                <img
+                  src="/brand/sd-m-logo-dark.png"
+                  alt="SD-M GmbH"
+                  class="h-6 w-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity"
+                  width="90"
+                  height="30"
+                  loading="lazy"
+                />
+                <div class="text-left border-l border-slateBorder/60 pl-3.5">
+                  <span class="block font-display font-bold text-sm text-white group-hover:text-pistachio transition-colors leading-tight">
+                    SD-M GmbH
+                  </span>
+                  <span class="block text-xs font-sans text-muted leading-tight mt-0.5">
+                    Alemania
+                  </span>
+                </div>
+              </a>
+            </div>
+          `;
+        } else if (c.slug === 'process-step-card') {
+          previewHtml = `
+            <div class="w-full max-w-xs font-sans text-left">
+              <div class="p-4 rounded-2xl bg-slateSurface/80 border border-slateBorder hover:border-pistachio/40 transition-colors flex flex-col justify-between shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xl font-mono font-bold text-pistachio tracking-tight">01</span>
+                  <div class="w-7 h-7 rounded-lg bg-pistachio/10 border border-pistachio/20 flex items-center justify-center text-pistachio">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                    </svg>
+                  </div>
+                </div>
+                <h4 class="text-sm font-display font-bold text-white mb-1.5">
+                  Diagnóstico y alcance cerrado
+                </h4>
+                <p class="text-xs text-muted font-sans leading-relaxed mb-3">
+                  Evaluación técnica y formulación de alcance preciso con presupuesto cerrado.
+                </p>
+                <div class="pt-2 border-t border-slateBorder/50 text-xs font-mono text-muted">
+                  Presupuesto cerrado
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (c.slug === 'solution-bento-card') {
+          previewHtml = `
+            <div class="w-full max-w-xs font-sans text-left">
+              <div class="p-4 rounded-2xl bg-slateSurface/80 border border-slateBorder hover:border-pistachio/40 transition-colors flex flex-col justify-between shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                  <div class="w-8 h-8 rounded-lg bg-pistachio/10 border border-pistachio/20 flex items-center justify-center text-pistachio">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                    </svg>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-slateCard text-pistachio text-xs font-mono font-semibold border border-slateBorder">
+                    Core Software
+                  </span>
+                </div>
+                <h4 class="text-sm font-display font-bold text-white mb-1.5">
+                  Ingeniería de Software
+                </h4>
+                <p class="text-xs text-muted font-sans leading-relaxed mb-3">
+                  Arquitecturas modulares basadas en Clean Architecture, SOLID y TDD estricto.
+                </p>
+                <div class="pt-2">
+                  <div class="inline-flex items-center justify-between w-full px-3 py-1.5 rounded-lg bg-slateCard text-white text-xs font-semibold border border-slateBorder">
+                    <span>Ver Servicios</span>
+                    <span class="text-pistachio font-bold">→</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (c.slug === 'wavy-underline-heading') {
+          previewHtml = `
+            <div class="w-full max-w-sm flex flex-col items-center justify-center gap-3 p-4 bg-charcoal border border-slateBorder rounded-xl font-display text-center select-none">
+              <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug">
+                <span>Ingeniería con</span>
+                <span class="relative inline-block text-pistachio ml-1">
+                  <span class="relative z-10">total transparencia.</span>
+                  <svg
+                    class="absolute left-0 -bottom-1.5 w-full h-2.5 overflow-visible pointer-events-none"
+                    viewBox="0 0 300 16"
+                    preserveAspectRatio="none"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      class="js-wavy-path-demo"
+                      d="M2 10 Q 35 2, 75 9 T 150 9 T 225 9 T 298 9"
+                      stroke="#E0F9B5"
+                      stroke-width="3"
+                      stroke-linecap="round"
+                      style="stroke-dasharray: 450; stroke-dashoffset: 0;"
+                    />
+                  </svg>
+                </span>
+              </h2>
+              <button
+                type="button"
+                class="js-wavy-reload-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slateSurface hover:bg-slateBorder text-white border border-slateBorder text-xs font-mono transition-colors cursor-pointer mt-1"
+              >
+                <svg class="w-3.5 h-3.5 text-pistachio" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                <span>Recargar animación</span>
+              </button>
+            </div>
+          `;
         }
 
         // Botones de framework disponibles en el footer
@@ -586,7 +808,7 @@ const components = componentsData.components;
         // IMPORTANTE: Cabecera limpia mostrando ÚNICAMENTE el nombre, SIN mostrar ningún ID
         card.innerHTML = `
           <!-- Cabecera de la Tarjeta: Solo Nombre Limpio -->
-          <div class="px-4 py-3 border-b border-slateBorder/60 bg-slateSurface/70 flex items-center justify-between">
+          <div class="px-4 py-3 border-b border-slateBorder/60 bg-slateSurface/70 flex items-center justify-between rounded-t-xl">
             <div class="flex items-center gap-2.5">
               <span class="w-2 h-2 rounded-full bg-pistachio"></span>
               <h3 class="text-sm md:text-base font-semibold text-white tracking-wide">${c.name}</h3>
@@ -599,7 +821,7 @@ const components = componentsData.components;
           </div>
 
           <!-- Footer Pegado Abajo con mt-auto -->
-          <div class="px-4 py-3 bg-charcoal-surface mt-auto flex items-center justify-between gap-3 border-t border-slateBorder/40">
+          <div class="px-4 py-3 bg-charcoal-surface mt-auto flex items-center justify-between gap-3 border-t border-slateBorder/40 rounded-b-xl">
             <span class="text-xs font-mono text-muted font-medium flex items-center gap-1.5">
               Copiar:
             </span>
@@ -661,6 +883,24 @@ const components = componentsData.components;
         });
       });
 
+      // RECARGA DE SUBRAYADO ONDULADO GSAP
+      const wavyReloadBtns = document.querySelectorAll('.js-wavy-reload-btn');
+      wavyReloadBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.grid-canvas') || btn.parentElement;
+          const path = card?.querySelector('.js-wavy-path-demo') as SVGPathElement | null;
+          if (path) {
+            const length = Math.ceil(path.getTotalLength()) + 20;
+            gsap.fromTo(
+              path,
+              { strokeDasharray: length, strokeDashoffset: length },
+              { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut', overwrite: 'auto' }
+            );
+            showToast('Animación de subrayado reproducida');
+          }
+        });
+      });
+
       // DESPLEGABLE CON ANIMACIÓN SUAVE
       const animBoxes = document.querySelectorAll('.js-anim-dropdown-box');
       animBoxes.forEach((box) => {
@@ -671,15 +911,19 @@ const components = componentsData.components;
         const items = box.querySelectorAll('.js-anim-drop-item');
 
         if (trigger && menu && chevron && label) {
+          const parentCard = trigger.closest('.group') as HTMLElement | null;
+
           trigger.addEventListener('click', (e) => {
             e.stopPropagation();
             const isHidden = menu.classList.contains('hidden');
             if (isHidden) {
               menu.classList.remove('hidden');
               chevron.classList.add('rotate-180');
+              if (parentCard) parentCard.style.zIndex = '50';
             } else {
               menu.classList.add('hidden');
               chevron.classList.remove('rotate-180');
+              if (parentCard) parentCard.style.zIndex = '';
             }
           });
 
@@ -703,6 +947,7 @@ const components = componentsData.components;
               });
               menu.classList.add('hidden');
               chevron.classList.remove('rotate-180');
+              if (parentCard) parentCard.style.zIndex = '';
               showToast(`Entorno activo: ${name}`);
             });
           });
@@ -711,6 +956,7 @@ const components = componentsData.components;
             if (!menu.classList.contains('hidden')) {
               menu.classList.add('hidden');
               chevron.classList.remove('rotate-180');
+              if (parentCard) parentCard.style.zIndex = '';
             }
           });
         }
@@ -724,15 +970,19 @@ const components = componentsData.components;
       const wsItems = document.querySelectorAll('.js-ws-item');
 
       if (wsTrigger && wsDropdown && wsArrow && wsLabel) {
+        const wsCard = wsTrigger.closest('.group') as HTMLElement | null;
+
         wsTrigger.addEventListener('click', (e) => {
           e.stopPropagation();
           const isHidden = wsDropdown.classList.contains('hidden');
           if (isHidden) {
             wsDropdown.classList.remove('hidden');
             wsArrow.classList.add('rotate-180');
+            if (wsCard) wsCard.style.zIndex = '50';
           } else {
             wsDropdown.classList.add('hidden');
             wsArrow.classList.remove('rotate-180');
+            if (wsCard) wsCard.style.zIndex = '';
           }
         });
 
@@ -771,6 +1021,92 @@ const components = componentsData.components;
           }
         });
       }
+
+      // SELECTOR DE IDIOMA PILL INTERACTIVO
+      const langPillBtns = document.querySelectorAll('.js-lang-pill-btn');
+      langPillBtns.forEach((btn) => {
+        let cur = 'ES';
+        btn.addEventListener('click', () => {
+          cur = cur === 'ES' ? 'EN' : 'ES';
+          const es = btn.querySelector('.js-pill-es');
+          const en = btn.querySelector('.js-pill-en');
+          if (cur === 'ES') {
+            es?.classList.add('text-pistachio', 'font-bold');
+            es?.classList.remove('text-white/40');
+            en?.classList.remove('text-pistachio', 'font-bold');
+            en?.classList.add('text-white/40');
+          } else {
+            en?.classList.add('text-pistachio', 'font-bold');
+            en?.classList.remove('text-white/40');
+            es?.classList.remove('text-pistachio', 'font-bold');
+            es?.classList.add('text-white/40');
+          }
+          showToast(`Idioma cambiado a: ${cur}`);
+        });
+      });
+
+      // SELECTOR DE IDIOMA DROPDOWN INTERACTIVO
+      const langDropBoxes = document.querySelectorAll('.js-lang-dropdown-box');
+      langDropBoxes.forEach((box) => {
+        const trigger = box.querySelector('.js-lang-drop-trigger');
+        const menu = box.querySelector('.js-lang-drop-menu');
+        const chevron = box.querySelector('.js-lang-drop-chevron');
+        const currentLabel = box.querySelector('.js-lang-drop-current');
+        const items = box.querySelectorAll('.js-lang-drop-item');
+
+        if (trigger && menu && chevron && currentLabel) {
+          const parentCard = trigger.closest('.group') as HTMLElement | null;
+
+          trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isHidden = menu.classList.contains('hidden');
+            if (isHidden) {
+              menu.classList.remove('hidden');
+              chevron.classList.add('rotate-180');
+              if (parentCard) parentCard.style.zIndex = '50';
+            } else {
+              menu.classList.add('hidden');
+              chevron.classList.remove('rotate-180');
+              if (parentCard) parentCard.style.zIndex = '';
+            }
+          });
+
+          items.forEach((item) => {
+            item.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const langCode = item.getAttribute('data-lang') || 'ES';
+              currentLabel.textContent = langCode;
+
+              items.forEach((it) => {
+                const chk = it.querySelector('.js-check');
+                const sp = it.querySelector('span:first-child');
+                if (it === item) {
+                  chk?.classList.remove('hidden');
+                  sp?.classList.add('text-white', 'font-medium');
+                  sp?.classList.remove('text-muted');
+                } else {
+                  chk?.classList.add('hidden');
+                  sp?.classList.remove('text-white', 'font-medium');
+                  sp?.classList.add('text-muted');
+                }
+              });
+
+              menu.classList.add('hidden');
+              chevron.classList.remove('rotate-180');
+              if (parentCard) parentCard.style.zIndex = '';
+              showToast(`Idioma seleccionado: ${langCode}`);
+            });
+          });
+
+          document.addEventListener('click', () => {
+            if (!menu.classList.contains('hidden')) {
+              menu.classList.add('hidden');
+              chevron.classList.remove('rotate-180');
+              if (parentCard) parentCard.style.zIndex = '';
+            }
+          });
+        }
+      });
 
       // CRONÓMETRO / TIMER EN VIVO INTERACTIVO
       const timerBtn = document.getElementById('demo-timer-btn');

@@ -210,5 +210,28 @@ describe('Synthex Refined Tech: Pruebas de Interacciones y Directivas', () => {
       });
     });
   });
+
+  describe('Cobertura Total de Previews en el Catálogo SRT (index.astro)', () => {
+    it('todos los 27 componentes del registro deben tener una previsualización definida en index.astro', async () => {
+      const fs = await import('fs');
+      const path = await import('path');
+      const indexPath = path.resolve(__dirname, '../src/pages/index.astro');
+      const indexContent = fs.readFileSync(indexPath, 'utf-8');
+
+      const registryPath = path.resolve(__dirname, '../registry/components.json');
+      const registry = JSON.parse(fs.readFileSync(registryPath, 'utf-8'));
+
+      expect(registry.components.length).toBeGreaterThanOrEqual(27);
+
+      for (const comp of registry.components) {
+        const slugPattern = `'${comp.slug}'`;
+        expect(
+          indexContent.includes(slugPattern),
+          `El componente ${comp.slug} (${comp.name}) no tiene caso de previsualización en index.astro`
+        ).toBe(true);
+      }
+    });
+  });
 });
+
 

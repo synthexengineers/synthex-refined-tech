@@ -102,13 +102,32 @@ brand/synthex-refined-tech/
     - Todo componente, plantilla, snippet y tarjeta del catálogo debe satisfacer con exactitud matemática los tokens canónicos definidos en [`vault/Arquitecturas/Synthex - Sistema de Diseño y Guía de Estilo Visual.md`](file:///a:/Daniel/Documents/Proyectos/synthex/vault/Arquitecturas/Synthex%20-%20Sistema%20de%20Dise%C3%B1o%20y%20Gu%C3%ADa%20de%20Estilo%20Visual.md).
     - Queda terminantemente prohibido utilizar clases arbitrarias de tipografía (`text-[10px]`, `text-[11px]`, etc.) o valores hexadecimales aislados (`text-[#...]`, `bg-[#...]`, `border-[#...]`). Todo elemento debe expresarse mediante los tokens oficiales de Synthex Refined Tech (`bg-charcoal`, `bg-charcoal-card`, `bg-charcoal-surface`, `bg-slateSurface`, `border-slateBorder`, `bg-pistachio`, `text-muted`, `text-snow`, etc.).
 
+13. **SRT como Santo Grial de la UI y Cero Duplicación de Componentes por Texto (Mandatorio):**
+    - SRT es la biblioteca canónica de primitivas universales y diseño básico de Synthex. Queda terminantemente prohibido duplicar o crear múltiples dropdowns en SRT solo porque cambie el nombre, el texto o la entidad (no crear 5 dropdowns para workspaces, roles, estados, etc.).
+    - **"Desplegable con Animación Suave" (`animated-dropdown`) es la base única y universal para todos los dropdowns** del ecosistema, sustituyendo los selectores nativos (`select`).
+14. **Componentes con Dominio o Lógica de Negocio Pertenecen a su App:**
+    - Componentes específicos de una aplicación (como el selector de rol en Ledger, timeline de conciliación horaria o semáforo legal) residen en su aplicación respectiva (`synthex-ledger`), consumiendo las primitivas y tokens de SRT de forma minimalista (solo nombre e icono, sin textos descriptivos superfluos ni badges secundarios).
+15. **Consumo Mandatorio de Botones Oficiales de SRT:**
+    - Toda acción o botón interactivo en las aplicaciones consumidoras debe emplear las clases y variantes oficiales de SRT (`button-primary`, `button-secondary`, `button-outline`) según la jerarquía de la acción.
+
 ---
 
 ## 4. Historial de Decisiones y Lecciones Aprendidas
 
-- **2026-10-07 (Ampliación del Catálogo a 21 Componentes, Previsualizaciones Dinámicas y TypeScript Estricto en Astro):**
-  - **Sincronización de Snippets HTML:** El sincronizador `scripts/sync-components.js` requiere estrictamente la convención de nombrado `html/snippet.html` en cada componente para extraer e inyectar automáticamente el markup en los metadatos y en `registry/components.json`.
-  - **Previsualización Bento de Componentes Nuevos:** Al incorporar componentes al registro, debe extenderse de inmediato el árbol condicional de renderizado en `src/pages/index.astro` para evitar lienzos vacíos en el visor.
-  - **Aislamiento de Tipos en TypeScript para Scripts Astro:** En funciones y manejadores de eventos anidados dentro de `<script>` en Astro, almacenar siempre referencias constantes no-nulas verificadas (`const elTrigger = trigger; const elMenu = menu;`) para garantizar que `astro check` no reporte errores `ts(18047)`.
+- **2026-10-13 (SRT Santo Grial de la UI, Base Universal Animated Dropdown y Prevención de Recorte):**
+  - **SRT solo componentes básicos universales:** Eliminados de SRT los componentes de dominio exclusivo de Ledger (`timeline-bar` y `legal-status-banner`). El selector de perspectiva de rol se simplifica a la información básica (icono + nombre) y su lógica de negocio reside en Ledger.
+  - **Desplegable con Animación Suave (`animated-dropdown`) como base universal:** Establecido como el estándar para todos los dropdowns del ecosistema. Prohibida la proliferación de dropdowns por mero cambio de texto.
+  - **Prevención de corte de dropdowns en el visor:** Las tarjetas del catálogo deben permitir `overflow-visible` y elevación de `z-index: 50` al abrir menús flotantes para que ningún dropdown sea recortado por el contenedor padre.
+
+- **2026-10-19 (Ampliación del Catálogo a 27 Componentes y Promoción Canónica desde Landing):**
+  - **Promoción de 5 Componentes Canónicos:** Promovidos a la librería oficial Synthex Refined Tech:
+    1. `language-selector-pill` (`SRT-NAV-02`): Selector inline pill con acento pistacho y animación ripple radial por coordenadas (`switchLanguageWithRipple`).
+    2. `language-selector-dropdown` (`SRT-NAV-03`): Selector desplegable accesible con menú flotante, focus trapping y chevron animado.
+    3. `client-trust-card` (`SRT-CRD-05`): Tarjeta minimalista de cliente institucional con integración del logotipo oficial de SD-M GmbH (`/brand/sd-m-logo.png`).
+    4. `process-step-card` (`SRT-CRD-06`): Tarjeta de proceso en 3 pasos con número monospaced estilizado y badge contextual inferior.
+    5. `solution-bento-card` (`SRT-CRD-07`): Tarjeta Bento para pilares técnicos con contenedor de icono 48x48, lista de viñetas y botón CTA con chevron interactivo.
+  - **Auto-Sincronización:** Regenerados los barriles `@synthex/refined-tech/angular` y `@synthex/refined-tech/react` alcanzando 27 componentes sincronizados de forma atómica en `registry/components.json`.
+  - **Windows Dynamic Import Timeout:** En suites Vitest bajo Windows (`tests/library-exports.test.ts`), la importación dinámica masiva de los 27 componentes de Angular puede superar el timeout por defecto de 5.000 ms; configurado explícitamente a 20.000 ms garantizando ejecución determinista sin falsos positivos.
+
 
 

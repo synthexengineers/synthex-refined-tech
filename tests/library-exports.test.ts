@@ -30,9 +30,9 @@ describe('Synthex Refined Tech: Integridad del Registro y Módulos de Librería'
     expect(tokens.colors.muted).toBe('#8E8E93');
   });
 
-  it('debe existir el barril de Angular con los 21 componentes', async () => {
+  it('debe existir el barril de Angular con los componentes', async () => {
     const angularExports = await import('../src/components/library/angular/index');
-    expect(Object.keys(angularExports).length).toBeGreaterThanOrEqual(21);
+    expect(Object.keys(angularExports).length).toBeGreaterThanOrEqual(27);
     expect(angularExports.ButtonPrimaryComponent).toBeDefined();
     expect(angularExports.ButtonSecondaryComponent).toBeDefined();
     expect(angularExports.ButtonOutlineComponent).toBeDefined();
@@ -54,11 +54,16 @@ describe('Synthex Refined Tech: Integridad del Registro y Módulos de Librería'
     expect(angularExports.ModalDialogComponent).toBeDefined();
     expect(angularExports.AnimatedDropdownComponent).toBeDefined();
     expect(angularExports.HelpTooltipComponent).toBeDefined();
-  });
+    expect(angularExports.LanguageSelectorPillComponent).toBeDefined();
+    expect(angularExports.LanguageSelectorDropdownComponent).toBeDefined();
+    expect(angularExports.ClientTrustCardComponent).toBeDefined();
+    expect(angularExports.ProcessStepCardComponent).toBeDefined();
+    expect(angularExports.SolutionBentoCardComponent).toBeDefined();
+  }, 20000);
 
-  it('debe existir el barril de React con los 21 componentes', async () => {
+  it('debe existir el barril de React con los 27 componentes', async () => {
     const reactExports = await import('../src/components/library/react/index');
-    expect(Object.keys(reactExports).length).toBeGreaterThanOrEqual(21);
+    expect(Object.keys(reactExports).length).toBeGreaterThanOrEqual(27);
     expect(reactExports.ButtonPrimary).toBeDefined();
     expect(reactExports.ButtonSecondary).toBeDefined();
     expect(reactExports.ButtonOutline).toBeDefined();
@@ -80,7 +85,12 @@ describe('Synthex Refined Tech: Integridad del Registro y Módulos de Librería'
     expect(reactExports.ModalDialog).toBeDefined();
     expect(reactExports.AnimatedDropdown).toBeDefined();
     expect(reactExports.HelpTooltip).toBeDefined();
-  });
+    expect(reactExports.LanguageSelectorPill).toBeDefined();
+    expect(reactExports.LanguageSelectorDropdown).toBeDefined();
+    expect(reactExports.ClientTrustCard).toBeDefined();
+    expect(reactExports.ProcessStepCard).toBeDefined();
+    expect(reactExports.SolutionBentoCard).toBeDefined();
+  }, 20000);
 
   it('debe existir el punto de entrada raíz de la librería (src/index.ts)', async () => {
     const mainExports = await import('../src/index');
