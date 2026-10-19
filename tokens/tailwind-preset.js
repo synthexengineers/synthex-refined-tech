@@ -58,6 +58,10 @@ export const preset = {
       width: {
         sidebar: '256px',
       },
+      maxHeight: {
+        modal: '90vh',
+        palette: '80vh',
+      },
       boxShadow: {
         subtle: '0 4px 14px rgba(0, 0, 0, 0.25)',
         glowPistachio: '0 0 20px rgba(224, 249, 181, 0.15)',

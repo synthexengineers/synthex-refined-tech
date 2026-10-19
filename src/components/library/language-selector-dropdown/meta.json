@@ -1,0 +1,26 @@
+{
+  "id": "SRT-NAV-03",
+  "slug": "language-selector-dropdown",
+  "name": "Selector de Idioma Desplegable",
+  "category": "navigation",
+  "description": "Menú desplegable estilizado para selección de idioma con botón trigger, rotación de chevron, panel flotante animado y opciones accesibles.",
+  "frameworks": {
+    "html": {
+      "available": true,
+      "snippet": "<div class=\"relative inline-block text-left shrink-0 font-sans js-lang-dropdown\">\n  <button\n    type=\"button\"\n    class=\"flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-code font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-all cursor-pointer shadow-sm group select-none\"\n    aria-haspopup=\"listbox\"\n    aria-expanded=\"false\"\n  >\n    <span class=\"w-1.5 h-1.5 rounded-full bg-pistachio shrink-0\"></span>\n    <span class=\"tracking-wider uppercase text-pistachio font-bold\">ES</span>\n    <svg class=\"w-3.5 h-3.5 text-white/50 transition-transform duration-200 ease-out group-hover:text-white shrink-0 group-aria-expanded:rotate-180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\">\n      <path d=\"M19 9l-7 7-7-7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n    </svg>\n  </button>\n  <div class=\"absolute right-0 mt-2 w-44 bg-charcoal border border-slateBorder rounded-xl shadow-2xl py-1.5 z-50 overflow-hidden\" role=\"listbox\">\n    <div class=\"px-3 py-1 text-xs font-mono text-muted uppercase tracking-wider border-b border-slateBorder/50\">\n      Idioma / Language\n    </div>\n    <button type=\"button\" class=\"w-full text-left px-3 py-2 hover:bg-slateBorder flex items-center justify-between text-xs font-code text-white\">\n      <span class=\"font-medium text-white\">Español</span>\n      <span class=\"text-pistachio font-bold\">✓</span>\n    </button>\n    <button type=\"button\" class=\"w-full text-left px-3 py-2 hover:bg-slateBorder flex items-center justify-between text-xs font-code text-muted hover:text-white\">\n      <span>English</span>\n    </button>\n  </div>\n</div>"
+    },
+    "angular": {
+      "available": true,
+      "selector": "st-language-selector-dropdown",
+      "import": "import { LanguageSelectorDropdownComponent } from '@synthex/refined-tech/angular';",
+      "snippet": "<st-language-selector-dropdown [currentLang]=\"lang\" (langChange)=\"onLangChange($event)\"></st-language-selector-dropdown>"
+    },
+    "react": {
+      "available": true,
+      "component": "LanguageSelectorDropdown",
+      "import": "import { LanguageSelectorDropdown } from '@synthex/refined-tech/react';",
+      "snippet": "<LanguageSelectorDropdown currentLang=\"es\" onLangChange={(lang) => setLang(lang)} />"
+    }
+  },
+  "ai_prompt_tag": "[SynthexComponent: language-selector-dropdown | Angular: <st-language-selector-dropdown> | React: <LanguageSelectorDropdown> | Style: Charcoal #111111 / Smooth Origin-Top Scale / Pistachio Accent #E0F9B5 / Chevron Rotation]"
+}

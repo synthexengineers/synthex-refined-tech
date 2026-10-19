@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, input, model, output } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, model, output, signal, HostListener, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 export interface DropdownOption<T = any> {
@@ -13,9 +13,9 @@ export interface DropdownOption<T = any> {
   imports: [CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="w-full space-y-1.5">
+    <div class="w-full space-y-1.5 font-sans text-left relative">
       @if (label()) {
-        <label [for]="id()" class="block text-xs font-medium text-white/80">
+        <label class="block text-xs font-medium text-white/80">
           {{ label() }}
           @if (required()) {
             <span class="text-pistachio ml-0.5">*</span>
@@ -24,34 +24,57 @@ export interface DropdownOption<T = any> {
       }
 
       <div class="relative">
-        <select
-          [id]="id()"
+        <!-- Trigger Con Animación Suave y Chevron -->
+        <button
+          type="button"
+          (click)="toggle()"
           [disabled]="disabled()"
-          [value]="value()"
-          (change)="alCambiar($any($event.target).value)"
-          class="w-full appearance-none bg-charcoal border border-slateBorder hover:border-white/20 rounded-xl px-4 py-2.5 pr-10 text-sm text-white focus:outline-none focus:border-pistachio disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          class="w-full flex items-center justify-between gap-3 bg-charcoal border border-slateBorder hover:border-slateBorder-focus px-4 py-2.5 rounded-xl text-sm text-white focus:outline-none focus:border-pistachio disabled:opacity-60 disabled:cursor-not-allowed transition-all cursor-pointer shadow-inner group"
+          aria-haspopup="listbox"
+          [attr.aria-expanded]="isOpen()"
         >
-          @if (placeholder()) {
-            <option value="" disabled [selected]="!value()" class="bg-slateCard text-muted">
-              {{ placeholder() }}
-            </option>
-          }
-          @for (opt of options(); track opt.value) {
-            <option
-              [value]="opt.value"
-              [disabled]="opt.disabled"
-              [selected]="opt.value === value()"
-              class="bg-slateCard text-white"
-            >
-              {{ opt.label }}
-            </option>
-          }
-        </select>
-
-        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-muted">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <div class="flex items-center gap-2 truncate">
+            <span class="w-2 h-2 rounded-full bg-pistachio shrink-0"></span>
+            <span class="truncate">{{ selectedLabel() || placeholder() || 'Seleccionar opción' }}</span>
+          </div>
+          <svg
+            class="w-4 h-4 text-muted transition-transform duration-200 ease-out group-hover:text-white shrink-0"
+            [class.rotate-180]="isOpen()"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
             <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
+        </button>
+
+        <!-- Panel Desplegable con Animación Suave -->
+        <div
+          class="absolute left-0 mt-2 w-full bg-slateSurface-card border border-slateBorder rounded-xl shadow-2xl py-1.5 z-50 overflow-hidden transition-all duration-200 ease-out origin-top"
+          [class.opacity-100]="isOpen()"
+          [class.scale-100]="isOpen()"
+          [class.pointer-events-auto]="isOpen()"
+          [class.opacity-0]="!isOpen()"
+          [class.scale-95]="!isOpen()"
+          [class.pointer-events-none]="!isOpen()"
+          role="listbox"
+        >
+          @for (opt of options(); track opt.value) {
+            <button
+              type="button"
+              (click)="select(opt)"
+              [disabled]="opt.disabled"
+              class="w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-white flex items-center justify-between text-xs transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <span [class.text-white]="opt.value === value()" [class.text-muted]="opt.value !== value()">
+                {{ opt.label }}
+              </span>
+              @if (opt.value === value()) {
+                <span class="text-pistachio font-bold">✓</span>
+              }
+            </button>
+          }
         </div>
       </div>
 
@@ -72,8 +95,33 @@ export class DropdownSelectComponent {
   value = model<any>('');
   valueChanged = output<any>();
 
-  alCambiar(val: any): void {
-    this.value.set(val);
-    this.valueChanged.emit(val);
+  readonly isOpen = signal<boolean>(false);
+
+  constructor(private hostEl: ElementRef) {}
+
+  toggle(): void {
+    if (!this.disabled()) {
+      this.isOpen.update((v) => !v);
+    }
+  }
+
+  select(opt: DropdownOption): void {
+    if (!opt.disabled) {
+      this.value.set(opt.value);
+      this.valueChanged.emit(opt.value);
+      this.isOpen.set(false);
+    }
+  }
+
+  selectedLabel(): string {
+    const current = this.options().find((o) => o.value === this.value());
+    return current ? current.label : '';
+  }
+
+  @HostListener('document:click', ['$event'])
+  onClickOutside(event: MouseEvent): void {
+    if (!this.hostEl.nativeElement.contains(event.target)) {
+      this.isOpen.set(false);
+    }
   }
 }

@@ -1,0 +1,26 @@
+<div class="relative inline-block text-left shrink-0 font-sans js-lang-dropdown">
+  <button
+    type="button"
+    class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-code font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-all cursor-pointer shadow-sm group select-none"
+    aria-haspopup="listbox"
+    aria-expanded="false"
+  >
+    <span class="w-1.5 h-1.5 rounded-full bg-pistachio shrink-0"></span>
+    <span class="tracking-wider uppercase text-pistachio font-bold">ES</span>
+    <svg class="w-3.5 h-3.5 text-white/50 transition-transform duration-200 ease-out group-hover:text-white shrink-0 group-aria-expanded:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+  <div class="absolute right-0 mt-2 w-44 bg-charcoal border border-slateBorder rounded-xl shadow-2xl py-1.5 z-50 overflow-hidden" role="listbox">
+    <div class="px-3 py-1 text-xs font-mono text-muted uppercase tracking-wider border-b border-slateBorder/50">
+      Idioma / Language
+    </div>
+    <button type="button" class="w-full text-left px-3 py-2 hover:bg-slateBorder flex items-center justify-between text-xs font-code text-white">
+      <span class="font-medium text-white">Español</span>
+      <span class="text-pistachio font-bold">✓</span>
+    </button>
+    <button type="button" class="w-full text-left px-3 py-2 hover:bg-slateBorder flex items-center justify-between text-xs font-code text-muted hover:text-white">
+      <span>English</span>
+    </button>
+  </div>
+</div>

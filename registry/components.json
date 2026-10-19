@@ -3,7 +3,7 @@
   "title": "SynthexComponentRegistry",
   "description": "Catálogo canónico de componentes Synthex Refined Tech con identificadores cruzados por framework y estado de disponibilidad",
   "version": "1.2.0",
-  "updated_at": "2026-10-06",
+  "updated_at": "2026-10-19",
   "components": [
     {
       "id": "SRT-DRP-02",
@@ -162,6 +162,32 @@
       "ai_prompt_tag": "[SynthexComponent: button-secondary | Angular: <st-button-secondary> | Style: Slate #1E1E1E / Border #2A2A2A]"
     },
     {
+      "id": "SRT-CRD-05",
+      "slug": "client-trust-card",
+      "name": "Tarjeta de Confianza Institucional",
+      "category": "cards",
+      "description": "Tarjeta minimalista para acreditación de clientes institucionales con logotipo integrado con transparencia, razón social destacada, país y enlace directo a la empresa.",
+      "frameworks": {
+        "html": {
+          "available": true,
+          "snippet": "<a\n  href=\"https://sd-kpi.com/\"\n  target=\"_blank\"\n  rel=\"noopener noreferrer\"\n  class=\"group inline-flex items-center gap-4 sm:gap-5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-slateSurface/60 border border-slateBorder hover:border-pistachio/50 hover:bg-slateCard/80 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-sm cursor-pointer font-sans\"\n  aria-label=\"SD-M GmbH - Alemania\"\n>\n  <img\n    src=\"/brand/sd-m-logo-dark.png\"\n    alt=\"SD-M GmbH\"\n    class=\"h-7 sm:h-8 w-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity\"\n    width=\"120\"\n    height=\"44\"\n    loading=\"lazy\"\n  />\n  <div class=\"text-left border-l border-slateBorder/60 pl-4 sm:pl-5\">\n    <span class=\"block font-display font-bold text-base sm:text-lg text-white group-hover:text-pistachio transition-colors leading-tight\">\n      SD-M GmbH\n    </span>\n    <span class=\"block text-sm font-sans text-muted leading-tight mt-0.5\">\n      Alemania\n    </span>\n  </div>\n</a>"
+        },
+        "angular": {
+          "available": true,
+          "selector": "st-client-trust-card",
+          "import": "import { ClientTrustCardComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-client-trust-card clientName=\"SD-M GmbH\" location=\"Alemania\" href=\"https://sd-kpi.com/\" logoSrc=\"/brand/sd-m-logo-dark.png\"></st-client-trust-card>"
+        },
+        "react": {
+          "available": true,
+          "component": "ClientTrustCard",
+          "import": "import { ClientTrustCard } from '@synthex/refined-tech/react';",
+          "snippet": "<ClientTrustCard clientName=\"SD-M GmbH\" location=\"Alemania\" href=\"https://sd-kpi.com/\" logoSrc=\"/brand/sd-m-logo-dark.png\" />"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: client-trust-card | Angular: <st-client-trust-card> | React: <ClientTrustCard> | Style: Slate Surface #1E1E1E / Border #2A2A2A / Pistachio Hover / Analytical Vector Logo]"
+    },
+    {
       "id": "SRT-CMD-01",
       "slug": "command-k-trigger",
       "name": "Disparador Command K",
@@ -196,7 +222,7 @@
       "frameworks": {
         "html": {
           "available": true,
-          "snippet": "<div class=\"relative w-full\">\n  <select class=\"w-full appearance-none bg-charcoal border border-slateBorder hover:border-slateBorder-focus rounded-xl px-4 py-2.5 pr-10 text-sm text-white focus:outline-none focus:border-pistachio disabled:opacity-60 transition-colors cursor-pointer shadow-inner\">\n    <option value=\"1\" class=\"bg-charcoal text-white\">Opción A</option>\n    <option value=\"2\" class=\"bg-charcoal text-white\">Opción B</option>\n  </select>\n  <div class=\"pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3.5 text-muted\">\n    <svg class=\"w-4 h-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\">\n      <path d=\"M19 9l-7 7-7-7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n    </svg>\n  </div>\n</div>"
+          "snippet": "<div class=\"relative w-full max-w-xs font-sans text-left\">\n  <!-- Botón Trigger con Chevron animado -->\n  <button\n    type=\"button\"\n    class=\"w-full flex items-center justify-between gap-3 bg-charcoal border border-slateBorder hover:border-slateBorder-focus px-4 py-2.5 rounded-xl text-sm text-white focus:outline-none focus:border-pistachio transition-all cursor-pointer shadow-inner group\"\n    aria-haspopup=\"listbox\"\n    aria-expanded=\"false\"\n  >\n    <div class=\"flex items-center gap-2 truncate\">\n      <span class=\"w-2 h-2 rounded-full bg-pistachio shrink-0\"></span>\n      <span class=\"truncate\">Synthex Ledger Core</span>\n    </div>\n    <svg\n      class=\"w-4 h-4 text-muted transition-transform duration-200 ease-out group-hover:text-white shrink-0\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      stroke-width=\"2\"\n      viewBox=\"0 0 24 24\"\n    >\n      <path d=\"M19 9l-7 7-7-7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n    </svg>\n  </button>\n\n  <!-- Panel Desplegable Flotante con animación suave -->\n  <div\n    class=\"absolute left-0 mt-2 w-full bg-slateSurface-card border border-slateBorder rounded-xl shadow-2xl py-1.5 z-40 overflow-hidden\"\n    role=\"listbox\"\n  >\n    <button type=\"button\" class=\"w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-white flex items-center justify-between text-xs transition-colors cursor-pointer\">\n      <span class=\"font-medium text-white\">Synthex Ledger Core</span>\n      <span class=\"text-pistachio font-bold\">✓</span>\n    </button>\n    <button type=\"button\" class=\"w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-muted hover:text-white flex items-center justify-between text-xs transition-colors cursor-pointer\">\n      <span>Synthex Gym ERP</span>\n    </button>\n    <button type=\"button\" class=\"w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-muted hover:text-white flex items-center justify-between text-xs transition-colors cursor-pointer\">\n      <span>Synthex Refined Tech</span>\n    </button>\n  </div>\n</div>"
         },
         "angular": {
           "available": true,
@@ -344,6 +370,58 @@
       "ai_prompt_tag": "[SynthexComponent: input-text | Angular: <st-input-text> | React: <InputText> | Style: Charcoal #111111 / Border #2A2A2A / Focus Pistachio #E0F9B5]"
     },
     {
+      "id": "SRT-NAV-03",
+      "slug": "language-selector-dropdown",
+      "name": "Selector de Idioma Desplegable",
+      "category": "navigation",
+      "description": "Menú desplegable estilizado para selección de idioma con botón trigger, rotación de chevron, panel flotante animado y opciones accesibles.",
+      "frameworks": {
+        "html": {
+          "available": true,
+          "snippet": "<div class=\"relative inline-block text-left shrink-0 font-sans js-lang-dropdown\">\n  <button\n    type=\"button\"\n    class=\"flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-code font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-all cursor-pointer shadow-sm group select-none\"\n    aria-haspopup=\"listbox\"\n    aria-expanded=\"false\"\n  >\n    <span class=\"w-1.5 h-1.5 rounded-full bg-pistachio shrink-0\"></span>\n    <span class=\"tracking-wider uppercase text-pistachio font-bold\">ES</span>\n    <svg class=\"w-3.5 h-3.5 text-white/50 transition-transform duration-200 ease-out group-hover:text-white shrink-0 group-aria-expanded:rotate-180\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\">\n      <path d=\"M19 9l-7 7-7-7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n    </svg>\n  </button>\n  <div class=\"absolute right-0 mt-2 w-44 bg-charcoal border border-slateBorder rounded-xl shadow-2xl py-1.5 z-50 overflow-hidden\" role=\"listbox\">\n    <div class=\"px-3 py-1 text-xs font-mono text-muted uppercase tracking-wider border-b border-slateBorder/50\">\n      Idioma / Language\n    </div>\n    <button type=\"button\" class=\"w-full text-left px-3 py-2 hover:bg-slateBorder flex items-center justify-between text-xs font-code text-white\">\n      <span class=\"font-medium text-white\">Español</span>\n      <span class=\"text-pistachio font-bold\">✓</span>\n    </button>\n    <button type=\"button\" class=\"w-full text-left px-3 py-2 hover:bg-slateBorder flex items-center justify-between text-xs font-code text-muted hover:text-white\">\n      <span>English</span>\n    </button>\n  </div>\n</div>"
+        },
+        "angular": {
+          "available": true,
+          "selector": "st-language-selector-dropdown",
+          "import": "import { LanguageSelectorDropdownComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-language-selector-dropdown [currentLang]=\"lang\" (langChange)=\"onLangChange($event)\"></st-language-selector-dropdown>"
+        },
+        "react": {
+          "available": true,
+          "component": "LanguageSelectorDropdown",
+          "import": "import { LanguageSelectorDropdown } from '@synthex/refined-tech/react';",
+          "snippet": "<LanguageSelectorDropdown currentLang=\"es\" onLangChange={(lang) => setLang(lang)} />"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: language-selector-dropdown | Angular: <st-language-selector-dropdown> | React: <LanguageSelectorDropdown> | Style: Charcoal #111111 / Smooth Origin-Top Scale / Pistachio Accent #E0F9B5 / Chevron Rotation]"
+    },
+    {
+      "id": "SRT-NAV-02",
+      "slug": "language-selector-pill",
+      "name": "Selector de Idioma Inline Pill",
+      "category": "navigation",
+      "description": "Selector inline de idioma con toggle interactivo ES / EN, punto de acento pistacho y animación ripple radial.",
+      "frameworks": {
+        "html": {
+          "available": true,
+          "snippet": "<button\n  type=\"button\"\n  class=\"inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-code font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-all cursor-pointer shadow-sm group active:scale-95 select-none\"\n  aria-label=\"Cambiar idioma / Switch language\"\n>\n  <span class=\"w-1.5 h-1.5 rounded-full bg-pistachio shrink-0\"></span>\n  <span class=\"text-pistachio font-bold\">ES</span>\n  <span class=\"text-white/30 font-light\">/</span>\n  <span class=\"text-white/40 group-hover:text-white transition-colors\">EN</span>\n</button>"
+        },
+        "angular": {
+          "available": true,
+          "selector": "st-language-selector-pill",
+          "import": "import { LanguageSelectorPillComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-language-selector-pill [currentLang]=\"lang\" (langChange)=\"onLangChange($event)\"></st-language-selector-pill>"
+        },
+        "react": {
+          "available": true,
+          "component": "LanguageSelectorPill",
+          "import": "import { LanguageSelectorPill } from '@synthex/refined-tech/react';",
+          "snippet": "<LanguageSelectorPill currentLang=\"es\" onLangChange={(lang) => setLang(lang)} />"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: language-selector-pill | Angular: <st-language-selector-pill> | React: <LanguageSelectorPill> | Style: Slate Rail #1E1E1E / Border #2A2A2A / Pistachio Dot #E0F9B5 / Inline Pill]"
+    },
+    {
       "id": "SRT-MLC-01",
       "slug": "magic-link-card",
       "name": "Tarjeta Acceso Magic Link",
@@ -448,6 +526,84 @@
       "ai_prompt_tag": "[SynthexComponent: modal-dialog | Angular: <st-modal-dialog> | Backdrop: w-screen h-screen bg-black/80 backdrop-blur-md | Close: Backdrop Click + SVG X]"
     },
     {
+      "id": "SRT-CRD-06",
+      "slug": "process-step-card",
+      "name": "Tarjeta de Proceso Numerada",
+      "category": "cards",
+      "description": "Tarjeta de proceso metódico en 3 pasos con número monospaced pistacho, contenedor de icono 32x32, título técnico, descripción y badge inferior de garantía.",
+      "frameworks": {
+        "html": {
+          "available": true,
+          "snippet": "<article class=\"p-8 rounded-3xl bg-slateSurface/80 border border-slateBorder hover:border-pistachio/40 transition-all duration-300 flex flex-col justify-between group shadow-sm font-sans\">\n  <div>\n    <div class=\"flex items-center justify-between mb-6\">\n      <span class=\"text-2xl sm:text-3xl font-mono font-bold text-pistachio tracking-tight\">01</span>\n      <div class=\"w-8 h-8 rounded-lg bg-pistachio/10 border border-pistachio/20 flex items-center justify-center text-pistachio\">\n        <svg class=\"w-4 h-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\">\n          <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4\" />\n        </svg>\n      </div>\n    </div>\n    <h3 class=\"text-xl font-display font-bold text-white mb-3 group-hover:text-pistachio transition-colors\">\n      Diagnóstico y alcance cerrado\n    </h3>\n    <p class=\"text-sm text-muted font-sans leading-relaxed\">\n      Evaluación de arquitectura técnica y formulación de alcance preciso sin sorpresas ni costes ocultos.\n    </p>\n  </div>\n  <div class=\"mt-8 pt-4 border-t border-slateBorder/50 text-sm font-mono text-muted\">\n    Presupuesto cerrado\n  </div>\n</article>"
+        },
+        "angular": {
+          "available": true,
+          "selector": "st-process-step-card",
+          "import": "import { ProcessStepCardComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-process-step-card stepNumber=\"01\" title=\"Diagnóstico y alcance cerrado\" description=\"Evaluamos requerimientos y formulamos propuesta técnica con presupuesto cerrado.\" badge=\"Presupuesto cerrado\"></st-process-step-card>"
+        },
+        "react": {
+          "available": true,
+          "component": "ProcessStepCard",
+          "import": "import { ProcessStepCard } from '@synthex/refined-tech/react';",
+          "snippet": "<ProcessStepCard stepNumber=\"01\" title=\"Diagnóstico y alcance cerrado\" description=\"Evaluamos requerimientos y formulamos propuesta técnica con presupuesto cerrado.\" badge=\"Presupuesto cerrado\" />"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: process-step-card | Angular: <st-process-step-card> | React: <ProcessStepCard> | Style: Slate Surface #1E1E1E / Mono Pistachio Number / Icon Box 32x32 / Bottom Badge]"
+    },
+    {
+      "id": "SRT-ROLE-01",
+      "slug": "role-view-switcher",
+      "name": "Selector de Perspectiva de Rol",
+      "category": "navigation",
+      "description": "Menú desplegable refinado de cabecera para alternar la perspectiva de vista entre Administrador, Colaborador Laboral y Autónomo/Socio.",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-role-view-switcher",
+          "import": "import { RoleViewSwitcherComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-role-view-switcher [activePerspective]=\"perspective()\" (onPerspectiveChange)=\"changePerspective($event)\"></st-role-view-switcher>"
+        },
+        "react": {
+          "available": true,
+          "component": "RoleViewSwitcher",
+          "import": "import { RoleViewSwitcher } from '@synthex/refined-tech/react';",
+          "snippet": "<RoleViewSwitcher activePerspective={perspective} onPerspectiveChange={changePerspective} />"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<div class=\"inline-flex items-center bg-charcoal-surface border border-slateBorder p-0.5 rounded-xl text-xs select-none shadow-xs\">\n  <button type=\"button\" class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-pistachio text-charcoal font-semibold cursor-pointer\">\n    <svg class=\"w-3.5 h-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z\"/></svg>\n    <span>Admin</span>\n  </button>\n  <button type=\"button\" class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-muted hover:text-white transition-colors cursor-pointer\">\n    <svg class=\"w-3.5 h-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z\"/></svg>\n    <span>Colaborador</span>\n  </button>\n</div>"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: role-view-switcher | Angular: <st-role-view-switcher> | React: <RoleViewSwitcher> | Style: Dropdown #1E1E1E / Multi-Perspective Admin-Laboral-Autonomo / Pistachio Accent]"
+    },
+    {
+      "id": "SRT-CRD-07",
+      "slug": "solution-bento-card",
+      "name": "Tarjeta Bento de Solución y Pilares Técnicos",
+      "category": "cards",
+      "description": "Tarjeta bento para pilares técnicos con contenedor de icono 48x48, badge semántico de disciplina, lista de viñetas con viñetas pistacho y botón CTA con chevron reactivo.",
+      "frameworks": {
+        "html": {
+          "available": true,
+          "snippet": "<article class=\"p-8 sm:p-10 rounded-3xl bg-slateSurface/80 border border-slateBorder hover:border-pistachio/40 transition-all duration-300 flex flex-col justify-between group shadow-sm font-sans\">\n  <div>\n    <div class=\"flex items-center justify-between mb-6\">\n      <div class=\"w-12 h-12 rounded-xl bg-pistachio/10 border border-pistachio/20 flex items-center justify-center text-pistachio group-hover:scale-105 transition-transform\">\n        <svg class=\"w-6 h-6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\">\n          <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4\" />\n        </svg>\n      </div>\n      <span class=\"px-3 py-1 rounded-full bg-slateCard text-pistachio text-sm font-mono font-semibold border border-slateBorder\">\n        Core Software\n      </span>\n    </div>\n\n    <h3 class=\"text-2xl sm:text-3xl font-display font-bold text-white mb-4 group-hover:text-pistachio transition-colors\">\n      Ingeniería y Desarrollo de Software\n    </h3>\n\n    <p class=\"text-sm sm:text-base text-muted font-sans leading-relaxed mb-8\">\n      Diseño e implementación de sistemas deterministas y aplicaciones web/móvil con arquitectura limpia y tipado estricto.\n    </p>\n\n    <ul class=\"space-y-3 mb-10 text-sm font-sans text-white/80\">\n      <li class=\"flex items-start gap-3\">\n        <span class=\"w-1.5 h-1.5 rounded-full bg-pistachio mt-2 shrink-0\"></span>\n        <span>Arquitecturas modulares basadas en Clean Architecture y SOLID</span>\n      </li>\n      <li class=\"flex items-start gap-3\">\n        <span class=\"w-1.5 h-1.5 rounded-full bg-pistachio mt-2 shrink-0\"></span>\n        <span>Cobertura universal de pruebas automatizadas y ciclo TDD</span>\n      </li>\n      <li class=\"flex items-start gap-3\">\n        <span class=\"w-1.5 h-1.5 rounded-full bg-pistachio mt-2 shrink-0\"></span>\n        <span>Entrega completa de código fuente sin ataduras técnicas</span>\n      </li>\n    </ul>\n  </div>\n\n  <div>\n    <a\n      href=\"/servicios/\"\n      class=\"inline-flex items-center justify-between w-full px-5 py-3.5 rounded-xl bg-slateCard hover:bg-slateBorder/80 text-white hover:text-pistachio border border-slateBorder hover:border-pistachio/50 font-display font-semibold text-sm transition-all duration-200 group/btn\"\n    >\n      <span>Explorar servicios y tarifas</span>\n      <svg class=\"w-4 h-4 text-pistachio transform group-hover/btn:translate-x-1 transition-transform\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\">\n        <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M14 5l7 7m0 0l-7 7m7-7H3\" />\n      </svg>\n    </a>\n  </div>\n</article>"
+        },
+        "angular": {
+          "available": true,
+          "selector": "st-solution-bento-card",
+          "import": "import { SolutionBentoCardComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-solution-bento-card title=\"Ingeniería y Desarrollo de Software\" description=\"Arquitecturas escalables de alta disponibilidad.\" badge=\"Core Software\" [bulletPoints]=\"puntos\" ctaText=\"Ver Servicios\" ctaHref=\"/servicios/\"></st-solution-bento-card>"
+        },
+        "react": {
+          "available": true,
+          "component": "SolutionBentoCard",
+          "import": "import { SolutionBentoCard } from '@synthex/refined-tech/react';",
+          "snippet": "<SolutionBentoCard title=\"Ingeniería y Desarrollo de Software\" description=\"Arquitecturas escalables de alta disponibilidad.\" badge=\"Core Software\" bulletPoints={puntos} ctaText=\"Ver Servicios\" ctaHref=\"/servicios/\" />"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: solution-bento-card | Angular: <st-solution-bento-card> | React: <SolutionBentoCard> | Style: Slate Surface #1E1E1E / Border #2A2A2A / Icon Box 48x48 / Full-width SlateCard CTA]"
+    },
+    {
       "id": "SRT-TBL-01",
       "slug": "table-ledger-row",
       "name": "Fila de Ledger Criptográfico",
@@ -524,6 +680,32 @@
         }
       },
       "ai_prompt_tag": "[SynthexComponent: toggle-switch | Angular: <st-toggle-switch> | React: <ToggleSwitch> | Style: Slate Rail #2A2A2A / Checked Pistachio #E0F9B5]"
+    },
+    {
+      "id": "SRT-GSAP-UND01",
+      "slug": "wavy-underline-heading",
+      "name": "Titular con Subrayado Ondulado Trazado",
+      "category": "animations",
+      "description": "Titular o texto destacado con trazado vectorial ondulado (SVG wavy path) animado con stroke-drawing continuo GSAP (strokeDashoffset) e interactividad con recarga.",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-wavy-underline-heading",
+          "import": "import { WavyUnderlineHeadingComponent } from '@synthex/refined-tech/angular';",
+          "snippet": "<st-wavy-underline-heading prefixText=\"Ingeniería con\" highlightText=\"total transparencia.\" strokeColor=\"#E0F9B5\"></st-wavy-underline-heading>"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<div class=\"w-full font-display text-center p-4 bg-charcoal border border-slateBorder rounded-xl flex flex-col items-center gap-4\">\n  <h2 class=\"text-xl sm:text-2xl font-bold text-white tracking-tight\">\n    <span>Ingeniería con</span>\n    <span class=\"relative inline-block text-pistachio ml-1.5\">\n      <span class=\"relative z-10\">total transparencia.</span>\n      <svg class=\"absolute left-0 -bottom-2 w-full h-3 overflow-visible pointer-events-none\" viewBox=\"0 0 300 16\" fill=\"none\" preserveAspectRatio=\"none\">\n        <path d=\"M2 10 Q 35 2, 75 9 T 150 9 T 225 9 T 298 9\" stroke=\"#E0F9B5\" stroke-width=\"3\" stroke-linecap=\"round\" style=\"stroke-dasharray: 450; stroke-dashoffset: 0;\" />\n      </svg>\n    </span>\n  </h2>\n</div>"
+        },
+        "react": {
+          "available": true,
+          "component": "WavyUnderlineHeading",
+          "import": "import { WavyUnderlineHeading } from '@synthex/refined-tech/react';",
+          "snippet": "<WavyUnderlineHeading prefixText=\"Ingeniería con\" highlightText=\"total transparencia.\" strokeColor=\"#E0F9B5\" />"
+        }
+      },
+      "ai_prompt_tag": "[SynthexAnimation: wavy-underline-heading | Angular: <st-wavy-underline-heading> | React: <WavyUnderlineHeading> | SVG Wavy Path: M2 10 Q 35 2, 75 9 T 150 9 T 225 9 T 298 9 | Ease: power2.inOut]"
     },
     {
       "id": "SRT-SWT-01",

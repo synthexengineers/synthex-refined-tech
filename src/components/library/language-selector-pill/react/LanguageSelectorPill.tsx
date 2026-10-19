@@ -1,0 +1,33 @@
+import React from 'react';
+
+export interface LanguageSelectorPillProps {
+  currentLang?: 'es' | 'en';
+  onLangChange?: (lang: 'es' | 'en') => void;
+  className?: string;
+}
+
+export const LanguageSelectorPill: React.FC<LanguageSelectorPillProps> = ({
+  currentLang = 'es',
+  onLangChange,
+  className = '',
+}) => {
+  const nextLang = currentLang === 'es' ? 'en' : 'es';
+
+  return (
+    <button
+      type="button"
+      onClick={() => onLangChange?.(nextLang)}
+      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-code font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-all cursor-pointer shadow-sm group active:scale-95 select-none ${className}`}
+      aria-label={`Idioma: ${currentLang.toUpperCase()} - Cambiar a ${nextLang.toUpperCase()}`}
+    >
+      <span className="w-1.5 h-1.5 rounded-full bg-pistachio shrink-0"></span>
+      <span className={currentLang === 'es' ? 'text-pistachio font-bold' : 'text-white/40 group-hover:text-white transition-colors'}>
+        ES
+      </span>
+      <span className="text-white/30 font-light">/</span>
+      <span className={currentLang === 'en' ? 'text-pistachio font-bold' : 'text-white/40 group-hover:text-white transition-colors'}>
+        EN
+      </span>
+    </button>
+  );
+};

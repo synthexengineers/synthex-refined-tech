@@ -1,0 +1,26 @@
+{
+  "id": "SRT-ROLE-01",
+  "slug": "role-view-switcher",
+  "name": "Selector de Perspectiva de Rol",
+  "category": "navigation",
+  "description": "Menú desplegable refinado de cabecera para alternar la perspectiva de vista entre Administrador, Colaborador Laboral y Autónomo/Socio.",
+  "frameworks": {
+    "html": {
+      "available": true,
+      "snippet": "<div class=\"inline-flex items-center bg-charcoal-surface border border-slateBorder p-0.5 rounded-xl text-xs select-none shadow-xs\">\n  <button type=\"button\" class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-pistachio text-charcoal font-semibold cursor-pointer\">\n    <svg class=\"w-3.5 h-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z\"/></svg>\n    <span>Admin</span>\n  </button>\n  <button type=\"button\" class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-muted hover:text-white transition-colors cursor-pointer\">\n    <svg class=\"w-3.5 h-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z\"/></svg>\n    <span>Colaborador</span>\n  </button>\n</div>"
+    },
+    "angular": {
+      "available": true,
+      "selector": "st-role-view-switcher",
+      "import": "import { RoleViewSwitcherComponent } from '@synthex/refined-tech/angular';",
+      "snippet": "<st-role-view-switcher [activePerspective]=\"perspective()\" (onPerspectiveChange)=\"changePerspective($event)\"></st-role-view-switcher>"
+    },
+    "react": {
+      "available": true,
+      "component": "RoleViewSwitcher",
+      "import": "import { RoleViewSwitcher } from '@synthex/refined-tech/react';",
+      "snippet": "<RoleViewSwitcher activePerspective={perspective} onPerspectiveChange={changePerspective} />"
+    }
+  },
+  "ai_prompt_tag": "[SynthexComponent: role-view-switcher | Angular: <st-role-view-switcher> | React: <RoleViewSwitcher> | Style: Dropdown #1E1E1E / Multi-Perspective Admin-Laboral-Autonomo / Pistachio Accent]"
+}

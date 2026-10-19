@@ -1,0 +1,26 @@
+{
+  "id": "SRT-NAV-02",
+  "slug": "language-selector-pill",
+  "name": "Selector de Idioma Inline Pill",
+  "category": "navigation",
+  "description": "Selector inline de idioma con toggle interactivo ES / EN, punto de acento pistacho y animación ripple radial.",
+  "frameworks": {
+    "html": {
+      "available": true,
+      "snippet": "<button\n  type=\"button\"\n  class=\"inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-code font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-all cursor-pointer shadow-sm group active:scale-95 select-none\"\n  aria-label=\"Cambiar idioma / Switch language\"\n>\n  <span class=\"w-1.5 h-1.5 rounded-full bg-pistachio shrink-0\"></span>\n  <span class=\"text-pistachio font-bold\">ES</span>\n  <span class=\"text-white/30 font-light\">/</span>\n  <span class=\"text-white/40 group-hover:text-white transition-colors\">EN</span>\n</button>"
+    },
+    "angular": {
+      "available": true,
+      "selector": "st-language-selector-pill",
+      "import": "import { LanguageSelectorPillComponent } from '@synthex/refined-tech/angular';",
+      "snippet": "<st-language-selector-pill [currentLang]=\"lang\" (langChange)=\"onLangChange($event)\"></st-language-selector-pill>"
+    },
+    "react": {
+      "available": true,
+      "component": "LanguageSelectorPill",
+      "import": "import { LanguageSelectorPill } from '@synthex/refined-tech/react';",
+      "snippet": "<LanguageSelectorPill currentLang=\"es\" onLangChange={(lang) => setLang(lang)} />"
+    }
+  },
+  "ai_prompt_tag": "[SynthexComponent: language-selector-pill | Angular: <st-language-selector-pill> | React: <LanguageSelectorPill> | Style: Slate Rail #1E1E1E / Border #2A2A2A / Pistachio Dot #E0F9B5 / Inline Pill]"
+}
