@@ -109,5 +109,7 @@ describe('Synthex Refined Tech: Integridad del Registro y Módulos de Librería'
     expect(content).toContain('WavyUnderlineHeading');
     expect(content).toContain('LanguageSelectorPill');
     expect(content).toContain('ButtonPrimary');
+    expect(content).toContain('Preloader');
+    expect(content).toContain('FooterBounceCurve');
   });
 });

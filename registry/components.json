@@ -285,6 +285,12 @@
           "component": "FooterBounce",
           "import": "import { FooterBounce } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<FooterBounce />"
+        },
+        "astro": {
+          "available": true,
+          "component": "FooterBounceCurve",
+          "import": "import { FooterBounceCurve } from '@synthex-engineers/refined-tech/astro';",
+          "snippet": "<FooterBounceCurve />"
         }
       },
       "ai_prompt_tag": "[SynthexAnimation: gsap-footer-bounce | Angular: <st-footer-bounce> | GSAP Elastic Curve M 0,160 Q 720,160 | Ease: elastic.out(1.8, 0.22)]"
@@ -336,6 +342,12 @@
           "available": true,
           "component": "Preloader",
           "import": "import { Preloader } from '@synthex-engineers/refined-tech/react';",
+          "snippet": "<Preloader />"
+        },
+        "astro": {
+          "available": true,
+          "component": "Preloader",
+          "import": "import { Preloader } from '@synthex-engineers/refined-tech/astro';",
           "snippet": "<Preloader />"
         }
       },

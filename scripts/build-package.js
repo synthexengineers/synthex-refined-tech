@@ -43,6 +43,8 @@ const astroEntries = [
   { slug: 'button-primary', file: 'ButtonPrimary.astro', name: 'ButtonPrimary' },
   { slug: 'button-secondary', file: 'ButtonSecondary.astro', name: 'ButtonSecondary' },
   { slug: 'client-trust-card', file: 'ClientTrustCard.astro', name: 'ClientTrustCard' },
+  { slug: 'gsap-footer-bounce', file: 'FooterBounceCurve.astro', name: 'FooterBounceCurve' },
+  { slug: 'gsap-preloader', file: 'Preloader.astro', name: 'Preloader' },
   { slug: 'help-tooltip', file: 'HelpTooltip.astro', name: 'HelpTooltip' },
   { slug: 'language-selector-pill', file: 'LanguageSelectorPill.astro', name: 'LanguageSelectorPill' },
   { slug: 'process-step-card', file: 'ProcessStepCard.astro', name: 'ProcessStepCard' },

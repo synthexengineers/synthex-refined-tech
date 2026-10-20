@@ -20,6 +20,12 @@
       "component": "Preloader",
       "import": "import { Preloader } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<Preloader />"
+    },
+    "astro": {
+      "available": true,
+      "component": "Preloader",
+      "import": "import { Preloader } from '@synthex-engineers/refined-tech/astro';",
+      "snippet": "<Preloader />"
     }
   },
   "ai_prompt_tag": "[SynthexAnimation: gsap-preloader | Angular: <st-preloader> | GSAP MorphSVGPlugin / Geometric Morph to Synthex Brand Identity]"

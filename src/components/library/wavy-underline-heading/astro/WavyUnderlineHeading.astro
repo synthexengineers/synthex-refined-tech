@@ -1,19 +1,23 @@
 ---
 interface Props {
+  as?: 'h1' | 'h2' | 'h3' | 'span';
   prefixText?: string;
   highlightText?: string;
   strokeColor?: string;
   className?: string;
+  headingClass?: string;
   prefixI18nKey?: string;
   highlightI18nKey?: string;
   id?: string;
 }
 
 const {
+  as: Tag = 'h2',
   prefixText = "Ingeniería con",
   highlightText = "total transparencia.",
   strokeColor = "#E0F9B5",
   className = "",
+  headingClass = "text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white tracking-tight leading-snug",
   prefixI18nKey,
   highlightI18nKey,
   id = "wavy-heading-" + Math.random().toString(36).substring(2, 7),
@@ -21,15 +25,15 @@ const {
 ---
 
 <div class={`w-full text-center ${className}`}>
-  <h2 class="font-display font-bold text-white tracking-tight leading-snug">
+  <Tag class={headingClass}>
     {prefixText && (
-      <span data-i18n={prefixI18nKey}>{prefixText}</span>
+      <span class="inline relative z-10" data-i18n={prefixI18nKey}>{prefixText}</span>
     )}{" "}
-    <span class="relative inline-block text-pistachio">
+    <span class="services-hero-highlight inline-block relative text-pistachio">
       <span class="relative z-10" data-i18n={highlightI18nKey}>{highlightText}</span>
       <svg
         id={`${id}-svg`}
-        class="wavy-underline-svg absolute left-0 -bottom-2 w-full h-3 sm:h-4 overflow-visible pointer-events-none"
+        class="wavy-underline-svg absolute left-0 -bottom-2 sm:-bottom-3 w-full h-3 sm:h-4 overflow-visible pointer-events-none z-10"
         style="opacity: 0; visibility: hidden;"
         viewBox="0 0 300 16"
         preserveAspectRatio="none"
@@ -47,7 +51,7 @@ const {
         />
       </svg>
     </span>
-  </h2>
+  </Tag>
 </div>
 
 <script>
@@ -58,6 +62,9 @@ const {
     const svgs = document.querySelectorAll<SVGSVGElement>('.wavy-underline-svg');
 
     svgs.forEach((svg) => {
+      if ((svg as any).__wavyBound) return;
+      (svg as any).__wavyBound = true;
+
       const path = svg.querySelector<SVGPathElement>('.wavy-underline-path');
       if (!path) return;
 
@@ -87,4 +94,5 @@ const {
 
   initWavyHeadings();
   document.addEventListener('astro:page-load', initWavyHeadings);
+  window.addEventListener('synthex:page-ready', initWavyHeadings);
 </script>
