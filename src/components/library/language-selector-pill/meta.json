@@ -20,6 +20,12 @@
       "component": "LanguageSelectorPill",
       "import": "import { LanguageSelectorPill } from '@synthex/refined-tech/react';",
       "snippet": "<LanguageSelectorPill currentLang=\"es\" onLangChange={(lang) => setLang(lang)} />"
+    },
+    "astro": {
+      "available": true,
+      "component": "LanguageSelectorPill",
+      "import": "import { LanguageSelectorPill } from '@synthex/refined-tech/astro';",
+      "snippet": "<LanguageSelectorPill />"
     }
   },
   "ai_prompt_tag": "[SynthexComponent: language-selector-pill | Angular: <st-language-selector-pill> | React: <LanguageSelectorPill> | Style: Slate Rail #1E1E1E / Border #2A2A2A / Pistachio Dot #E0F9B5 / Inline Pill]"

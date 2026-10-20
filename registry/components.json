@@ -3,7 +3,7 @@
   "title": "SynthexComponentRegistry",
   "description": "Catálogo canónico de componentes Synthex Refined Tech con identificadores cruzados por framework y estado de disponibilidad",
   "version": "1.2.0",
-  "updated_at": "2026-10-19",
+  "updated_at": "2026-10-20",
   "components": [
     {
       "id": "SRT-DRP-02",
@@ -105,6 +105,12 @@
         "html": {
           "available": true,
           "snippet": "<button class=\"bg-transparent text-pistachio border border-pistachio/70 hover:bg-pistachio/10 hover:border-pistachio px-4 py-2 rounded-md font-medium text-xs transition-colors shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer font-sans\">\r\n  Exportar Ledger\r\n</button>"
+        },
+        "astro": {
+          "available": true,
+          "component": "ButtonOutline",
+          "import": "import { ButtonOutline } from '@synthex/refined-tech/astro';",
+          "snippet": "<ButtonOutline />"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: button-outline | Angular: <st-button-outline> | Style: Transparent / Pistachio Border #E0F9B5]"
@@ -131,6 +137,12 @@
         "html": {
           "available": true,
           "snippet": "<button class=\"bg-pistachio text-charcoal hover:bg-pistachio-hover px-4 py-2 rounded-md font-medium text-xs transition-colors shadow-sm active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer\">\r\n  Confirmar Acción\r\n</button>"
+        },
+        "astro": {
+          "available": true,
+          "component": "ButtonPrimary",
+          "import": "import { ButtonPrimary } from '@synthex/refined-tech/astro';",
+          "snippet": "<ButtonPrimary />"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: button-primary | Angular: <st-button-primary> | React: <ButtonPrimary> | Style: Pistachio #E0F9B5 / Charcoal #111111]"
@@ -157,6 +169,12 @@
         "html": {
           "available": true,
           "snippet": "<button class=\"bg-slateSurface text-white border border-slateBorder hover:bg-slateBorder hover:border-slateBorder-focus px-4 py-2 rounded-md font-medium text-xs transition-colors shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer font-sans\">\r\n  Cancelar\r\n</button>"
+        },
+        "astro": {
+          "available": true,
+          "component": "ButtonSecondary",
+          "import": "import { ButtonSecondary } from '@synthex/refined-tech/astro';",
+          "snippet": "<ButtonSecondary />"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: button-secondary | Angular: <st-button-secondary> | Style: Slate #1E1E1E / Border #2A2A2A]"
@@ -183,6 +201,12 @@
           "component": "ClientTrustCard",
           "import": "import { ClientTrustCard } from '@synthex/refined-tech/react';",
           "snippet": "<ClientTrustCard clientName=\"SD-M GmbH\" location=\"Alemania\" href=\"https://sd-kpi.com/\" logoSrc=\"/brand/sd-m-logo-dark.png\" />"
+        },
+        "astro": {
+          "available": true,
+          "component": "ClientTrustCard",
+          "import": "import { ClientTrustCard } from '@synthex/refined-tech/astro';",
+          "snippet": "<ClientTrustCard />"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: client-trust-card | Angular: <st-client-trust-card> | React: <ClientTrustCard> | Style: Slate Surface #1E1E1E / Border #2A2A2A / Pistachio Hover / Analytical Vector Logo]"
@@ -339,6 +363,12 @@
           "component": "HelpTooltip",
           "import": "import { HelpTooltip } from '@synthex/refined-tech/react';",
           "snippet": "<HelpTooltip text=\"Firmas criptográficas SHA-256 encadenadas\" title=\"Información\" />"
+        },
+        "astro": {
+          "available": true,
+          "component": "HelpTooltip",
+          "import": "import { HelpTooltip } from '@synthex/refined-tech/astro';",
+          "snippet": "<HelpTooltip />"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: help-tooltip | Angular: <st-help-tooltip> | Style: Charcoal #111111 / Smooth Origin-Bottom / Slate Border #2A2A2A / Pistachio Accent #E0F9B5]"
@@ -417,6 +447,12 @@
           "component": "LanguageSelectorPill",
           "import": "import { LanguageSelectorPill } from '@synthex/refined-tech/react';",
           "snippet": "<LanguageSelectorPill currentLang=\"es\" onLangChange={(lang) => setLang(lang)} />"
+        },
+        "astro": {
+          "available": true,
+          "component": "LanguageSelectorPill",
+          "import": "import { LanguageSelectorPill } from '@synthex/refined-tech/astro';",
+          "snippet": "<LanguageSelectorPill />"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: language-selector-pill | Angular: <st-language-selector-pill> | React: <LanguageSelectorPill> | Style: Slate Rail #1E1E1E / Border #2A2A2A / Pistachio Dot #E0F9B5 / Inline Pill]"
@@ -547,6 +583,12 @@
           "component": "ProcessStepCard",
           "import": "import { ProcessStepCard } from '@synthex/refined-tech/react';",
           "snippet": "<ProcessStepCard stepNumber=\"01\" title=\"Diagnóstico y alcance cerrado\" description=\"Evaluamos requerimientos y formulamos propuesta técnica con presupuesto cerrado.\" badge=\"Presupuesto cerrado\" />"
+        },
+        "astro": {
+          "available": true,
+          "component": "ProcessStepCard",
+          "import": "import { ProcessStepCard } from '@synthex/refined-tech/astro';",
+          "snippet": "<ProcessStepCard />"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: process-step-card | Angular: <st-process-step-card> | React: <ProcessStepCard> | Style: Slate Surface #1E1E1E / Mono Pistachio Number / Icon Box 32x32 / Bottom Badge]"
@@ -599,6 +641,12 @@
           "component": "SolutionBentoCard",
           "import": "import { SolutionBentoCard } from '@synthex/refined-tech/react';",
           "snippet": "<SolutionBentoCard title=\"Ingeniería y Desarrollo de Software\" description=\"Arquitecturas escalables de alta disponibilidad.\" badge=\"Core Software\" bulletPoints={puntos} ctaText=\"Ver Servicios\" ctaHref=\"/servicios/\" />"
+        },
+        "astro": {
+          "available": true,
+          "component": "SolutionBentoCard",
+          "import": "import { SolutionBentoCard } from '@synthex/refined-tech/astro';",
+          "snippet": "<SolutionBentoCard />"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: solution-bento-card | Angular: <st-solution-bento-card> | React: <SolutionBentoCard> | Style: Slate Surface #1E1E1E / Border #2A2A2A / Icon Box 48x48 / Full-width SlateCard CTA]"
@@ -703,6 +751,12 @@
           "component": "WavyUnderlineHeading",
           "import": "import { WavyUnderlineHeading } from '@synthex/refined-tech/react';",
           "snippet": "<WavyUnderlineHeading prefixText=\"Ingeniería con\" highlightText=\"total transparencia.\" strokeColor=\"#E0F9B5\" />"
+        },
+        "astro": {
+          "available": true,
+          "component": "WavyUnderlineHeading",
+          "import": "import { WavyUnderlineHeading } from '@synthex/refined-tech/astro';",
+          "snippet": "<WavyUnderlineHeading />"
         }
       },
       "ai_prompt_tag": "[SynthexAnimation: wavy-underline-heading | Angular: <st-wavy-underline-heading> | React: <WavyUnderlineHeading> | SVG Wavy Path: M2 10 Q 35 2, 75 9 T 150 9 T 225 9 T 298 9 | Ease: power2.inOut]"

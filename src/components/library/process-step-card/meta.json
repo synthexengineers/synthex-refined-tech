@@ -20,6 +20,12 @@
       "component": "ProcessStepCard",
       "import": "import { ProcessStepCard } from '@synthex/refined-tech/react';",
       "snippet": "<ProcessStepCard stepNumber=\"01\" title=\"Diagnóstico y alcance cerrado\" description=\"Evaluamos requerimientos y formulamos propuesta técnica con presupuesto cerrado.\" badge=\"Presupuesto cerrado\" />"
+    },
+    "astro": {
+      "available": true,
+      "component": "ProcessStepCard",
+      "import": "import { ProcessStepCard } from '@synthex/refined-tech/astro';",
+      "snippet": "<ProcessStepCard />"
     }
   },
   "ai_prompt_tag": "[SynthexComponent: process-step-card | Angular: <st-process-step-card> | React: <ProcessStepCard> | Style: Slate Surface #1E1E1E / Mono Pistachio Number / Icon Box 32x32 / Bottom Badge]"

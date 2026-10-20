@@ -1,0 +1,36 @@
+---
+interface Props {
+  type?: "button" | "submit" | "reset";
+  href?: string;
+  className?: string;
+  dataI18n?: string;
+}
+
+const {
+  type = "button",
+  href,
+  className = "",
+  dataI18n,
+  ...rest
+} = Astro.props;
+---
+
+{href ? (
+  <a
+    href={href}
+    class={`bg-slateSurface text-white border border-slateBorder hover:bg-slateBorder hover:border-slateBorder-focus px-5 py-2.5 rounded-full font-display font-medium text-sm transition-all duration-200 shadow-sm inline-flex items-center justify-center gap-2 cursor-pointer ${className}`}
+    data-i18n={dataI18n}
+    {...rest}
+  >
+    <slot />
+  </a>
+) : (
+  <button
+    type={type}
+    class={`bg-slateSurface text-white border border-slateBorder hover:bg-slateBorder hover:border-slateBorder-focus px-5 py-2.5 rounded-full font-display font-medium text-sm transition-all duration-200 shadow-sm inline-flex items-center justify-center gap-2 cursor-pointer ${className}`}
+    data-i18n={dataI18n}
+    {...rest}
+  >
+    <slot />
+  </button>
+)}

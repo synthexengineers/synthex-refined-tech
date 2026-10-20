@@ -20,6 +20,12 @@
       "component": "HelpTooltip",
       "import": "import { HelpTooltip } from '@synthex/refined-tech/react';",
       "snippet": "<HelpTooltip text=\"Firmas criptográficas SHA-256 encadenadas\" title=\"Información\" />"
+    },
+    "astro": {
+      "available": true,
+      "component": "HelpTooltip",
+      "import": "import { HelpTooltip } from '@synthex/refined-tech/astro';",
+      "snippet": "<HelpTooltip />"
     }
   },
   "ai_prompt_tag": "[SynthexComponent: help-tooltip | Angular: <st-help-tooltip> | Style: Charcoal #111111 / Smooth Origin-Bottom / Slate Border #2A2A2A / Pistachio Accent #E0F9B5]"

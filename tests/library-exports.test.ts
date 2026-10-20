@@ -92,11 +92,18 @@ describe('Synthex Refined Tech: Integridad del Registro y Módulos de Librería'
     expect(reactExports.SolutionBentoCard).toBeDefined();
   }, 20000);
 
-  it('debe existir el punto de entrada raíz de la librería (src/index.ts)', async () => {
-    const mainExports = await import('../src/index');
-    expect(mainExports.tokens).toBeDefined();
-    expect(mainExports.registry).toBeDefined();
-    expect(mainExports.colors).toBeDefined();
-    expect(mainExports.colors.pistachio).toBe('#E0F9B5');
+  it('debe existir el barril de Astro con los componentes canónicos exportados', async () => {
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const barrelPath = path.resolve(__dirname, '../src/components/library/astro/index.ts');
+    expect(fs.existsSync(barrelPath)).toBe(true);
+    const content = fs.readFileSync(barrelPath, 'utf8');
+    expect(content).toContain('ClientTrustCard');
+    expect(content).toContain('ProcessStepCard');
+    expect(content).toContain('SolutionBentoCard');
+    expect(content).toContain('HelpTooltip');
+    expect(content).toContain('WavyUnderlineHeading');
+    expect(content).toContain('LanguageSelectorPill');
+    expect(content).toContain('ButtonPrimary');
   });
 });

@@ -22,6 +22,11 @@
       "import": "./src/components/library/react/index.ts",
       "default": "./src/components/library/react/index.ts"
     },
+    "./astro": {
+      "types": "./src/components/library/astro/index.ts",
+      "import": "./src/components/library/astro/index.ts",
+      "default": "./src/components/library/astro/index.ts"
+    },
     "./tokens": {
       "types": "./tokens/index.ts",
       "import": "./tokens/index.ts",

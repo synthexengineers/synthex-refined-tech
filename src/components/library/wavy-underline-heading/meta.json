@@ -20,6 +20,12 @@
       "component": "WavyUnderlineHeading",
       "import": "import { WavyUnderlineHeading } from '@synthex/refined-tech/react';",
       "snippet": "<WavyUnderlineHeading prefixText=\"Ingeniería con\" highlightText=\"total transparencia.\" strokeColor=\"#E0F9B5\" />"
+    },
+    "astro": {
+      "available": true,
+      "component": "WavyUnderlineHeading",
+      "import": "import { WavyUnderlineHeading } from '@synthex/refined-tech/astro';",
+      "snippet": "<WavyUnderlineHeading />"
     }
   },
   "ai_prompt_tag": "[SynthexAnimation: wavy-underline-heading | Angular: <st-wavy-underline-heading> | React: <WavyUnderlineHeading> | SVG Wavy Path: M2 10 Q 35 2, 75 9 T 150 9 T 225 9 T 298 9 | Ease: power2.inOut]"

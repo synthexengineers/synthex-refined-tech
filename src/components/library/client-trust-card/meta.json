@@ -20,6 +20,12 @@
       "component": "ClientTrustCard",
       "import": "import { ClientTrustCard } from '@synthex/refined-tech/react';",
       "snippet": "<ClientTrustCard clientName=\"SD-M GmbH\" location=\"Alemania\" href=\"https://sd-kpi.com/\" logoSrc=\"/brand/sd-m-logo-dark.png\" />"
+    },
+    "astro": {
+      "available": true,
+      "component": "ClientTrustCard",
+      "import": "import { ClientTrustCard } from '@synthex/refined-tech/astro';",
+      "snippet": "<ClientTrustCard />"
     }
   },
   "ai_prompt_tag": "[SynthexComponent: client-trust-card | Angular: <st-client-trust-card> | React: <ClientTrustCard> | Style: Slate Surface #1E1E1E / Border #2A2A2A / Pistachio Hover / Analytical Vector Logo]"

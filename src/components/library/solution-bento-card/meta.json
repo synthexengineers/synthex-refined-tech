@@ -20,6 +20,12 @@
       "component": "SolutionBentoCard",
       "import": "import { SolutionBentoCard } from '@synthex/refined-tech/react';",
       "snippet": "<SolutionBentoCard title=\"Ingeniería y Desarrollo de Software\" description=\"Arquitecturas escalables de alta disponibilidad.\" badge=\"Core Software\" bulletPoints={puntos} ctaText=\"Ver Servicios\" ctaHref=\"/servicios/\" />"
+    },
+    "astro": {
+      "available": true,
+      "component": "SolutionBentoCard",
+      "import": "import { SolutionBentoCard } from '@synthex/refined-tech/astro';",
+      "snippet": "<SolutionBentoCard />"
     }
   },
   "ai_prompt_tag": "[SynthexComponent: solution-bento-card | Angular: <st-solution-bento-card> | React: <SolutionBentoCard> | Style: Slate Surface #1E1E1E / Border #2A2A2A / Icon Box 48x48 / Full-width SlateCard CTA]"

@@ -20,6 +20,12 @@
       "component": "ButtonPrimary",
       "import": "import { ButtonPrimary } from '@synthex/refined-tech/react';",
       "snippet": "<ButtonPrimary onClick={handleSubmit}>Confirmar Acción</ButtonPrimary>"
+    },
+    "astro": {
+      "available": true,
+      "component": "ButtonPrimary",
+      "import": "import { ButtonPrimary } from '@synthex/refined-tech/astro';",
+      "snippet": "<ButtonPrimary />"
     }
   },
   "ai_prompt_tag": "[SynthexComponent: button-primary | Angular: <st-button-primary> | React: <ButtonPrimary> | Style: Pistachio #E0F9B5 / Charcoal #111111]"

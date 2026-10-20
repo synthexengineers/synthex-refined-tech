@@ -1,0 +1,90 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  badge?: string;
+  bulletPoints?: string[];
+  ctaText?: string;
+  ctaHref?: string;
+  className?: string;
+  badgeI18nKey?: string;
+  titleI18nKey?: string;
+  descI18nKey?: string;
+  ctaI18nKey?: string;
+  bulletPointsI18nKeys?: string[];
+}
+
+const {
+  title,
+  description,
+  badge,
+  bulletPoints = [],
+  ctaText = "Ver tarifas",
+  ctaHref = "/servicios/",
+  className = "",
+  badgeI18nKey,
+  titleI18nKey,
+  descI18nKey,
+  ctaI18nKey,
+  bulletPointsI18nKeys = [],
+} = Astro.props;
+---
+
+<article class={`p-8 sm:p-10 rounded-3xl bg-slateSurface/80 border border-slateBorder hover:border-pistachio/40 transition-all duration-300 flex flex-col justify-between group shadow-sm font-sans h-full ${className}`}>
+  <div>
+    <div class="flex items-center justify-between mb-6">
+      <div class="w-12 h-12 rounded-xl bg-pistachio/10 border border-pistachio/20 flex items-center justify-center text-pistachio group-hover:scale-105 transition-transform">
+        <slot name="icon">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+        </slot>
+      </div>
+      {badge && (
+        <span
+          class="px-3.5 py-1 rounded-full bg-slateCard text-pistachio text-sm font-mono font-semibold border border-slateBorder"
+          data-i18n={badgeI18nKey}
+        >
+          {badge}
+        </span>
+      )}
+    </div>
+
+    <h3
+      class="text-2xl sm:text-3xl font-display font-bold text-white mb-4 group-hover:text-pistachio transition-colors"
+      data-i18n={titleI18nKey}
+    >
+      {title}
+    </h3>
+
+    <p
+      class="text-base text-muted font-sans leading-relaxed mb-8"
+      data-i18n={descI18nKey}
+    >
+      {description}
+    </p>
+
+    {bulletPoints.length > 0 && (
+      <ul class="space-y-3 mb-10 text-sm sm:text-base font-sans text-white/80">
+        {bulletPoints.map((point, idx) => (
+          <li class="flex items-start gap-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-pistachio mt-2 shrink-0"></span>
+            <span data-i18n={bulletPointsI18nKeys[idx]}>{point}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+
+  <div>
+    <a
+      href={ctaHref}
+      class="inline-flex items-center justify-between w-full px-5 py-3.5 rounded-xl bg-slateCard hover:bg-slateBorder/80 text-white hover:text-pistachio border border-slateBorder hover:border-pistachio/50 font-display font-semibold text-sm sm:text-base transition-all duration-200 group/btn"
+    >
+      <span data-i18n={ctaI18nKey}>{ctaText}</span>
+      <svg class="w-4 h-4 text-pistachio transform group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+      </svg>
+    </a>
+  </div>
+</article>

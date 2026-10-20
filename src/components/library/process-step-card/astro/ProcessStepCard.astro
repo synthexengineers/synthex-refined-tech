@@ -1,0 +1,68 @@
+---
+interface Props {
+  stepNumber?: string;
+  title: string;
+  description: string;
+  badge?: string;
+  className?: string;
+  stepNumberI18nKey?: string;
+  titleI18nKey?: string;
+  descI18nKey?: string;
+  badgeI18nKey?: string;
+}
+
+const {
+  stepNumber = "01",
+  title,
+  description,
+  badge,
+  className = "",
+  stepNumberI18nKey,
+  titleI18nKey,
+  descI18nKey,
+  badgeI18nKey,
+} = Astro.props;
+---
+
+<article class={`p-8 rounded-3xl bg-slateSurface/80 border border-slateBorder hover:border-pistachio/40 transition-all duration-300 flex flex-col justify-between group shadow-sm font-sans h-full ${className}`}>
+  <div>
+    <div class="flex items-center justify-between mb-6">
+      <span
+        class="text-2xl sm:text-3xl font-mono font-bold text-pistachio tracking-tight"
+        data-i18n={stepNumberI18nKey}
+      >
+        {stepNumber}
+      </span>
+      <div class="w-8 h-8 rounded-lg bg-pistachio/10 border border-pistachio/20 flex items-center justify-center text-pistachio">
+        <slot name="icon">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+        </slot>
+      </div>
+    </div>
+
+    <h3
+      class="text-xl sm:text-2xl font-display font-bold text-white mb-3 group-hover:text-pistachio transition-colors"
+      data-i18n={titleI18nKey}
+    >
+      {title}
+    </h3>
+
+    <p
+      class="text-sm sm:text-base text-muted font-sans leading-relaxed"
+      data-i18n={descI18nKey}
+    >
+      {description}
+    </p>
+  </div>
+
+  {badge && (
+    <div
+      class="mt-8 pt-4 border-t border-slateBorder/50 text-sm font-mono text-muted"
+      data-i18n={badgeI18nKey}
+    >
+      {badge}
+    </div>
+  )}
+</article>

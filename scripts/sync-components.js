@@ -23,6 +23,7 @@ const libraryDir = path.join(rootDir, 'src', 'components', 'library');
 const registryFile = path.join(rootDir, 'registry', 'components.json');
 const angularBarrelFile = path.join(libraryDir, 'angular', 'index.ts');
 const reactBarrelFile = path.join(libraryDir, 'react', 'index.ts');
+const astroBarrelFile = path.join(libraryDir, 'astro', 'index.ts');
 
 export function syncComponents() {
   if (!fs.existsSync(libraryDir)) {
@@ -32,13 +33,14 @@ export function syncComponents() {
 
   const entries = fs.readdirSync(libraryDir, { withFileTypes: true });
   const componentDirs = entries
-    .filter((e) => e.isDirectory() && e.name !== 'angular' && e.name !== 'react' && !e.name.startsWith('.'))
+    .filter((e) => e.isDirectory() && e.name !== 'angular' && e.name !== 'react' && e.name !== 'astro' && !e.name.startsWith('.'))
     .map((e) => e.name)
     .sort();
 
   const components = [];
   const angularExports = [];
   const reactExports = [];
+  const astroExports = [];
 
   for (const slug of componentDirs) {
     const compDir = path.join(libraryDir, slug);
@@ -111,7 +113,31 @@ export function syncComponents() {
       }
     }
 
-    // 3. Detección HTML
+    // 3. Detección Astro
+    const astroDir = path.join(compDir, 'astro');
+    if (fs.existsSync(astroDir)) {
+      const astroFiles = fs.readdirSync(astroDir).filter((f) => f.endsWith('.astro'));
+      if (astroFiles.length > 0) {
+        const astroFile = astroFiles[0];
+        const compName = astroFile.replace(/\.astro$/, '');
+
+        if (!meta.frameworks.astro) meta.frameworks.astro = {};
+        meta.frameworks.astro.available = true;
+        meta.frameworks.astro.component = compName;
+        meta.frameworks.astro.import = `import { ${compName} } from '@synthex/refined-tech/astro';`;
+        if (!meta.frameworks.astro.snippet) {
+          meta.frameworks.astro.snippet = `<${compName} />`;
+        }
+
+        astroExports.push({
+          slug,
+          file: compName,
+          compName,
+        });
+      }
+    }
+
+    // 4. Detección HTML
     const htmlDir = path.join(compDir, 'html');
     const snippetFile = path.join(htmlDir, 'snippet.html');
     if (fs.existsSync(snippetFile)) {
@@ -126,7 +152,7 @@ export function syncComponents() {
     components.push(meta);
   }
 
-  // 4. Regenerar Barril Angular
+  // 5. Regenerar Barril Angular
   if (!fs.existsSync(path.dirname(angularBarrelFile))) {
     fs.mkdirSync(path.dirname(angularBarrelFile), { recursive: true });
   }
@@ -141,7 +167,7 @@ export function syncComponents() {
   angularLines.push('');
   fs.writeFileSync(angularBarrelFile, angularLines.join('\n'), 'utf8');
 
-  // 5. Regenerar Barril React
+  // 6. Regenerar Barril React
   if (!fs.existsSync(path.dirname(reactBarrelFile))) {
     fs.mkdirSync(path.dirname(reactBarrelFile), { recursive: true });
   }
@@ -155,6 +181,21 @@ export function syncComponents() {
   }
   reactLines.push('');
   fs.writeFileSync(reactBarrelFile, reactLines.join('\n'), 'utf8');
+
+  // 7. Regenerar Barril Astro
+  if (!fs.existsSync(path.dirname(astroBarrelFile))) {
+    fs.mkdirSync(path.dirname(astroBarrelFile), { recursive: true });
+  }
+  const astroLines = [
+    '// Synthex Refined Tech: Exportaciones Canónicas de Componentes Astro',
+    '// Generado automáticamente por scripts/sync-components.js — No editar manualmente',
+    '',
+  ];
+  for (const exp of astroExports) {
+    astroLines.push(`export { default as ${exp.compName} } from '../${exp.slug}/astro/${exp.file}.astro';`);
+  }
+  astroLines.push('');
+  fs.writeFileSync(astroBarrelFile, astroLines.join('\n'), 'utf8');
 
   // 6. Actualizar Registro Maestro (registry/components.json)
   let currentRegistry = { components: [] };
@@ -186,6 +227,7 @@ export function syncComponents() {
   console.log(`[SRT Sync] Sincronizados exitosamente ${components.length} componentes:`);
   console.log(`  - Angular exports: ${angularExports.length}`);
   console.log(`  - React exports:   ${reactExports.length}`);
+  console.log(`  - Astro exports:   ${astroExports.length}`);
   console.log(`  - Registry actualizado en: ${registryFile}`);
 }
 
@@ -201,7 +243,7 @@ if (isWatchMode) {
   fs.watch(libraryDir, { recursive: true }, (eventType, filename) => {
     if (!filename) return;
     // Ignorar cambios en los barriles autogenerados
-    if (filename.includes('angular\\index.ts') || filename.includes('react\\index.ts') || filename.includes('angular/index.ts') || filename.includes('react/index.ts')) {
+    if (filename.includes('angular\\index.ts') || filename.includes('react\\index.ts') || filename.includes('astro\\index.ts') || filename.includes('angular/index.ts') || filename.includes('react/index.ts') || filename.includes('astro/index.ts')) {
       return;
     }
 

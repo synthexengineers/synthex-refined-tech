@@ -20,6 +20,12 @@
     "html": {
       "available": true,
       "snippet": "<button class=\"bg-slateSurface text-white border border-slateBorder hover:bg-slateBorder hover:border-slateBorder-focus px-4 py-2 rounded-md font-medium text-xs transition-colors shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer font-sans\">\r\n  Cancelar\r\n</button>"
+    },
+    "astro": {
+      "available": true,
+      "component": "ButtonSecondary",
+      "import": "import { ButtonSecondary } from '@synthex/refined-tech/astro';",
+      "snippet": "<ButtonSecondary />"
     }
   },
   "ai_prompt_tag": "[SynthexComponent: button-secondary | Angular: <st-button-secondary> | Style: Slate #1E1E1E / Border #2A2A2A]"
