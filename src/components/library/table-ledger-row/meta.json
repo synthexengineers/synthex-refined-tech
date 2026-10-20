@@ -8,13 +8,13 @@
     "angular": {
       "available": true,
       "selector": "st-ledger-row",
-      "import": "import { TableLedgerRowComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { TableLedgerRowComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-ledger-row [index]=\"1042\" [hash]=\"'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'\" [timestamp]=\"'2026-09-29 12:30:00'\" [verified]=\"true\"></st-ledger-row>"
     },
     "react": {
       "available": true,
       "component": "TableLedgerRow",
-      "import": "import { TableLedgerRow } from '@synthex/refined-tech/react';",
+      "import": "import { TableLedgerRow } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<TableLedgerRow />"
     },
     "html": {

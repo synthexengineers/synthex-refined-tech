@@ -12,13 +12,13 @@
     "angular": {
       "available": true,
       "selector": "st-dropdown-select",
-      "import": "import { DropdownSelectComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { DropdownSelectComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-dropdown-select [options]=\"opciones\" [(value)]=\"seleccionado\" label=\"Proyecto\" />"
     },
     "react": {
       "available": true,
       "component": "DropdownSelect",
-      "import": "import { DropdownSelect } from '@synthex/refined-tech/react';",
+      "import": "import { DropdownSelect } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<DropdownSelect options={opciones} value={seleccionado} onChange={setSeleccionado} label=\"Proyecto\" />"
     }
   },

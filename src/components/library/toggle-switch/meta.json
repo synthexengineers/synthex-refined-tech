@@ -12,13 +12,13 @@
     "angular": {
       "available": true,
       "selector": "st-toggle-switch",
-      "import": "import { ToggleSwitchComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { ToggleSwitchComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-toggle-switch label=\"Activo\" [(checked)]=\"isActive\"></st-toggle-switch>"
     },
     "react": {
       "available": true,
       "component": "ToggleSwitch",
-      "import": "import { ToggleSwitch } from '@synthex/refined-tech/react';",
+      "import": "import { ToggleSwitch } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<ToggleSwitch label=\"Activo\" checked={isActive} onChange={setIsActive} />"
     }
   },

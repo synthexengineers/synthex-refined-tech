@@ -8,13 +8,13 @@
     "angular": {
       "available": true,
       "selector": "st-button-secondary",
-      "import": "import { ButtonSecondaryComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { ButtonSecondaryComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-button-secondary (onClick)=\"handleCancel()\">Cancelar</st-button-secondary>"
     },
     "react": {
       "available": true,
       "component": "ButtonSecondary",
-      "import": "import { ButtonSecondary } from '@synthex/refined-tech/react';",
+      "import": "import { ButtonSecondary } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<ButtonSecondary />"
     },
     "html": {
@@ -24,7 +24,7 @@
     "astro": {
       "available": true,
       "component": "ButtonSecondary",
-      "import": "import { ButtonSecondary } from '@synthex/refined-tech/astro';",
+      "import": "import { ButtonSecondary } from '@synthex-engineers/refined-tech/astro';",
       "snippet": "<ButtonSecondary />"
     }
   },

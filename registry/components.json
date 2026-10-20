@@ -19,13 +19,13 @@
         "angular": {
           "available": true,
           "selector": "st-animated-dropdown",
-          "import": "import { AnimatedDropdownComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { AnimatedDropdownComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-animated-dropdown [items]=\"opciones\" [(value)]=\"seleccion\" placeholder=\"Elegir entorno...\" />"
         },
         "react": {
           "available": true,
           "component": "AnimatedDropdown",
-          "import": "import { AnimatedDropdown } from '@synthex/refined-tech/react';",
+          "import": "import { AnimatedDropdown } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<AnimatedDropdown items={opciones} value={seleccion} onChange={setSeleccion} placeholder=\"Elegir entorno...\" />"
         }
       },
@@ -41,13 +41,13 @@
         "angular": {
           "available": true,
           "selector": "st-badge-status",
-          "import": "import { BadgeStatusComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { BadgeStatusComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-badge-status label=\"Ledger Sellado\" status=\"success\"></st-badge-status>"
         },
         "react": {
           "available": true,
           "component": "BadgeStatus",
-          "import": "import { BadgeStatus } from '@synthex/refined-tech/react';",
+          "import": "import { BadgeStatus } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<BadgeStatus label=\"Ledger Sellado\" status=\"success\" />"
         },
         "html": {
@@ -67,13 +67,13 @@
         "angular": {
           "available": true,
           "selector": "st-bento-card",
-          "import": "import { BentoCardComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { BentoCardComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-bento-card title=\"Ciberseguridad\" description=\"Encadenamiento SHA-256 e inmutabilidad\"></st-bento-card>"
         },
         "react": {
           "available": true,
           "component": "BentoGridCard",
-          "import": "import { BentoGridCard } from '@synthex/refined-tech/react';",
+          "import": "import { BentoGridCard } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<BentoGridCard title=\"Ciberseguridad\" description=\"Encadenamiento SHA-256 e inmutabilidad\" />"
         },
         "html": {
@@ -93,13 +93,13 @@
         "angular": {
           "available": true,
           "selector": "st-button-outline",
-          "import": "import { ButtonOutlineComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { ButtonOutlineComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-button-outline (onClick)=\"handleExport()\">Exportar Ledger</st-button-outline>"
         },
         "react": {
           "available": true,
           "component": "ButtonOutline",
-          "import": "import { ButtonOutline } from '@synthex/refined-tech/react';",
+          "import": "import { ButtonOutline } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<ButtonOutline />"
         },
         "html": {
@@ -109,7 +109,7 @@
         "astro": {
           "available": true,
           "component": "ButtonOutline",
-          "import": "import { ButtonOutline } from '@synthex/refined-tech/astro';",
+          "import": "import { ButtonOutline } from '@synthex-engineers/refined-tech/astro';",
           "snippet": "<ButtonOutline />"
         }
       },
@@ -125,13 +125,13 @@
         "angular": {
           "available": true,
           "selector": "st-button-primary",
-          "import": "import { ButtonPrimaryComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { ButtonPrimaryComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-button-primary (onClick)=\"handleSubmit()\">Confirmar Acción</st-button-primary>"
         },
         "react": {
           "available": true,
           "component": "ButtonPrimary",
-          "import": "import { ButtonPrimary } from '@synthex/refined-tech/react';",
+          "import": "import { ButtonPrimary } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<ButtonPrimary onClick={handleSubmit}>Confirmar Acción</ButtonPrimary>"
         },
         "html": {
@@ -141,7 +141,7 @@
         "astro": {
           "available": true,
           "component": "ButtonPrimary",
-          "import": "import { ButtonPrimary } from '@synthex/refined-tech/astro';",
+          "import": "import { ButtonPrimary } from '@synthex-engineers/refined-tech/astro';",
           "snippet": "<ButtonPrimary />"
         }
       },
@@ -157,13 +157,13 @@
         "angular": {
           "available": true,
           "selector": "st-button-secondary",
-          "import": "import { ButtonSecondaryComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { ButtonSecondaryComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-button-secondary (onClick)=\"handleCancel()\">Cancelar</st-button-secondary>"
         },
         "react": {
           "available": true,
           "component": "ButtonSecondary",
-          "import": "import { ButtonSecondary } from '@synthex/refined-tech/react';",
+          "import": "import { ButtonSecondary } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<ButtonSecondary />"
         },
         "html": {
@@ -173,7 +173,7 @@
         "astro": {
           "available": true,
           "component": "ButtonSecondary",
-          "import": "import { ButtonSecondary } from '@synthex/refined-tech/astro';",
+          "import": "import { ButtonSecondary } from '@synthex-engineers/refined-tech/astro';",
           "snippet": "<ButtonSecondary />"
         }
       },
@@ -188,24 +188,24 @@
       "frameworks": {
         "html": {
           "available": true,
-          "snippet": "<a\n  href=\"https://sd-kpi.com/\"\n  target=\"_blank\"\n  rel=\"noopener noreferrer\"\n  class=\"group inline-flex items-center gap-4 sm:gap-5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-slateSurface/60 border border-slateBorder hover:border-pistachio/50 hover:bg-slateCard/80 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-sm cursor-pointer font-sans\"\n  aria-label=\"SD-M GmbH - Alemania\"\n>\n  <img\n    src=\"/brand/sd-m-logo-dark.png\"\n    alt=\"SD-M GmbH\"\n    class=\"h-7 sm:h-8 w-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity\"\n    width=\"120\"\n    height=\"44\"\n    loading=\"lazy\"\n  />\n  <div class=\"text-left border-l border-slateBorder/60 pl-4 sm:pl-5\">\n    <span class=\"block font-display font-bold text-base sm:text-lg text-white group-hover:text-pistachio transition-colors leading-tight\">\n      SD-M GmbH\n    </span>\n    <span class=\"block text-sm font-sans text-muted leading-tight mt-0.5\">\n      Alemania\n    </span>\n  </div>\n</a>"
+          "snippet": "<a\r\n  href=\"https://sd-kpi.com/\"\r\n  target=\"_blank\"\r\n  rel=\"noopener noreferrer\"\r\n  class=\"group inline-flex items-center gap-4 sm:gap-5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-slateSurface/60 border border-slateBorder hover:border-pistachio/50 hover:bg-slateCard/80 hover:scale-105 active:scale-95 transition-all duration-300 shadow-sm cursor-pointer font-sans\"\r\n  aria-label=\"SD-M GmbH - Alemania\"\r\n>\r\n  <img\r\n    src=\"/brand/sd-m-logo-dark.png\"\r\n    alt=\"SD-M GmbH\"\r\n    class=\"h-7 sm:h-8 w-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity\"\r\n    width=\"120\"\r\n    height=\"44\"\r\n    loading=\"lazy\"\r\n  />\r\n  <div class=\"text-left border-l border-slateBorder/60 pl-4 sm:pl-5\">\r\n    <span class=\"block font-display font-bold text-base sm:text-lg text-white group-hover:text-pistachio transition-colors leading-tight\">\r\n      SD-M GmbH\r\n    </span>\r\n    <span class=\"block text-sm font-sans text-muted leading-tight mt-0.5\">\r\n      Alemania\r\n    </span>\r\n  </div>\r\n</a>"
         },
         "angular": {
           "available": true,
           "selector": "st-client-trust-card",
-          "import": "import { ClientTrustCardComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { ClientTrustCardComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-client-trust-card clientName=\"SD-M GmbH\" location=\"Alemania\" href=\"https://sd-kpi.com/\" logoSrc=\"/brand/sd-m-logo-dark.png\"></st-client-trust-card>"
         },
         "react": {
           "available": true,
           "component": "ClientTrustCard",
-          "import": "import { ClientTrustCard } from '@synthex/refined-tech/react';",
+          "import": "import { ClientTrustCard } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<ClientTrustCard clientName=\"SD-M GmbH\" location=\"Alemania\" href=\"https://sd-kpi.com/\" logoSrc=\"/brand/sd-m-logo-dark.png\" />"
         },
         "astro": {
           "available": true,
           "component": "ClientTrustCard",
-          "import": "import { ClientTrustCard } from '@synthex/refined-tech/astro';",
+          "import": "import { ClientTrustCard } from '@synthex-engineers/refined-tech/astro';",
           "snippet": "<ClientTrustCard />"
         }
       },
@@ -221,13 +221,13 @@
         "angular": {
           "available": true,
           "selector": "st-command-k-trigger",
-          "import": "import { CommandKTriggerComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { CommandKTriggerComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-command-k-trigger (onOpen)=\"openPalette()\"></st-command-k-trigger>"
         },
         "react": {
           "available": true,
           "component": "CommandKTrigger",
-          "import": "import { CommandKTrigger } from '@synthex/refined-tech/react';",
+          "import": "import { CommandKTrigger } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<CommandKTrigger onOpen={openPalette} />"
         },
         "html": {
@@ -251,13 +251,13 @@
         "angular": {
           "available": true,
           "selector": "st-dropdown-select",
-          "import": "import { DropdownSelectComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { DropdownSelectComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-dropdown-select [options]=\"opciones\" [(value)]=\"seleccionado\" label=\"Proyecto\" />"
         },
         "react": {
           "available": true,
           "component": "DropdownSelect",
-          "import": "import { DropdownSelect } from '@synthex/refined-tech/react';",
+          "import": "import { DropdownSelect } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<DropdownSelect options={opciones} value={seleccionado} onChange={setSeleccionado} label=\"Proyecto\" />"
         }
       },
@@ -273,7 +273,7 @@
         "angular": {
           "available": true,
           "selector": "st-footer-bounce",
-          "import": "import { FooterBounceComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { FooterBounceComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-footer-bounce [color]=\"'#E0F9B5'\"></st-footer-bounce>"
         },
         "html": {
@@ -283,7 +283,7 @@
         "react": {
           "available": true,
           "component": "FooterBounce",
-          "import": "import { FooterBounce } from '@synthex/refined-tech/react';",
+          "import": "import { FooterBounce } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<FooterBounce />"
         }
       },
@@ -299,7 +299,7 @@
         "angular": {
           "available": true,
           "selector": "st-magnetic-button",
-          "import": "import { MagneticButtonComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { MagneticButtonComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-magnetic-button [strength]=\"0.35\" (onClick)=\"handleClick()\">Imán GSAP</st-magnetic-button>"
         },
         "html": {
@@ -309,7 +309,7 @@
         "react": {
           "available": true,
           "component": "MagneticButton",
-          "import": "import { MagneticButton } from '@synthex/refined-tech/react';",
+          "import": "import { MagneticButton } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<MagneticButton />"
         }
       },
@@ -325,7 +325,7 @@
         "angular": {
           "available": true,
           "selector": "st-preloader",
-          "import": "import { PreloaderComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { PreloaderComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-preloader (onFinish)=\"handleLoaded()\"></st-preloader>"
         },
         "html": {
@@ -335,7 +335,7 @@
         "react": {
           "available": true,
           "component": "Preloader",
-          "import": "import { Preloader } from '@synthex/refined-tech/react';",
+          "import": "import { Preloader } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<Preloader />"
         }
       },
@@ -355,19 +355,19 @@
         "angular": {
           "available": true,
           "selector": "st-help-tooltip",
-          "import": "import { HelpTooltipComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { HelpTooltipComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-help-tooltip text=\"Firmas criptográficas SHA-256 encadenadas\" title=\"Información\" />"
         },
         "react": {
           "available": true,
           "component": "HelpTooltip",
-          "import": "import { HelpTooltip } from '@synthex/refined-tech/react';",
+          "import": "import { HelpTooltip } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<HelpTooltip text=\"Firmas criptográficas SHA-256 encadenadas\" title=\"Información\" />"
         },
         "astro": {
           "available": true,
           "component": "HelpTooltip",
-          "import": "import { HelpTooltip } from '@synthex/refined-tech/astro';",
+          "import": "import { HelpTooltip } from '@synthex-engineers/refined-tech/astro';",
           "snippet": "<HelpTooltip />"
         }
       },
@@ -383,13 +383,13 @@
         "angular": {
           "available": true,
           "selector": "st-input-text",
-          "import": "import { InputTextComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { InputTextComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-input-text placeholder=\"B12345678\" [(value)]=\"cif\"></st-input-text>"
         },
         "react": {
           "available": true,
           "component": "InputText",
-          "import": "import { InputText } from '@synthex/refined-tech/react';",
+          "import": "import { InputText } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<InputText placeholder=\"B12345678\" value={cif} onChange={e => setCif(e.target.value)} />"
         },
         "html": {
@@ -413,13 +413,13 @@
         "angular": {
           "available": true,
           "selector": "st-language-selector-dropdown",
-          "import": "import { LanguageSelectorDropdownComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { LanguageSelectorDropdownComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-language-selector-dropdown [currentLang]=\"lang\" (langChange)=\"onLangChange($event)\"></st-language-selector-dropdown>"
         },
         "react": {
           "available": true,
           "component": "LanguageSelectorDropdown",
-          "import": "import { LanguageSelectorDropdown } from '@synthex/refined-tech/react';",
+          "import": "import { LanguageSelectorDropdown } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<LanguageSelectorDropdown currentLang=\"es\" onLangChange={(lang) => setLang(lang)} />"
         }
       },
@@ -439,19 +439,19 @@
         "angular": {
           "available": true,
           "selector": "st-language-selector-pill",
-          "import": "import { LanguageSelectorPillComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { LanguageSelectorPillComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-language-selector-pill [currentLang]=\"lang\" (langChange)=\"onLangChange($event)\"></st-language-selector-pill>"
         },
         "react": {
           "available": true,
           "component": "LanguageSelectorPill",
-          "import": "import { LanguageSelectorPill } from '@synthex/refined-tech/react';",
+          "import": "import { LanguageSelectorPill } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<LanguageSelectorPill currentLang=\"es\" onLangChange={(lang) => setLang(lang)} />"
         },
         "astro": {
           "available": true,
           "component": "LanguageSelectorPill",
-          "import": "import { LanguageSelectorPill } from '@synthex/refined-tech/astro';",
+          "import": "import { LanguageSelectorPill } from '@synthex-engineers/refined-tech/astro';",
           "snippet": "<LanguageSelectorPill />"
         }
       },
@@ -467,13 +467,13 @@
         "angular": {
           "available": true,
           "selector": "st-magic-link-card",
-          "import": "import { MagicLinkCardComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { MagicLinkCardComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-magic-link-card [email]=\"'cliente@empresa.com'\" (onResend)=\"handleResend()\"></st-magic-link-card>"
         },
         "react": {
           "available": true,
           "component": "MagicLinkCard",
-          "import": "import { MagicLinkCard } from '@synthex/refined-tech/react';",
+          "import": "import { MagicLinkCard } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<MagicLinkCard />"
         },
         "html": {
@@ -493,13 +493,13 @@
         "angular": {
           "available": true,
           "selector": "st-icon-box",
-          "import": "import { ManifestoIconBoxComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { ManifestoIconBoxComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-icon-box [size]=\"40\"></st-icon-box>"
         },
         "react": {
           "available": true,
           "component": "ManifestoIconBox",
-          "import": "import { ManifestoIconBox } from '@synthex/refined-tech/react';",
+          "import": "import { ManifestoIconBox } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<ManifestoIconBox size={40} />"
         },
         "html": {
@@ -519,13 +519,13 @@
         "angular": {
           "available": true,
           "selector": "st-metric-card",
-          "import": "import { MetricCardComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { MetricCardComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-metric-card label=\"Facturación 3T\" value=\"14.850 €\" trend=\"+12.4% vs anterior\"></st-metric-card>"
         },
         "react": {
           "available": true,
           "component": "MetricCard",
-          "import": "import { MetricCard } from '@synthex/refined-tech/react';",
+          "import": "import { MetricCard } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<MetricCard label=\"Facturación 3T\" value=\"14.850 €\" trend=\"+12.4% vs anterior\" />"
         },
         "html": {
@@ -549,13 +549,13 @@
         "angular": {
           "available": true,
           "selector": "st-modal-dialog",
-          "import": "import { ModalDialogComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { ModalDialogComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-modal-dialog [visible]=\"abierto\" [title]=\"'Título'\" (closed)=\"abierto = false\">\n  <p>Contenido</p>\n</st-modal-dialog>"
         },
         "react": {
           "available": true,
           "component": "ModalDialog",
-          "import": "import { ModalDialog } from '@synthex/refined-tech/react';",
+          "import": "import { ModalDialog } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<ModalDialog isOpen={abierto} onClose={() => setAbierto(false)} title=\"Título\">\n  <p>Contenido</p>\n</ModalDialog>"
         }
       },
@@ -575,19 +575,19 @@
         "angular": {
           "available": true,
           "selector": "st-process-step-card",
-          "import": "import { ProcessStepCardComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { ProcessStepCardComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-process-step-card stepNumber=\"01\" title=\"Diagnóstico y alcance cerrado\" description=\"Evaluamos requerimientos y formulamos propuesta técnica con presupuesto cerrado.\" badge=\"Presupuesto cerrado\"></st-process-step-card>"
         },
         "react": {
           "available": true,
           "component": "ProcessStepCard",
-          "import": "import { ProcessStepCard } from '@synthex/refined-tech/react';",
+          "import": "import { ProcessStepCard } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<ProcessStepCard stepNumber=\"01\" title=\"Diagnóstico y alcance cerrado\" description=\"Evaluamos requerimientos y formulamos propuesta técnica con presupuesto cerrado.\" badge=\"Presupuesto cerrado\" />"
         },
         "astro": {
           "available": true,
           "component": "ProcessStepCard",
-          "import": "import { ProcessStepCard } from '@synthex/refined-tech/astro';",
+          "import": "import { ProcessStepCard } from '@synthex-engineers/refined-tech/astro';",
           "snippet": "<ProcessStepCard />"
         }
       },
@@ -603,13 +603,13 @@
         "angular": {
           "available": true,
           "selector": "st-role-view-switcher",
-          "import": "import { RoleViewSwitcherComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { RoleViewSwitcherComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-role-view-switcher [activePerspective]=\"perspective()\" (onPerspectiveChange)=\"changePerspective($event)\"></st-role-view-switcher>"
         },
         "react": {
           "available": true,
           "component": "RoleViewSwitcher",
-          "import": "import { RoleViewSwitcher } from '@synthex/refined-tech/react';",
+          "import": "import { RoleViewSwitcher } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<RoleViewSwitcher activePerspective={perspective} onPerspectiveChange={changePerspective} />"
         },
         "html": {
@@ -633,19 +633,19 @@
         "angular": {
           "available": true,
           "selector": "st-solution-bento-card",
-          "import": "import { SolutionBentoCardComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { SolutionBentoCardComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-solution-bento-card title=\"Ingeniería y Desarrollo de Software\" description=\"Arquitecturas escalables de alta disponibilidad.\" badge=\"Core Software\" [bulletPoints]=\"puntos\" ctaText=\"Ver Servicios\" ctaHref=\"/servicios/\"></st-solution-bento-card>"
         },
         "react": {
           "available": true,
           "component": "SolutionBentoCard",
-          "import": "import { SolutionBentoCard } from '@synthex/refined-tech/react';",
+          "import": "import { SolutionBentoCard } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<SolutionBentoCard title=\"Ingeniería y Desarrollo de Software\" description=\"Arquitecturas escalables de alta disponibilidad.\" badge=\"Core Software\" bulletPoints={puntos} ctaText=\"Ver Servicios\" ctaHref=\"/servicios/\" />"
         },
         "astro": {
           "available": true,
           "component": "SolutionBentoCard",
-          "import": "import { SolutionBentoCard } from '@synthex/refined-tech/astro';",
+          "import": "import { SolutionBentoCard } from '@synthex-engineers/refined-tech/astro';",
           "snippet": "<SolutionBentoCard />"
         }
       },
@@ -661,13 +661,13 @@
         "angular": {
           "available": true,
           "selector": "st-ledger-row",
-          "import": "import { TableLedgerRowComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { TableLedgerRowComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-ledger-row [index]=\"1042\" [hash]=\"'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'\" [timestamp]=\"'2026-09-29 12:30:00'\" [verified]=\"true\"></st-ledger-row>"
         },
         "react": {
           "available": true,
           "component": "TableLedgerRow",
-          "import": "import { TableLedgerRow } from '@synthex/refined-tech/react';",
+          "import": "import { TableLedgerRow } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<TableLedgerRow />"
         },
         "html": {
@@ -687,13 +687,13 @@
         "angular": {
           "available": true,
           "selector": "st-timer-widget",
-          "import": "import { TimerWidgetComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { TimerWidgetComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-timer-widget [time]=\"'01:42:18'\" [active]=\"true\" (onToggle)=\"toggleTimer()\"></st-timer-widget>"
         },
         "react": {
           "available": true,
           "component": "TimerWidget",
-          "import": "import { TimerWidget } from '@synthex/refined-tech/react';",
+          "import": "import { TimerWidget } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<TimerWidget time=\"01:42:18\" active={true} onToggle={toggleTimer} />"
         },
         "html": {
@@ -713,13 +713,13 @@
         "angular": {
           "available": true,
           "selector": "st-toggle-switch",
-          "import": "import { ToggleSwitchComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { ToggleSwitchComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-toggle-switch label=\"Activo\" [(checked)]=\"isActive\"></st-toggle-switch>"
         },
         "react": {
           "available": true,
           "component": "ToggleSwitch",
-          "import": "import { ToggleSwitch } from '@synthex/refined-tech/react';",
+          "import": "import { ToggleSwitch } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<ToggleSwitch label=\"Activo\" checked={isActive} onChange={setIsActive} />"
         },
         "html": {
@@ -739,7 +739,7 @@
         "angular": {
           "available": true,
           "selector": "st-wavy-underline-heading",
-          "import": "import { WavyUnderlineHeadingComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { WavyUnderlineHeadingComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-wavy-underline-heading prefixText=\"Ingeniería con\" highlightText=\"total transparencia.\" strokeColor=\"#E0F9B5\"></st-wavy-underline-heading>"
         },
         "html": {
@@ -749,13 +749,13 @@
         "react": {
           "available": true,
           "component": "WavyUnderlineHeading",
-          "import": "import { WavyUnderlineHeading } from '@synthex/refined-tech/react';",
+          "import": "import { WavyUnderlineHeading } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<WavyUnderlineHeading prefixText=\"Ingeniería con\" highlightText=\"total transparencia.\" strokeColor=\"#E0F9B5\" />"
         },
         "astro": {
           "available": true,
           "component": "WavyUnderlineHeading",
-          "import": "import { WavyUnderlineHeading } from '@synthex/refined-tech/astro';",
+          "import": "import { WavyUnderlineHeading } from '@synthex-engineers/refined-tech/astro';",
           "snippet": "<WavyUnderlineHeading />"
         }
       },
@@ -771,13 +771,13 @@
         "angular": {
           "available": true,
           "selector": "st-workspace-switcher",
-          "import": "import { WorkspaceSwitcherComponent } from '@synthex/refined-tech/angular';",
+          "import": "import { WorkspaceSwitcherComponent } from '@synthex-engineers/refined-tech/angular';",
           "snippet": "<st-workspace-switcher [workspaces]=\"myWorkspaces\" (onSelect)=\"changeOrg($event)\"></st-workspace-switcher>"
         },
         "react": {
           "available": true,
           "component": "WorkspaceSwitcher",
-          "import": "import { WorkspaceSwitcher } from '@synthex/refined-tech/react';",
+          "import": "import { WorkspaceSwitcher } from '@synthex-engineers/refined-tech/react';",
           "snippet": "<WorkspaceSwitcher />"
         },
         "html": {

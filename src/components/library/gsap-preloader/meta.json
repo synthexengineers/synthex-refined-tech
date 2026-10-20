@@ -8,7 +8,7 @@
     "angular": {
       "available": true,
       "selector": "st-preloader",
-      "import": "import { PreloaderComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { PreloaderComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-preloader (onFinish)=\"handleLoaded()\"></st-preloader>"
     },
     "html": {
@@ -18,7 +18,7 @@
     "react": {
       "available": true,
       "component": "Preloader",
-      "import": "import { Preloader } from '@synthex/refined-tech/react';",
+      "import": "import { Preloader } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<Preloader />"
     }
   },

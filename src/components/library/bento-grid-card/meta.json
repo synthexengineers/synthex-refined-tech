@@ -12,13 +12,13 @@
     "angular": {
       "available": true,
       "selector": "st-bento-card",
-      "import": "import { BentoCardComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { BentoCardComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-bento-card title=\"Ciberseguridad\" description=\"Encadenamiento SHA-256 e inmutabilidad\"></st-bento-card>"
     },
     "react": {
       "available": true,
       "component": "BentoGridCard",
-      "import": "import { BentoGridCard } from '@synthex/refined-tech/react';",
+      "import": "import { BentoGridCard } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<BentoGridCard title=\"Ciberseguridad\" description=\"Encadenamiento SHA-256 e inmutabilidad\" />"
     }
   },

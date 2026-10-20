@@ -12,13 +12,13 @@
     "angular": {
       "available": true,
       "selector": "st-animated-dropdown",
-      "import": "import { AnimatedDropdownComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { AnimatedDropdownComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-animated-dropdown [items]=\"opciones\" [(value)]=\"seleccion\" placeholder=\"Elegir entorno...\" />"
     },
     "react": {
       "available": true,
       "component": "AnimatedDropdown",
-      "import": "import { AnimatedDropdown } from '@synthex/refined-tech/react';",
+      "import": "import { AnimatedDropdown } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<AnimatedDropdown items={opciones} value={seleccion} onChange={setSeleccion} placeholder=\"Elegir entorno...\" />"
     }
   },

@@ -12,13 +12,13 @@
     "angular": {
       "available": true,
       "selector": "st-input-text",
-      "import": "import { InputTextComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { InputTextComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-input-text placeholder=\"B12345678\" [(value)]=\"cif\"></st-input-text>"
     },
     "react": {
       "available": true,
       "component": "InputText",
-      "import": "import { InputText } from '@synthex/refined-tech/react';",
+      "import": "import { InputText } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<InputText placeholder=\"B12345678\" value={cif} onChange={e => setCif(e.target.value)} />"
     }
   },

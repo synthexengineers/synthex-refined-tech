@@ -12,13 +12,13 @@
     "angular": {
       "available": true,
       "selector": "st-icon-box",
-      "import": "import { ManifestoIconBoxComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { ManifestoIconBoxComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-icon-box [size]=\"40\"></st-icon-box>"
     },
     "react": {
       "available": true,
       "component": "ManifestoIconBox",
-      "import": "import { ManifestoIconBox } from '@synthex/refined-tech/react';",
+      "import": "import { ManifestoIconBox } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<ManifestoIconBox size={40} />"
     }
   },

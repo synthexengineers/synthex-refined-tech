@@ -8,13 +8,13 @@
     "angular": {
       "available": true,
       "selector": "st-workspace-switcher",
-      "import": "import { WorkspaceSwitcherComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { WorkspaceSwitcherComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-workspace-switcher [workspaces]=\"myWorkspaces\" (onSelect)=\"changeOrg($event)\"></st-workspace-switcher>"
     },
     "react": {
       "available": true,
       "component": "WorkspaceSwitcher",
-      "import": "import { WorkspaceSwitcher } from '@synthex/refined-tech/react';",
+      "import": "import { WorkspaceSwitcher } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<WorkspaceSwitcher />"
     },
     "html": {

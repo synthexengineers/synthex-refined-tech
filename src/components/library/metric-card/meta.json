@@ -12,13 +12,13 @@
     "angular": {
       "available": true,
       "selector": "st-metric-card",
-      "import": "import { MetricCardComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { MetricCardComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-metric-card label=\"Facturación 3T\" value=\"14.850 €\" trend=\"+12.4% vs anterior\"></st-metric-card>"
     },
     "react": {
       "available": true,
       "component": "MetricCard",
-      "import": "import { MetricCard } from '@synthex/refined-tech/react';",
+      "import": "import { MetricCard } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<MetricCard label=\"Facturación 3T\" value=\"14.850 €\" trend=\"+12.4% vs anterior\" />"
     }
   },

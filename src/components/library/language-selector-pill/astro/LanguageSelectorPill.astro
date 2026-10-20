@@ -3,15 +3,18 @@ interface Props {
   currentLang?: 'es' | 'en';
   targetHref?: string;
   className?: string;
+  ariaLabel?: string;
 }
 
 const {
   currentLang = "es",
   targetHref = currentLang === "es" ? "/en/" : "/es/",
   className = "",
+  ariaLabel,
 } = Astro.props;
 
 const targetLang = currentLang === "es" ? "en" : "es";
+const computedAriaLabel = ariaLabel || `${currentLang.toUpperCase()} / ${targetLang.toUpperCase()} - ${targetLang === "es" ? "Cambiar idioma a Español" : "Switch language to English"}`;
 ---
 
 <a
@@ -19,7 +22,7 @@ const targetLang = currentLang === "es" ? "en" : "es";
   id="lang-toggle-btn"
   data-target-lang={targetLang}
   class={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-code font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-brand-pistachio/50 transition-all cursor-pointer shadow-sm group active:scale-95 select-none shrink-0 ${className}`}
-  aria-label={`${currentLang.toUpperCase()} / ${targetLang.toUpperCase()} - Cambiar idioma a ${targetLang === "es" ? "Español" : "Inglés"}`}
+  aria-label={computedAriaLabel}
 >
   <span class="w-1.5 h-1.5 rounded-full bg-brand-pistachio shrink-0"></span>
   <span class="lang-current-label text-brand-pistachio font-bold">

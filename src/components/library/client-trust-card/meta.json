@@ -7,24 +7,24 @@
   "frameworks": {
     "html": {
       "available": true,
-      "snippet": "<a\n  href=\"https://sd-kpi.com/\"\n  target=\"_blank\"\n  rel=\"noopener noreferrer\"\n  class=\"group inline-flex items-center gap-4 sm:gap-5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-slateSurface/60 border border-slateBorder hover:border-pistachio/50 hover:bg-slateCard/80 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-sm cursor-pointer font-sans\"\n  aria-label=\"SD-M GmbH - Alemania\"\n>\n  <img\n    src=\"/brand/sd-m-logo-dark.png\"\n    alt=\"SD-M GmbH\"\n    class=\"h-7 sm:h-8 w-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity\"\n    width=\"120\"\n    height=\"44\"\n    loading=\"lazy\"\n  />\n  <div class=\"text-left border-l border-slateBorder/60 pl-4 sm:pl-5\">\n    <span class=\"block font-display font-bold text-base sm:text-lg text-white group-hover:text-pistachio transition-colors leading-tight\">\n      SD-M GmbH\n    </span>\n    <span class=\"block text-sm font-sans text-muted leading-tight mt-0.5\">\n      Alemania\n    </span>\n  </div>\n</a>"
+      "snippet": "<a\r\n  href=\"https://sd-kpi.com/\"\r\n  target=\"_blank\"\r\n  rel=\"noopener noreferrer\"\r\n  class=\"group inline-flex items-center gap-4 sm:gap-5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-slateSurface/60 border border-slateBorder hover:border-pistachio/50 hover:bg-slateCard/80 hover:scale-105 active:scale-95 transition-all duration-300 shadow-sm cursor-pointer font-sans\"\r\n  aria-label=\"SD-M GmbH - Alemania\"\r\n>\r\n  <img\r\n    src=\"/brand/sd-m-logo-dark.png\"\r\n    alt=\"SD-M GmbH\"\r\n    class=\"h-7 sm:h-8 w-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity\"\r\n    width=\"120\"\r\n    height=\"44\"\r\n    loading=\"lazy\"\r\n  />\r\n  <div class=\"text-left border-l border-slateBorder/60 pl-4 sm:pl-5\">\r\n    <span class=\"block font-display font-bold text-base sm:text-lg text-white group-hover:text-pistachio transition-colors leading-tight\">\r\n      SD-M GmbH\r\n    </span>\r\n    <span class=\"block text-sm font-sans text-muted leading-tight mt-0.5\">\r\n      Alemania\r\n    </span>\r\n  </div>\r\n</a>"
     },
     "angular": {
       "available": true,
       "selector": "st-client-trust-card",
-      "import": "import { ClientTrustCardComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { ClientTrustCardComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-client-trust-card clientName=\"SD-M GmbH\" location=\"Alemania\" href=\"https://sd-kpi.com/\" logoSrc=\"/brand/sd-m-logo-dark.png\"></st-client-trust-card>"
     },
     "react": {
       "available": true,
       "component": "ClientTrustCard",
-      "import": "import { ClientTrustCard } from '@synthex/refined-tech/react';",
+      "import": "import { ClientTrustCard } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<ClientTrustCard clientName=\"SD-M GmbH\" location=\"Alemania\" href=\"https://sd-kpi.com/\" logoSrc=\"/brand/sd-m-logo-dark.png\" />"
     },
     "astro": {
       "available": true,
       "component": "ClientTrustCard",
-      "import": "import { ClientTrustCard } from '@synthex/refined-tech/astro';",
+      "import": "import { ClientTrustCard } from '@synthex-engineers/refined-tech/astro';",
       "snippet": "<ClientTrustCard />"
     }
   },

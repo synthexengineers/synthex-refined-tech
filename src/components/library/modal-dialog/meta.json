@@ -12,13 +12,13 @@
     "angular": {
       "available": true,
       "selector": "st-modal-dialog",
-      "import": "import { ModalDialogComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { ModalDialogComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-modal-dialog [visible]=\"abierto\" [title]=\"'Título'\" (closed)=\"abierto = false\">\n  <p>Contenido</p>\n</st-modal-dialog>"
     },
     "react": {
       "available": true,
       "component": "ModalDialog",
-      "import": "import { ModalDialog } from '@synthex/refined-tech/react';",
+      "import": "import { ModalDialog } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<ModalDialog isOpen={abierto} onClose={() => setAbierto(false)} title=\"Título\">\n  <p>Contenido</p>\n</ModalDialog>"
     }
   },

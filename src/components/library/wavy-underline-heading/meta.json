@@ -8,7 +8,7 @@
     "angular": {
       "available": true,
       "selector": "st-wavy-underline-heading",
-      "import": "import { WavyUnderlineHeadingComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { WavyUnderlineHeadingComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-wavy-underline-heading prefixText=\"Ingeniería con\" highlightText=\"total transparencia.\" strokeColor=\"#E0F9B5\"></st-wavy-underline-heading>"
     },
     "html": {
@@ -18,13 +18,13 @@
     "react": {
       "available": true,
       "component": "WavyUnderlineHeading",
-      "import": "import { WavyUnderlineHeading } from '@synthex/refined-tech/react';",
+      "import": "import { WavyUnderlineHeading } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<WavyUnderlineHeading prefixText=\"Ingeniería con\" highlightText=\"total transparencia.\" strokeColor=\"#E0F9B5\" />"
     },
     "astro": {
       "available": true,
       "component": "WavyUnderlineHeading",
-      "import": "import { WavyUnderlineHeading } from '@synthex/refined-tech/astro';",
+      "import": "import { WavyUnderlineHeading } from '@synthex-engineers/refined-tech/astro';",
       "snippet": "<WavyUnderlineHeading />"
     }
   },

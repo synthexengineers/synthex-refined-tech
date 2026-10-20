@@ -8,13 +8,13 @@
     "angular": {
       "available": true,
       "selector": "st-magic-link-card",
-      "import": "import { MagicLinkCardComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { MagicLinkCardComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-magic-link-card [email]=\"'cliente@empresa.com'\" (onResend)=\"handleResend()\"></st-magic-link-card>"
     },
     "react": {
       "available": true,
       "component": "MagicLinkCard",
-      "import": "import { MagicLinkCard } from '@synthex/refined-tech/react';",
+      "import": "import { MagicLinkCard } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<MagicLinkCard />"
     },
     "html": {

@@ -1,8 +1,8 @@
 /**
  * Synthex Refined Tech — Preset oficial de Tailwind CSS
  * Uso:
- * - ESM / Astro: import refinedTechPreset from '@synthex/refined-tech/tailwind-preset'
- * - CJS: const refinedTechPreset = require('@synthex/refined-tech/tailwind-preset')
+ * - ESM / Astro: import refinedTechPreset from '@synthex-engineers/refined-tech/tailwind-preset'
+ * - CJS: const refinedTechPreset = require('@synthex-engineers/refined-tech/tailwind-preset')
  */
 
 export const preset = {

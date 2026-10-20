@@ -12,13 +12,13 @@
     "angular": {
       "available": true,
       "selector": "st-language-selector-dropdown",
-      "import": "import { LanguageSelectorDropdownComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { LanguageSelectorDropdownComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-language-selector-dropdown [currentLang]=\"lang\" (langChange)=\"onLangChange($event)\"></st-language-selector-dropdown>"
     },
     "react": {
       "available": true,
       "component": "LanguageSelectorDropdown",
-      "import": "import { LanguageSelectorDropdown } from '@synthex/refined-tech/react';",
+      "import": "import { LanguageSelectorDropdown } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<LanguageSelectorDropdown currentLang=\"es\" onLangChange={(lang) => setLang(lang)} />"
     }
   },

@@ -8,7 +8,7 @@
     "angular": {
       "available": true,
       "selector": "st-footer-bounce",
-      "import": "import { FooterBounceComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { FooterBounceComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-footer-bounce [color]=\"'#E0F9B5'\"></st-footer-bounce>"
     },
     "html": {
@@ -18,7 +18,7 @@
     "react": {
       "available": true,
       "component": "FooterBounce",
-      "import": "import { FooterBounce } from '@synthex/refined-tech/react';",
+      "import": "import { FooterBounce } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<FooterBounce />"
     }
   },

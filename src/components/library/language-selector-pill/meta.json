@@ -12,19 +12,19 @@
     "angular": {
       "available": true,
       "selector": "st-language-selector-pill",
-      "import": "import { LanguageSelectorPillComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { LanguageSelectorPillComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-language-selector-pill [currentLang]=\"lang\" (langChange)=\"onLangChange($event)\"></st-language-selector-pill>"
     },
     "react": {
       "available": true,
       "component": "LanguageSelectorPill",
-      "import": "import { LanguageSelectorPill } from '@synthex/refined-tech/react';",
+      "import": "import { LanguageSelectorPill } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<LanguageSelectorPill currentLang=\"es\" onLangChange={(lang) => setLang(lang)} />"
     },
     "astro": {
       "available": true,
       "component": "LanguageSelectorPill",
-      "import": "import { LanguageSelectorPill } from '@synthex/refined-tech/astro';",
+      "import": "import { LanguageSelectorPill } from '@synthex-engineers/refined-tech/astro';",
       "snippet": "<LanguageSelectorPill />"
     }
   },

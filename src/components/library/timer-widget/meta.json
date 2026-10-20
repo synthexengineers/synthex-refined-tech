@@ -12,13 +12,13 @@
     "angular": {
       "available": true,
       "selector": "st-timer-widget",
-      "import": "import { TimerWidgetComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { TimerWidgetComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-timer-widget [time]=\"'01:42:18'\" [active]=\"true\" (onToggle)=\"toggleTimer()\"></st-timer-widget>"
     },
     "react": {
       "available": true,
       "component": "TimerWidget",
-      "import": "import { TimerWidget } from '@synthex/refined-tech/react';",
+      "import": "import { TimerWidget } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<TimerWidget time=\"01:42:18\" active={true} onToggle={toggleTimer} />"
     }
   },

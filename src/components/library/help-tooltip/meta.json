@@ -12,19 +12,19 @@
     "angular": {
       "available": true,
       "selector": "st-help-tooltip",
-      "import": "import { HelpTooltipComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { HelpTooltipComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-help-tooltip text=\"Firmas criptográficas SHA-256 encadenadas\" title=\"Información\" />"
     },
     "react": {
       "available": true,
       "component": "HelpTooltip",
-      "import": "import { HelpTooltip } from '@synthex/refined-tech/react';",
+      "import": "import { HelpTooltip } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<HelpTooltip text=\"Firmas criptográficas SHA-256 encadenadas\" title=\"Información\" />"
     },
     "astro": {
       "available": true,
       "component": "HelpTooltip",
-      "import": "import { HelpTooltip } from '@synthex/refined-tech/astro';",
+      "import": "import { HelpTooltip } from '@synthex-engineers/refined-tech/astro';",
       "snippet": "<HelpTooltip />"
     }
   },

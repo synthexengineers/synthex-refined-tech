@@ -12,19 +12,19 @@
     "angular": {
       "available": true,
       "selector": "st-process-step-card",
-      "import": "import { ProcessStepCardComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { ProcessStepCardComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-process-step-card stepNumber=\"01\" title=\"Diagnóstico y alcance cerrado\" description=\"Evaluamos requerimientos y formulamos propuesta técnica con presupuesto cerrado.\" badge=\"Presupuesto cerrado\"></st-process-step-card>"
     },
     "react": {
       "available": true,
       "component": "ProcessStepCard",
-      "import": "import { ProcessStepCard } from '@synthex/refined-tech/react';",
+      "import": "import { ProcessStepCard } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<ProcessStepCard stepNumber=\"01\" title=\"Diagnóstico y alcance cerrado\" description=\"Evaluamos requerimientos y formulamos propuesta técnica con presupuesto cerrado.\" badge=\"Presupuesto cerrado\" />"
     },
     "astro": {
       "available": true,
       "component": "ProcessStepCard",
-      "import": "import { ProcessStepCard } from '@synthex/refined-tech/astro';",
+      "import": "import { ProcessStepCard } from '@synthex-engineers/refined-tech/astro';",
       "snippet": "<ProcessStepCard />"
     }
   },

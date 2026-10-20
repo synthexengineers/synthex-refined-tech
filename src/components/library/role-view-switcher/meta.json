@@ -12,13 +12,13 @@
     "angular": {
       "available": true,
       "selector": "st-role-view-switcher",
-      "import": "import { RoleViewSwitcherComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { RoleViewSwitcherComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-role-view-switcher [activePerspective]=\"perspective()\" (onPerspectiveChange)=\"changePerspective($event)\"></st-role-view-switcher>"
     },
     "react": {
       "available": true,
       "component": "RoleViewSwitcher",
-      "import": "import { RoleViewSwitcher } from '@synthex/refined-tech/react';",
+      "import": "import { RoleViewSwitcher } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<RoleViewSwitcher activePerspective={perspective} onPerspectiveChange={changePerspective} />"
     }
   },

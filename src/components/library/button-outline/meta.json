@@ -8,13 +8,13 @@
     "angular": {
       "available": true,
       "selector": "st-button-outline",
-      "import": "import { ButtonOutlineComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { ButtonOutlineComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-button-outline (onClick)=\"handleExport()\">Exportar Ledger</st-button-outline>"
     },
     "react": {
       "available": true,
       "component": "ButtonOutline",
-      "import": "import { ButtonOutline } from '@synthex/refined-tech/react';",
+      "import": "import { ButtonOutline } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<ButtonOutline />"
     },
     "html": {
@@ -24,7 +24,7 @@
     "astro": {
       "available": true,
       "component": "ButtonOutline",
-      "import": "import { ButtonOutline } from '@synthex/refined-tech/astro';",
+      "import": "import { ButtonOutline } from '@synthex-engineers/refined-tech/astro';",
       "snippet": "<ButtonOutline />"
     }
   },

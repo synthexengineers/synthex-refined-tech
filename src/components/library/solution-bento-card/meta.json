@@ -12,19 +12,19 @@
     "angular": {
       "available": true,
       "selector": "st-solution-bento-card",
-      "import": "import { SolutionBentoCardComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { SolutionBentoCardComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-solution-bento-card title=\"Ingeniería y Desarrollo de Software\" description=\"Arquitecturas escalables de alta disponibilidad.\" badge=\"Core Software\" [bulletPoints]=\"puntos\" ctaText=\"Ver Servicios\" ctaHref=\"/servicios/\"></st-solution-bento-card>"
     },
     "react": {
       "available": true,
       "component": "SolutionBentoCard",
-      "import": "import { SolutionBentoCard } from '@synthex/refined-tech/react';",
+      "import": "import { SolutionBentoCard } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<SolutionBentoCard title=\"Ingeniería y Desarrollo de Software\" description=\"Arquitecturas escalables de alta disponibilidad.\" badge=\"Core Software\" bulletPoints={puntos} ctaText=\"Ver Servicios\" ctaHref=\"/servicios/\" />"
     },
     "astro": {
       "available": true,
       "component": "SolutionBentoCard",
-      "import": "import { SolutionBentoCard } from '@synthex/refined-tech/astro';",
+      "import": "import { SolutionBentoCard } from '@synthex-engineers/refined-tech/astro';",
       "snippet": "<SolutionBentoCard />"
     }
   },

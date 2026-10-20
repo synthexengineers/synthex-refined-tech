@@ -12,13 +12,13 @@
     "angular": {
       "available": true,
       "selector": "st-badge-status",
-      "import": "import { BadgeStatusComponent } from '@synthex/refined-tech/angular';",
+      "import": "import { BadgeStatusComponent } from '@synthex-engineers/refined-tech/angular';",
       "snippet": "<st-badge-status label=\"Ledger Sellado\" status=\"success\"></st-badge-status>"
     },
     "react": {
       "available": true,
       "component": "BadgeStatus",
-      "import": "import { BadgeStatus } from '@synthex/refined-tech/react';",
+      "import": "import { BadgeStatus } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<BadgeStatus label=\"Ledger Sellado\" status=\"success\" />"
     }
   },
