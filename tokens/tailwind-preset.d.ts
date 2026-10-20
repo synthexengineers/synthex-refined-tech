@@ -42,5 +42,5 @@ export interface RefinedTechTailwindPreset extends Partial<Config> {
 }
 
 declare const preset: RefinedTechTailwindPreset;
+export { preset };
 export default preset;
-export = preset;
