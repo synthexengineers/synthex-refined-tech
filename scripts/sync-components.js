@@ -74,7 +74,7 @@ export function syncComponents() {
         if (!meta.frameworks.angular) meta.frameworks.angular = {};
         meta.frameworks.angular.available = true;
         meta.frameworks.angular.selector = selector;
-        meta.frameworks.angular.import = `import { ${className} } from '@synthex/refined-tech/angular';`;
+        meta.frameworks.angular.import = `import { ${className} } from '@synthex-engineers/refined-tech/angular';`;
         if (!meta.frameworks.angular.snippet) {
           meta.frameworks.angular.snippet = `<${selector}></${selector}>`;
         }
@@ -100,7 +100,7 @@ export function syncComponents() {
         if (!meta.frameworks.react) meta.frameworks.react = {};
         meta.frameworks.react.available = true;
         meta.frameworks.react.component = compName;
-        meta.frameworks.react.import = `import { ${compName} } from '@synthex/refined-tech/react';`;
+        meta.frameworks.react.import = `import { ${compName} } from '@synthex-engineers/refined-tech/react';`;
         if (!meta.frameworks.react.snippet) {
           meta.frameworks.react.snippet = `<${compName} />`;
         }
@@ -124,7 +124,7 @@ export function syncComponents() {
         if (!meta.frameworks.astro) meta.frameworks.astro = {};
         meta.frameworks.astro.available = true;
         meta.frameworks.astro.component = compName;
-        meta.frameworks.astro.import = `import { ${compName} } from '@synthex/refined-tech/astro';`;
+        meta.frameworks.astro.import = `import { ${compName} } from '@synthex-engineers/refined-tech/astro';`;
         if (!meta.frameworks.astro.snippet) {
           meta.frameworks.astro.snippet = `<${compName} />`;
         }
