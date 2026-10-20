@@ -84,20 +84,20 @@ brand/synthex-refined-tech/
    - Todo componente del catálogo debe ser plenamente funcional e interactivo (el selector de workspace debe desplegar el menú y conmutar de empresa, el cronómetro debe correr/pausar, los toggles alternar estado, los badges ciclar condiciones y los botones magnéticos reaccionar al cursor). Queda prohibido renderizar componentes estáticos o maquetas inertes.
 9. **Desarrollo Guiado por Pruebas (TDD Estricto para Todo):**
    - Toda interacción, cambio de estado, exportación o corrección se rige bajo el ciclo Red -> Green -> Refactor con pruebas automatizadas en `tests/` ejecutadas mediante Vitest (`npm test`), asegurando que la suite completa permanezca en verde antes de dar por concluida la tarea.
-10. **Exportación Modular Oficial del Paquete `@synthex/refined-tech`:**
-    - El paquete expone sub-rutas oficiales en `package.json`:
-      - `@synthex/refined-tech`: Punto de entrada raíz (`tokens`, `registry`, `AngularComponents`, `ReactComponents`).
-      - `@synthex/refined-tech/angular`: Componentes standalone de Angular 19+.
-      - `@synthex/refined-tech/react`: Componentes tipados de React 19+.
-      - `@synthex/refined-tech/tokens`: Constantes TypeScript (`colors`, `fonts`, `radii`, `shadows`, `borders`).
-      - `@synthex/refined-tech/css`: Archivo CSS con variables de diseño (:root).
-      - `@synthex/refined-tech/tailwind-preset`: Preset compartido de Tailwind CSS.
-      - `@synthex/refined-tech/registry`: Metadatos del registro JSON.
-11. **Sincronización Automática en Tiempo Real y Actualización Viva:**
-    - El script `scripts/sync-components.js` escanea `src/components/library/` y regenera de forma atómica los barriles `angular/index.ts`, `react/index.ts` y el registro `components.json`.
-    - Se invoca automáticamente en `predev`, `prebuild` y `pretest`.
-    - En desarrollo (`npm run dev`), el vigilante nativo detecta adiciones o modificaciones de componentes y resincroniza en caliente.
-    - Gracias al enlace simbólico del monorepo (`node_modules/@synthex/refined-tech`), los proyectos consumidores (`brand/landing`, `synthex-gym-erp/web`, `synthex-ledger/web`) reciben actualizaciones inmediatas sin pasos intermedios de compilación ni publicación.
+10. **Exportación Modular Oficial del Paquete `@synthex-engineers/refined-tech`:**
+    - El paquete expone sub-rutas oficiales en `package.json` desde su compilación limpia en `dist/`:
+      - `@synthex-engineers/refined-tech`: Punto de entrada raíz (`tokens`, `registry`, `AngularComponents`, `ReactComponents`).
+      - `@synthex-engineers/refined-tech/angular`: Componentes standalone de Angular 19+ compilados con tipos `.d.ts`.
+      - `@synthex-engineers/refined-tech/react`: Componentes tipados de React 19+ compilados con tipos `.d.ts`.
+      - `@synthex-engineers/refined-tech/astro`: Componentes nativos de Astro empaquetados en `dist/astro/` con tipados.
+      - `@synthex-engineers/refined-tech/tokens`: Constantes TypeScript (`colors`, `fonts`, `radii`, `shadows`, `borders`).
+      - `@synthex-engineers/refined-tech/css`: Archivo CSS con variables de diseño (:root).
+      - `@synthex-engineers/refined-tech/tailwind-preset`: Preset compartido de Tailwind CSS.
+      - `@synthex-engineers/refined-tech/registry`: Metadatos del registro JSON.
+11. **Pipeline de Empaquetado (`dist/`) y Despliegue de Catálogo en Netlify (`dist-catalog/`):**
+    - **Librería (`dist/`):** `npm run build:lib` compila vía `tsup` y `scripts/build-package.js` generando los artefactos puros de distribución listos para `npm publish --access public` (o automatizado vía `.github/workflows/publish.yml`).
+    - **Catálogo Web (`dist-catalog/`):** Desplegado en **`synthex-refined-tech.netlify.app`** mediante `netlify.toml` (`publish = "dist-catalog"`, `command = "npm run build"`), con `outDir: './dist-catalog'` en `astro.config.mjs` para evitar cualquier colisión con la librería.
+    - **Desarrollo Local vs Producción:** En desarrollo local los proyectos consumidores pueden enlazar la librería con `npm link` o enlace simbólico, mientras que en CI/CD y Netlify consumen la versión publicada en el registro de NPM (`@synthex-engineers/refined-tech: ^1.0.0`).
 12. **Alineación Obligatoria con Estándares de UI de la Marca (Vault) y Cero Clases Arbitrarias:**
     - Todo componente, plantilla, snippet y tarjeta del catálogo debe satisfacer con exactitud matemática los tokens canónicos definidos en [`vault/Arquitecturas/Synthex - Sistema de Diseño y Guía de Estilo Visual.md`](file:///a:/Daniel/Documents/Proyectos/synthex/vault/Arquitecturas/Synthex%20-%20Sistema%20de%20Dise%C3%B1o%20y%20Gu%C3%ADa%20de%20Estilo%20Visual.md).
     - Queda terminantemente prohibido utilizar clases arbitrarias de tipografía (`text-[10px]`, `text-[11px]`, etc.) o valores hexadecimales aislados (`text-[#...]`, `bg-[#...]`, `border-[#...]`). Todo elemento debe expresarse mediante los tokens oficiales de Synthex Refined Tech (`bg-charcoal`, `bg-charcoal-card`, `bg-charcoal-surface`, `bg-slateSurface`, `border-slateBorder`, `bg-pistachio`, `text-muted`, `text-snow`, etc.).
@@ -128,6 +128,13 @@ brand/synthex-refined-tech/
     5. `solution-bento-card` (`SRT-CRD-07`): Tarjeta Bento para pilares técnicos con contenedor de icono 48x48, lista de viñetas y botón CTA con chevron interactivo.
   - **Auto-Sincronización:** Regenerados los barriles `@synthex/refined-tech/angular` y `@synthex/refined-tech/react` alcanzando 27 componentes sincronizados de forma atómica en `registry/components.json`.
   - **Windows Dynamic Import Timeout:** En suites Vitest bajo Windows (`tests/library-exports.test.ts`), la importación dinámica masiva de los 27 componentes de Angular puede superar el timeout por defecto de 5.000 ms; configurado explícitamente a 20.000 ms garantizando ejecución determinista sin falsos positivos.
+
+- **2026-10-20 (Empaquetado Profesional @synthex-engineers/refined-tech, Despliegue Netlify y Tolerancia Cero a Clases Arbitrarias):**
+  - **Renombrado y Versionado Oficial:** Configurado el paquete como `@synthex-engineers/refined-tech` v1.0.0 bajo la organización de npm `@synthex-engineers` (cuenta `@mininh`).
+  - **Pipeline de Distribución con `tsup`:** Creado `scripts/build-package.js` con compilación ESM, CJS y declaraciones `.d.ts` para TypeScript, React y Angular, junto con empaquetado nativo de componentes Astro en `dist/astro/`.
+  - **Despliegue del Catálogo en Netlify (`synthex-refined-tech.netlify.app`):** Añadido `netlify.toml` con `publish = "dist-catalog"` y `command = "npm run build"`, reconfigurando `astro.config.mjs` con `outDir: './dist-catalog'` para desacoplar completamente la web del catálogo de los artefactos de la librería en `dist/`.
+  - **Saneamiento de Clases Arbitrarias:** Eliminadas clases `scale-[1.02]`, `active:scale-[0.98]` en `client-trust-card` y `bg-[#141414]` en `help-tooltip`, sustituyéndolas por tokens canónicos y transiciones conformes a la directiva *Zero Arbitrary Values*.
+  - **Automatización CI/CD:** Añadido workflow `.github/workflows/publish.yml` para publicación desatendida en NPM ante nuevos tags y releases.
 
 
 
