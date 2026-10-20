@@ -1,4 +1,8 @@
-import '@angular/compiler';
+try {
+  await import('@angular/compiler');
+} catch {
+  // Graceful fallback si el compilador JIT no está disponible
+}
 import { describe, it, expect } from 'vitest';
 import componentsRegistry from '../registry/components.json';
 

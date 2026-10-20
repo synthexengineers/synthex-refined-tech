@@ -129,7 +129,11 @@ brand/synthex-refined-tech/
   - **Auto-Sincronización:** Regenerados los barriles `@synthex/refined-tech/angular` y `@synthex/refined-tech/react` alcanzando 27 componentes sincronizados de forma atómica en `registry/components.json`.
   - **Windows Dynamic Import Timeout:** En suites Vitest bajo Windows (`tests/library-exports.test.ts`), la importación dinámica masiva de los 27 componentes de Angular puede superar el timeout por defecto de 5.000 ms; configurado explícitamente a 20.000 ms garantizando ejecución determinista sin falsos positivos.
 
-- **2026-10-20 (Empaquetado Profesional @synthex-engineers/refined-tech, Despliegue Netlify y Tolerancia Cero a Clases Arbitrarias):**
+- **2026-10-20 (Versión 1.0.1: Resolución de Dependencias JIT de Angular en CI de GitHub Actions):**
+  - **Inclusión Obligatoria de `@angular/compiler` y `@angular/core` en `devDependencies`:** En entornos aislados de CI/CD (GitHub Actions / runner de publicación), `npm ci` o `npm install` no disponen de las dependencias hoisted del monorepo raíz. Dado que `tests/library-exports.test.ts` valida en tiempo de ejecución los decoradores `@Component` mediante JIT de Angular, se añadieron `@angular/compiler` y `@angular/core` (`^22.2.3`) a `devDependencies` en `package.json` y se actualizó `package-lock.json`.
+  - **Carga Defensiva en Pruebas Unitarias:** En `tests/library-exports.test.ts`, la importación de `@angular/compiler` se encapsuló en un bloque `try/catch` defensivo con `await import` dinámico para garantizar resiliencia ante cualquier entorno de pruebas.
+  - **Bump a v1.0.1:** Actualizada la versión del paquete a `1.0.1` y regenerados todos los artefactos de distribución en `dist/` para publicación oficial.
+
   - **Renombrado y Versionado Oficial:** Configurado el paquete como `@synthex-engineers/refined-tech` v1.0.0 bajo la organización de npm `@synthex-engineers` (cuenta `@mininh`).
   - **Pipeline de Distribución con `tsup`:** Creado `scripts/build-package.js` con compilación ESM, CJS y declaraciones `.d.ts` para TypeScript, React y Angular, junto con empaquetado nativo de componentes Astro en `dist/astro/`.
   - **Despliegue del Catálogo en Netlify (`synthex-refined-tech.netlify.app`):** Añadido `netlify.toml` con `publish = "dist-catalog"` y `command = "npm run build"`, reconfigurando `astro.config.mjs` con `outDir: './dist-catalog'` para desacoplar completamente la web del catálogo de los artefactos de la librería en `dist/`.
