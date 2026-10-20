@@ -4,6 +4,7 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
+  outDir: './dist-catalog',
   integrations: [
     tailwind({
       applyBaseStyles: false,
