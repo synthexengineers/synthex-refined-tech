@@ -30,7 +30,20 @@ if (fs.existsSync(distDir)) {
 fs.mkdirSync(distDir, { recursive: true });
 
 console.log('[SRT Build] 3. Compilando TypeScript, React y Angular con tsup...');
-execSync('npx tsup', { cwd: rootDir, stdio: 'inherit' });
+const localNodeModules = path.join(rootDir, 'node_modules');
+const existingNodePath = process.env.NODE_PATH || '';
+const combinedNodePath = existingNodePath
+  ? `${localNodeModules}${path.delimiter}${existingNodePath}`
+  : localNodeModules;
+
+execSync('npx tsup', {
+  cwd: rootDir,
+  stdio: 'inherit',
+  env: {
+    ...process.env,
+    NODE_PATH: combinedNodePath,
+  },
+});
 
 console.log('[SRT Build] 4. Empaquetando componentes Astro...');
 const distAstroDir = path.join(distDir, 'astro');

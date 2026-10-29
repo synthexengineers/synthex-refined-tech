@@ -255,14 +255,23 @@ const containerHeight = typeof height === 'number' ? `${height}px` : height;
     initFooterBounce();
   }
 
+  let lastBodyHeight = 0;
   if (typeof window !== "undefined" && "ResizeObserver" in window) {
-    const bodyResizeObserver = new ResizeObserver(() => {
-      scheduleRefresh();
+    const bodyResizeObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const height = entry.contentRect.height;
+        if (Math.abs(height - lastBodyHeight) > 15) {
+          lastBodyHeight = height;
+          scheduleRefresh();
+        }
+      }
     });
     if (document.body) {
+      lastBodyHeight = document.body.offsetHeight;
       bodyResizeObserver.observe(document.body);
     } else {
       document.addEventListener("DOMContentLoaded", () => {
+        lastBodyHeight = document.body ? document.body.offsetHeight : 0;
         bodyResizeObserver.observe(document.body);
       });
     }
@@ -285,9 +294,16 @@ const containerHeight = typeof height === 'number' ? `${height}px` : height;
     true,
   );
 
+  let isPreloadedSession = false;
+  try {
+    isPreloadedSession = Boolean(sessionStorage.getItem("synthex_preloaded_session"));
+  } catch {
+    isPreloadedSession = Boolean((window as any).__synthex_synthex_preloaded_session);
+  }
+
   if (
     (window as any).__synthexPageReady ||
-    sessionStorage.getItem("synthex_preloaded_session")
+    isPreloadedSession
   ) {
     startFooterBounce();
   } else {

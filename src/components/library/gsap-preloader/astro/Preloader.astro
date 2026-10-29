@@ -165,7 +165,25 @@
 
   const curtain = document.getElementById('preloader-curtain');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const alreadySeen = sessionStorage.getItem('synthex_preloaded_session');
+  
+  function getSafeSessionStorage(key: string): string | null {
+    try {
+      return sessionStorage.getItem(key);
+    } catch {
+      return (window as any)[`__synthex_${key}`] || null;
+    }
+  }
+
+  function setSafeSessionStorage(key: string, value: string): void {
+    try {
+      sessionStorage.setItem(key, value);
+    } catch {
+      // Blindaje contra QuotaExceededError en Safari iOS Navegación Privada
+      (window as any)[`__synthex_${key}`] = value;
+    }
+  }
+
+  const alreadySeen = getSafeSessionStorage('synthex_preloaded_session');
 
   function notifyPageReady() {
     (window as any).__synthexPageReady = true;
@@ -206,7 +224,7 @@
             },
             onComplete: () => {
               curtain.style.display = 'none';
-              sessionStorage.setItem('synthex_preloaded_session', 'true');
+              setSafeSessionStorage('synthex_preloaded_session', 'true');
               document.documentElement.classList.add('synthex-preloaded');
             },
           });
