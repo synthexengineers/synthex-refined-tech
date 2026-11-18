@@ -185,7 +185,10 @@
 
   const alreadySeen = getSafeSessionStorage('synthex_preloaded_session');
 
+  let pageReadyNotified = false;
   function notifyPageReady() {
+    if (pageReadyNotified) return;
+    pageReadyNotified = true;
     (window as any).__synthexPageReady = true;
     window.dispatchEvent(new CustomEvent('synthex:page-ready'));
   }
@@ -214,15 +217,15 @@
 
       const tl = gsap.timeline({
         onComplete: () => {
-          // Desplegar suavemente el telón hacia arriba
+          // Desplegar suavemente el telón hacia arriba evitando competir con page-ready en t=0 en iPhone
+          const readyDelayedCall = gsap.delayedCall(0.35, notifyPageReady);
           gsap.to(curtain, {
             yPercent: -100,
-            duration: 0.7,
-            ease: 'power4.inOut',
-            onStart: () => {
-              notifyPageReady();
-            },
+            duration: 0.65,
+            ease: 'power3.inOut',
             onComplete: () => {
+              readyDelayedCall.kill();
+              notifyPageReady();
               curtain.style.display = 'none';
               setSafeSessionStorage('synthex_preloaded_session', 'true');
               document.documentElement.classList.add('synthex-preloaded');

@@ -3,7 +3,7 @@
   "title": "SynthexComponentRegistry",
   "description": "Catálogo canónico de componentes Synthex Refined Tech con identificadores cruzados por framework y estado de disponibilidad",
   "version": "1.2.0",
-  "updated_at": "2026-10-29",
+  "updated_at": "2026-11-18",
   "components": [
     {
       "id": "SRT-DRP-02",
@@ -232,7 +232,7 @@
         },
         "html": {
           "available": true,
-          "snippet": "<button class=\"flex items-center justify-between gap-3 bg-slateSurface text-muted border border-slateBorder px-3 py-1.5 rounded-md text-xs hover:border-pistachio/40 transition-colors w-48 cursor-pointer\">\n  <span class=\"flex items-center gap-1.5\">\n    <svg class=\"w-3.5 h-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z\"/></svg>\n    <span>Buscar o ejecutar...</span>\n  </span>\n  <kbd class=\"bg-charcoal border border-slateBorder text-xs px-1.5 py-0.5 rounded text-white font-mono\">Ctrl K</kbd>\n</button>"
+          "snippet": "<button class=\"flex items-center justify-between gap-3 h-8 bg-slateSurface text-muted border border-slateBorder px-3 rounded-md text-xs leading-none hover:border-pistachio/40 transition-colors w-48 cursor-pointer box-border\">\n  <span class=\"flex items-center gap-1.5\">\n    <svg class=\"w-3.5 h-3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" viewBox=\"0 0 24 24\"><path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z\"/></svg>\n    <span>Buscar o ejecutar...</span>\n  </span>\n  <kbd class=\"inline-flex items-center justify-center h-5 px-1.5 rounded leading-none bg-charcoal border border-slateBorder text-xs text-white font-mono\">Ctrl K</kbd>\n</button>"
         }
       },
       "ai_prompt_tag": "[SynthexComponent: command-k-trigger | Angular: <st-command-k-trigger> | React: <CommandKTrigger> | Style: Slate Container #1E1E1E / Muted Text / Keyboard Badge]"
@@ -446,7 +446,7 @@
       "frameworks": {
         "html": {
           "available": true,
-          "snippet": "<button\n  type=\"button\"\n  class=\"inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-code font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-all cursor-pointer shadow-sm group active:scale-95 select-none\"\n  aria-label=\"Cambiar idioma / Switch language\"\n>\n  <span class=\"w-1.5 h-1.5 rounded-full bg-pistachio shrink-0\"></span>\n  <span class=\"text-pistachio font-bold\">ES</span>\n  <span class=\"text-white/30 font-light\">/</span>\n  <span class=\"text-white/40 group-hover:text-white transition-colors\">EN</span>\n</button>"
+          "snippet": "<button\n  type=\"button\"\n  class=\"inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg text-xs font-code font-medium leading-none text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-all cursor-pointer shadow-sm group active:scale-95 select-none box-border\"\n  aria-label=\"Cambiar idioma / Switch language\"\n>\n  <span class=\"w-1.5 h-1.5 rounded-full bg-pistachio shrink-0\"></span>\n  <span class=\"text-pistachio font-bold\">ES</span>\n  <span class=\"text-white/30 font-light\">/</span>\n  <span class=\"text-white/40 group-hover:text-white transition-colors\">EN</span>\n</button>"
         },
         "angular": {
           "available": true,

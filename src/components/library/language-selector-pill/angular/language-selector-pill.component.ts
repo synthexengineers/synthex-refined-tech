@@ -8,7 +8,7 @@ import { Component, ChangeDetectionStrategy, input, output } from '@angular/core
     <button
       type="button"
       (click)="toggleLang()"
-      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-code font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-all cursor-pointer shadow-sm group active:scale-95 select-none"
+      class="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg text-xs font-code font-medium leading-none text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-all cursor-pointer shadow-sm group active:scale-95 select-none box-border"
       [attr.aria-label]="ariaLabel()"
     >
       <span class="w-1.5 h-1.5 rounded-full bg-pistachio shrink-0"></span>

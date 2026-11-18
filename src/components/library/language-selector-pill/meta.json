@@ -7,7 +7,7 @@
   "frameworks": {
     "html": {
       "available": true,
-      "snippet": "<button\n  type=\"button\"\n  class=\"inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-code font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-all cursor-pointer shadow-sm group active:scale-95 select-none\"\n  aria-label=\"Cambiar idioma / Switch language\"\n>\n  <span class=\"w-1.5 h-1.5 rounded-full bg-pistachio shrink-0\"></span>\n  <span class=\"text-pistachio font-bold\">ES</span>\n  <span class=\"text-white/30 font-light\">/</span>\n  <span class=\"text-white/40 group-hover:text-white transition-colors\">EN</span>\n</button>"
+      "snippet": "<button\n  type=\"button\"\n  class=\"inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg text-xs font-code font-medium leading-none text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-all cursor-pointer shadow-sm group active:scale-95 select-none box-border\"\n  aria-label=\"Cambiar idioma / Switch language\"\n>\n  <span class=\"w-1.5 h-1.5 rounded-full bg-pistachio shrink-0\"></span>\n  <span class=\"text-pistachio font-bold\">ES</span>\n  <span class=\"text-white/30 font-light\">/</span>\n  <span class=\"text-white/40 group-hover:text-white transition-colors\">EN</span>\n</button>"
     },
     "angular": {
       "available": true,
