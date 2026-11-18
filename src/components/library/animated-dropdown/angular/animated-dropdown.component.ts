@@ -1,11 +1,17 @@
-import { Component, ChangeDetectionStrategy, input, model, signal, HostListener, ElementRef } from '@angular/core';
+import {
+  Component,
+  ChangeDetectionStrategy,
+  input,
+  model,
+  signal,
+  computed,
+  HostListener,
+  ElementRef,
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { type DropdownItem, filterDropdownItems } from '../shared/dropdown-filter';
 
-export interface DropdownItem<T = any> {
-  value: T;
-  label: string;
-  disabled?: boolean;
-}
+export type { DropdownItem };
 
 @Component({
   selector: 'st-animated-dropdown',
@@ -55,21 +61,41 @@ export interface DropdownItem<T = any> {
             {{ header() }}
           </div>
         }
-        @for (item of items(); track item.value) {
-          <button
-            type="button"
-            (click)="selectItem(item)"
-            [disabled]="item.disabled"
-            class="w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-white flex items-center justify-between text-xs transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
-          >
-            <span [class.text-white]="item.value === value()" [class.text-muted]="item.value !== value()">
-              {{ item.label }}
-            </span>
-            @if (item.value === value()) {
-              <span class="text-pistachio font-bold">✓</span>
-            }
-          </button>
+        @if (searchable()) {
+          <div class="px-3 py-2 border-b border-slateBorder/50" (click)="$event.stopPropagation()">
+            <input
+              type="search"
+              [value]="searchQuery()"
+              (input)="onSearchInput($event)"
+              (click)="$event.stopPropagation()"
+              [placeholder]="searchPlaceholder()"
+              [attr.aria-label]="searchPlaceholder()"
+              class="w-full bg-charcoal border border-slateBorder rounded-lg px-3 py-1.5 text-xs text-snow placeholder:text-muted focus:outline-none focus:border-pistachio transition-colors"
+            />
+          </div>
         }
+        <div class="max-h-64 overflow-y-auto">
+          @for (item of filteredItems(); track item.value) {
+            <button
+              type="button"
+              role="option"
+              [attr.aria-selected]="item.value === value()"
+              (click)="selectItem(item)"
+              [disabled]="item.disabled"
+              class="w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-white flex items-center justify-between text-xs transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <span [class.text-white]="item.value === value()" [class.text-muted]="item.value !== value()">
+                {{ item.label }}
+              </span>
+              @if (item.value === value()) {
+                <span class="text-pistachio font-bold">✓</span>
+              }
+            </button>
+          }
+          @if (searchable() && filteredItems().length === 0) {
+            <div class="text-xs text-muted px-3.5 py-2.5">Sin resultados</div>
+          }
+        </div>
       </div>
     </div>
   `,
@@ -79,23 +105,42 @@ export class AnimatedDropdownComponent {
   placeholder = input<string>('Seleccionar...');
   header = input<string>('Opciones Disponibles');
   disabled = input<boolean>(false);
+  searchable = input<boolean>(false);
+  searchPlaceholder = input<string>('Buscar...');
   value = model<any>(null);
 
   isOpen = signal<boolean>(false);
+  searchQuery = signal<string>('');
+
+  filteredItems = computed<DropdownItem[]>(() =>
+    this.searchable()
+      ? filterDropdownItems(this.items(), this.searchQuery())
+      : this.items(),
+  );
 
   constructor(private hostEl: ElementRef) {}
 
-  toggle() {
+  toggle(): void {
     if (!this.disabled()) {
-      this.isOpen.update((v) => !v);
+      const nextOpen = !this.isOpen();
+      this.isOpen.set(nextOpen);
+      if (!nextOpen) {
+        this.searchQuery.set('');
+      }
     }
   }
 
-  selectItem(item: DropdownItem) {
+  selectItem(item: DropdownItem): void {
     if (!item.disabled) {
       this.value.set(item.value);
       this.isOpen.set(false);
+      this.searchQuery.set('');
     }
+  }
+
+  onSearchInput(event: Event): void {
+    const target = event.target as HTMLInputElement | null;
+    this.searchQuery.set(target?.value ?? '');
   }
 
   selectedLabel(): string {
@@ -104,9 +149,10 @@ export class AnimatedDropdownComponent {
   }
 
   @HostListener('document:click', ['$event'])
-  onClickOutside(event: MouseEvent) {
+  onClickOutside(event: MouseEvent): void {
     if (!this.hostEl.nativeElement.contains(event.target)) {
       this.isOpen.set(false);
+      this.searchQuery.set('');
     }
   }
 }

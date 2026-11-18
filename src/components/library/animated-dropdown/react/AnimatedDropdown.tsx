@@ -1,10 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { type DropdownItem, filterDropdownItems } from '../shared/dropdown-filter';
 
-export interface DropdownItem<T = any> {
-  value: T;
-  label: string;
-  disabled?: boolean;
-}
+export type { DropdownItem };
 
 export interface AnimatedDropdownProps {
   items: DropdownItem[];
@@ -13,6 +10,8 @@ export interface AnimatedDropdownProps {
   placeholder?: string;
   header?: string;
   disabled?: boolean;
+  searchable?: boolean;
+  searchPlaceholder?: string;
 }
 
 export const AnimatedDropdown: React.FC<AnimatedDropdownProps> = ({
@@ -22,28 +21,51 @@ export const AnimatedDropdown: React.FC<AnimatedDropdownProps> = ({
   placeholder = 'Seleccionar...',
   header = 'Opciones Disponibles',
   disabled = false,
+  searchable = false,
+  searchPlaceholder = 'Buscar...',
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handleOutsideClick = (e: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setIsOpen(false);
+        setSearchQuery('');
       }
     };
     document.addEventListener('click', handleOutsideClick);
     return () => document.removeEventListener('click', handleOutsideClick);
   }, []);
 
+  const toggleDropdown = () => {
+    if (disabled) return;
+    setIsOpen((prev) => {
+      const next = !prev;
+      if (!next) {
+        setSearchQuery('');
+      }
+      return next;
+    });
+  };
+
+  const handleSelectItem = (item: DropdownItem) => {
+    if (item.disabled) return;
+    onChange(item.value);
+    setIsOpen(false);
+    setSearchQuery('');
+  };
+
   const selectedItem = items.find((it) => it.value === value);
+  const filteredItems = searchable ? filterDropdownItems(items, searchQuery) : items;
 
   return (
     <div ref={containerRef} className="relative inline-block w-full font-sans text-left">
       <button
         type="button"
         disabled={disabled}
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={toggleDropdown}
         className="w-full flex items-center justify-between gap-3 bg-charcoal border border-slateBorder hover:border-slateBorder-focus px-4 py-2.5 rounded-xl text-sm text-white focus:outline-none focus:border-pistachio disabled:opacity-60 disabled:cursor-not-allowed transition-all cursor-pointer shadow-inner group"
         aria-haspopup="listbox"
         aria-expanded={isOpen}
@@ -58,10 +80,10 @@ export const AnimatedDropdown: React.FC<AnimatedDropdownProps> = ({
           }`}
           fill="none"
           stroke="currentColor"
-          stroke-width="2"
+          strokeWidth="2"
           viewBox="0 0 24 24"
         >
-          <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M19 9l-7 7-7-7" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
 
@@ -78,23 +100,43 @@ export const AnimatedDropdown: React.FC<AnimatedDropdownProps> = ({
             {header}
           </div>
         )}
-        {items.map((item) => (
-          <button
-            key={String(item.value)}
-            type="button"
-            disabled={item.disabled}
-            onClick={() => {
-              onChange(item.value);
-              setIsOpen(false);
-            }}
-            className="w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-white flex items-center justify-between text-xs transition-colors cursor-pointer disabled:opacity-40"
+        {searchable && (
+          <div
+            className="px-3 py-2 border-b border-slateBorder/50"
+            onClick={(e) => e.stopPropagation()}
           >
-            <span className={item.value === value ? 'font-medium text-white' : 'text-muted'}>
-              {item.label}
-            </span>
-            {item.value === value && <span className="text-pistachio font-bold">✓</span>}
-          </button>
-        ))}
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onClick={(e) => e.stopPropagation()}
+              placeholder={searchPlaceholder}
+              aria-label={searchPlaceholder}
+              className="w-full bg-charcoal border border-slateBorder rounded-lg px-3 py-1.5 text-xs text-snow placeholder:text-muted focus:outline-none focus:border-pistachio transition-colors"
+            />
+          </div>
+        )}
+        <div className="max-h-64 overflow-y-auto">
+          {filteredItems.map((item) => (
+            <button
+              key={String(item.value)}
+              type="button"
+              role="option"
+              aria-selected={item.value === value}
+              disabled={item.disabled}
+              onClick={() => handleSelectItem(item)}
+              className="w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-white flex items-center justify-between text-xs transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+            >
+              <span className={item.value === value ? 'font-medium text-white' : 'text-muted'}>
+                {item.label}
+              </span>
+              {item.value === value && <span className="text-pistachio font-bold">✓</span>}
+            </button>
+          ))}
+          {searchable && filteredItems.length === 0 && (
+            <div className="text-xs text-muted px-3.5 py-2.5">Sin resultados</div>
+          )}
+        </div>
       </div>
     </div>
   );
