@@ -5,7 +5,6 @@ export default defineConfig({
     index: 'src/index.ts',
     'tokens/index': 'tokens/index.ts',
     'react/index': 'src/components/library/react/index.ts',
-    'angular/index': 'src/components/library/angular/index.ts',
   },
   format: ['esm', 'cjs'],
   dts: true,

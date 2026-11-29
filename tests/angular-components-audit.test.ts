@@ -17,6 +17,7 @@ import { BadgeStatus } from '../src/components/library/badge-status/react/BadgeS
 import { BentoCardComponent } from '../src/components/library/bento-grid-card/angular/bento-grid-card.component';
 import { BentoGridCard } from '../src/components/library/bento-grid-card/react/BentoGridCard';
 import { CommandKTriggerComponent } from '../src/components/library/command-k-trigger/angular/command-k-trigger.component';
+import { DropdownSelectComponent } from '../src/components/library/dropdown-select/angular/dropdown-select.component';
 import { MetricCardComponent } from '../src/components/library/metric-card/angular/metric-card.component';
 import { MetricCard } from '../src/components/library/metric-card/react/MetricCard';
 import { ModalDialogComponent } from '../src/components/library/modal-dialog/angular/modal-dialog.component';
@@ -82,6 +83,33 @@ describe('SRT Audit & Upgrade: Angular 22 Standalone Components', () => {
       comp.toggle();
       expect(comp.isOpen()).toBe(true);
       comp.onEscapeKey();
+      expect(comp.isOpen()).toBe(false);
+      envInjector.destroy();
+    });
+  });
+
+  describe('DropdownSelectComponent DI sin emitDecoratorMetadata', () => {
+    it('usa inject(ElementRef) sin constructor(private hostEl: ElementRef) ni CommonModule y soporta selección', () => {
+      const source = fs.readFileSync(
+        path.join(libraryDir, 'dropdown-select/angular/dropdown-select.component.ts'),
+        'utf8',
+      );
+      expect(source).toContain('inject(ElementRef)');
+      expect(source).not.toMatch(/constructor\s*\(\s*private\s+hostEl/);
+      expect(source).not.toContain('CommonModule');
+
+      const contains = (node: unknown) => node === 'inside';
+      const envInjector = createEnvironmentInjector(
+        [{ provide: ElementRef, useValue: new ElementRef({ contains }) }],
+        null as unknown as EnvironmentInjector,
+      );
+      const comp = runInInjectionContext(envInjector, () => new DropdownSelectComponent());
+      comp.toggle();
+      expect(comp.isOpen()).toBe(true);
+      comp.select({ value: 'ledger', label: 'Synthex Ledger' });
+      expect(comp.value()).toBe('ledger');
+      expect(comp.isOpen()).toBe(false);
+      comp.onClickOutside({ target: 'outside' } as unknown as MouseEvent);
       expect(comp.isOpen()).toBe(false);
       envInjector.destroy();
     });

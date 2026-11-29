@@ -1,5 +1,4 @@
-import { Component, ChangeDetectionStrategy, input, model, output, signal, HostListener, ElementRef } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectionStrategy, input, model, output, signal, HostListener, ElementRef, inject } from '@angular/core';
 
 export interface DropdownOption<T = any> {
   value: T;
@@ -10,7 +9,6 @@ export interface DropdownOption<T = any> {
 @Component({
   selector: 'st-dropdown-select',
   standalone: true,
-  imports: [CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="w-full space-y-1.5 font-sans text-left relative">
@@ -95,9 +93,9 @@ export class DropdownSelectComponent {
   value = model<any>('');
   valueChanged = output<any>();
 
-  readonly isOpen = signal<boolean>(false);
+  private readonly hostEl = inject(ElementRef);
 
-  constructor(private hostEl: ElementRef) {}
+  readonly isOpen = signal<boolean>(false);
 
   toggle(): void {
     if (!this.disabled()) {

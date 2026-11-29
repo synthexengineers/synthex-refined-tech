@@ -29,7 +29,7 @@ if (fs.existsSync(distDir)) {
 }
 fs.mkdirSync(distDir, { recursive: true });
 
-console.log('[SRT Build] 3. Compilando TypeScript, React y Angular con tsup...');
+console.log('[SRT Build] 3. Compilando TypeScript y React con tsup...');
 const localNodeModules = path.join(rootDir, 'node_modules');
 const existingNodePath = process.env.NODE_PATH || '';
 const combinedNodePath = existingNodePath
@@ -44,6 +44,28 @@ execSync('npx tsup', {
     NODE_PATH: combinedNodePath,
   },
 });
+
+console.log('[SRT Build] 3b. Compilando Angular Standalone (Ivy parcial) con ngc...');
+execSync('npx ngc -p tsconfig.angular.json', {
+  cwd: rootDir,
+  stdio: 'inherit',
+  env: {
+    ...process.env,
+    NODE_PATH: combinedNodePath,
+  },
+});
+
+const distAngularDir = path.join(distDir, 'angular');
+fs.writeFileSync(
+  path.join(distAngularDir, 'index.js'),
+  "export * from './angular/index.js';\n",
+  'utf8',
+);
+fs.writeFileSync(
+  path.join(distAngularDir, 'index.d.ts'),
+  "export * from './angular/index';\n",
+  'utf8',
+);
 
 console.log('[SRT Build] 4. Empaquetando componentes Astro...');
 const distAstroDir = path.join(distDir, 'astro');
@@ -124,6 +146,8 @@ const requiredFiles = [
   path.join(distDir, 'react', 'index.d.ts'),
   path.join(distDir, 'angular', 'index.js'),
   path.join(distDir, 'angular', 'index.d.ts'),
+  path.join(distDir, 'angular', 'angular', 'index.js'),
+  path.join(distDir, 'angular', 'angular', 'index.d.ts'),
   path.join(distDir, 'astro', 'index.js'),
   path.join(distDir, 'astro', 'index.d.ts'),
   path.join(distDir, 'registry', 'components.json'),
@@ -133,6 +157,15 @@ for (const req of requiredFiles) {
   if (!fs.existsSync(req)) {
     throw new Error(`[SRT Build] Error: Falta artefacto requerido en dist: ${req}`);
   }
+}
+
+const sampleNgJs = path.join(distDir, 'angular', 'badge-status', 'angular', 'badge-status.component.js');
+const sampleNgDts = path.join(distDir, 'angular', 'badge-status', 'angular', 'badge-status.component.d.ts');
+if (!fs.existsSync(sampleNgJs) || !fs.readFileSync(sampleNgJs, 'utf8').includes('ɵɵngDeclareComponent')) {
+  throw new Error(`[SRT Build] Error: Falta metadata Ivy parcial (ɵɵngDeclareComponent) en ${sampleNgJs}`);
+}
+if (!fs.existsSync(sampleNgDts) || !fs.readFileSync(sampleNgDts, 'utf8').includes('ɵcmp')) {
+  throw new Error(`[SRT Build] Error: Falta declaración Ivy (ɵcmp) en ${sampleNgDts}`);
 }
 
 console.log('[SRT Build] ¡Compilación y empaquetado de @synthex-engineers/refined-tech completado con éxito!');
