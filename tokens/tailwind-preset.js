@@ -11,14 +11,22 @@ export const preset = {
     extend: {
       colors: {
         charcoal: '#111111',
+        'charcoal-surface': '#161616',
+        'charcoal-card': '#141414',
         slateSurface: '#1A1A1A',
+        'slateSurface-card': '#1E1E1E',
         slateCard: '#1E1E1E',
         slateBorder: '#2A2A2A',
+        'slateBorder-subtle': '#222222',
+        'slateBorder-focus': '#E0F9B5',
         pistachio: '#E0F9B5',
+        'pistachio-hover': '#CCF586',
+        'pistachio-muted': 'rgba(224, 249, 181, 0.15)',
         electric: '#CCF586',
         snow: '#F4FDE4',
         gold: '#D4AF37',
         muted: '#8E8E93',
+        'muted-dark': '#555555',
       },
       fontFamily: {
         display: ['Outfit', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],

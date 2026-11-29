@@ -1,20 +1,21 @@
-import { Component, ChangeDetectionStrategy, input, model, output } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectionStrategy, HostListener, input, model, output } from '@angular/core';
 
 @Component({
   selector: 'st-modal-dialog',
   standalone: true,
-  imports: [CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (visible()) {
       <div
-        class="fixed inset-0 w-screen h-screen min-h-screen z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-150"
+        class="fixed inset-0 w-screen h-screen min-h-screen z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-opacity duration-150"
         (click)="onBackdropClick($event)"
       >
         <div
+          role="dialog"
+          aria-modal="true"
+          [attr.aria-label]="title() || null"
           [class]="sizeClass()"
-          class="w-full bg-slateCard border border-slateBorder rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-150"
+          class="w-full bg-slateCard border border-slateBorder rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-modal transition-transform duration-150"
           (click)="$event.stopPropagation()"
         >
           <!-- Cabecera -->
@@ -62,6 +63,7 @@ export class ModalDialogComponent {
   size = input<'sm' | 'md' | 'lg' | 'xl' | '2xl'>('md');
   showCloseButton = input<boolean>(true);
   closeOnBackdrop = input<boolean>(true);
+  closeOnEscape = input<boolean>(true);
 
   closed = output<void>();
 
@@ -89,6 +91,13 @@ export class ModalDialogComponent {
 
   onBackdropClick(_event: MouseEvent): void {
     if (this.closeOnBackdrop()) {
+      this.cerrar();
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.visible() && this.closeOnEscape()) {
       this.cerrar();
     }
   }

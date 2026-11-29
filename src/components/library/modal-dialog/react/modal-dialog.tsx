@@ -43,7 +43,10 @@ export const ModalDialog: React.FC<ModalDialogProps> = ({
       }}
     >
       <div
-        className={`w-full bg-charcoal-card border border-slateBorder rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] ${sizeClasses[size] || 'max-w-lg'}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        className={`w-full bg-charcoal-card border border-slateBorder rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-modal ${sizeClasses[size] || 'max-w-lg'}`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-6 py-4 sm:px-7 sm:py-5 border-b border-slateBorder-subtle flex items-center justify-between gap-4">

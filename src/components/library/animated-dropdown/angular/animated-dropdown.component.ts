@@ -7,8 +7,8 @@ import {
   computed,
   HostListener,
   ElementRef,
+  inject,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { type DropdownItem, filterDropdownItems } from '../shared/dropdown-filter';
 
 export type { DropdownItem };
@@ -16,7 +16,6 @@ export type { DropdownItem };
 @Component({
   selector: 'st-animated-dropdown',
   standalone: true,
-  imports: [CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="relative inline-block w-full font-sans text-left">
@@ -101,6 +100,8 @@ export type { DropdownItem };
   `,
 })
 export class AnimatedDropdownComponent {
+  private readonly hostEl = inject(ElementRef);
+
   items = input<DropdownItem[]>([]);
   placeholder = input<string>('Seleccionar...');
   header = input<string>('Opciones Disponibles');
@@ -117,8 +118,6 @@ export class AnimatedDropdownComponent {
       ? filterDropdownItems(this.items(), this.searchQuery())
       : this.items(),
   );
-
-  constructor(private hostEl: ElementRef) {}
 
   toggle(): void {
     if (!this.disabled()) {
@@ -151,6 +150,14 @@ export class AnimatedDropdownComponent {
   @HostListener('document:click', ['$event'])
   onClickOutside(event: MouseEvent): void {
     if (!this.hostEl.nativeElement.contains(event.target)) {
+      this.isOpen.set(false);
+      this.searchQuery.set('');
+    }
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
+    if (this.isOpen()) {
       this.isOpen.set(false);
       this.searchQuery.set('');
     }

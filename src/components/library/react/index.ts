@@ -1,6 +1,7 @@
 // Synthex Refined Tech: Exportaciones Canónicas de Componentes React 19+ (TypeScript)
 // Generado automáticamente por scripts/sync-components.js — No editar manualmente
 
+export * from '../alert-banner/react/AlertBanner';
 export * from '../animated-dropdown/react/AnimatedDropdown';
 export * from '../badge-status/react/BadgeStatus';
 export * from '../bento-grid-card/react/BentoGridCard';
@@ -9,6 +10,7 @@ export * from '../button-primary/react/ButtonPrimary';
 export * from '../button-secondary/react/ButtonSecondary';
 export * from '../client-trust-card/react/ClientTrustCard';
 export * from '../command-k-trigger/react/CommandKTrigger';
+export * from '../dashboard-progress-bar/react/DashboardProgressBar';
 export * from '../dropdown-select/react/dropdown-select';
 export * from '../gsap-footer-bounce/react/FooterBounce';
 export * from '../gsap-magnetic-button/react/MagneticButton';

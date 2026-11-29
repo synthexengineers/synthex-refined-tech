@@ -6,14 +6,22 @@ export interface RefinedTechTailwindPreset extends Partial<Config> {
     extend: {
       colors: {
         charcoal: string;
+        'charcoal-surface': string;
+        'charcoal-card': string;
         slateSurface: string;
+        'slateSurface-card': string;
         slateCard: string;
         slateBorder: string;
+        'slateBorder-subtle': string;
+        'slateBorder-focus': string;
         pistachio: string;
+        'pistachio-hover': string;
+        'pistachio-muted': string;
         electric: string;
         snow: string;
         gold: string;
         muted: string;
+        'muted-dark': string;
       };
       fontFamily: {
         display: string[];
@@ -32,6 +40,7 @@ export interface RefinedTechTailwindPreset extends Partial<Config> {
       spacing?: Record<string, string>;
       height?: Record<string, string>;
       width?: Record<string, string>;
+      maxHeight?: Record<string, string>;
       boxShadow: {
         subtle: string;
         glowPistachio: string;

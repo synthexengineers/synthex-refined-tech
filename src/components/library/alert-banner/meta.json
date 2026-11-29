@@ -1,0 +1,26 @@
+{
+  "id": "SRT-ALT-01",
+  "slug": "alert-banner",
+  "name": "Banner de Alerta Sobrio SRT",
+  "category": "feedback",
+  "description": "Tarjeta de alerta sobria SRT con fondo charcoal-surface, borde slateBorder, texto snow e indicador micro-dot de estado (pistachio, gold, red-400, snow).",
+  "frameworks": {
+    "angular": {
+      "available": true,
+      "selector": "st-alert-banner",
+      "import": "import { AlertBannerComponent } from '@synthex-engineers/refined-tech/angular';",
+      "snippet": "<st-alert-banner title=\"Umbral alcanzado\" message=\"El retainer supera el 80%.\" variant=\"warning\"></st-alert-banner>"
+    },
+    "react": {
+      "available": true,
+      "component": "AlertBanner",
+      "import": "import { AlertBanner } from '@synthex-engineers/refined-tech/react';",
+      "snippet": "<AlertBanner title=\"Umbral alcanzado\" message=\"El retainer supera el 80%.\" variant=\"warning\" />"
+    },
+    "html": {
+      "available": true,
+      "snippet": "<div\n  role=\"alert\"\n  class=\"w-full p-4 rounded-xl bg-charcoal-surface border border-slateBorder text-snow flex items-start justify-between gap-3 font-sans\"\n>\n  <div class=\"flex items-start gap-2.5 min-w-0\">\n    <span class=\"w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 bg-gold\"></span>\n    <div class=\"min-w-0 flex flex-col gap-0.5\">\n      <p class=\"text-xs font-semibold tracking-tight text-gold\">Umbral de bolsa alcanzado</p>\n      <p class=\"text-xs text-snow/80 leading-relaxed\">\n        El consumo actual supera el 80% de las horas contratadas en el periodo vigente.\n      </p>\n    </div>\n  </div>\n</div>"
+    }
+  },
+  "ai_prompt_tag": "[SynthexComponent: alert-banner | Angular: <st-alert-banner> | React: <AlertBanner> | Style: Charcoal Surface #161616 / Border #2A2A2A / Snow Text / Micro-Dot Indicator]"
+}

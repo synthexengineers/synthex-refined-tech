@@ -29,6 +29,13 @@ export default {
           dark: '#555555',
         },
         snow: '#F4FDE4',
+        electric: '#CCF586',
+        gold: '#D4AF37',
+        slateCard: '#1E1E1E',
+      },
+      maxHeight: {
+        modal: '90vh',
+        palette: '80vh',
       },
       fontFamily: {
         sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],

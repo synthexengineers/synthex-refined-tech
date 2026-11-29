@@ -63,6 +63,8 @@ describe('Synthex Refined Tech: Integridad del Registro y Módulos de Librería'
     expect(angularExports.ClientTrustCardComponent).toBeDefined();
     expect(angularExports.ProcessStepCardComponent).toBeDefined();
     expect(angularExports.SolutionBentoCardComponent).toBeDefined();
+    expect(angularExports.DashboardProgressBarComponent).toBeDefined();
+    expect(angularExports.AlertBannerComponent).toBeDefined();
   }, 20000);
 
   it('debe existir el barril de React con los 27 componentes', async () => {
@@ -94,6 +96,8 @@ describe('Synthex Refined Tech: Integridad del Registro y Módulos de Librería'
     expect(reactExports.ClientTrustCard).toBeDefined();
     expect(reactExports.ProcessStepCard).toBeDefined();
     expect(reactExports.SolutionBentoCard).toBeDefined();
+    expect(reactExports.DashboardProgressBar).toBeDefined();
+    expect(reactExports.AlertBanner).toBeDefined();
   }, 20000);
 
   it('debe existir el barril de Astro con los componentes canónicos exportados', async () => {

@@ -1,7 +1,7 @@
 {
   "name": "@synthex-engineers/refined-tech",
   "type": "module",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "description": "Librería canónica de diseño, componentes multi-framework y catálogo interactivo Synthex Refined Tech",
   "main": "./dist/index.js",
   "module": "./dist/index.js",

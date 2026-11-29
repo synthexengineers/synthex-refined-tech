@@ -68,12 +68,15 @@ describe('AnimatedDropdown Searchable (Fase 1)', () => {
 
   describe('Componente Angular AnimatedDropdownComponent', () => {
     const createComponent = () => {
-      const envInjector = createEnvironmentInjector([], null as unknown as EnvironmentInjector);
       const contains = (node: unknown) => node === 'inside-node';
       const hostEl = new ElementRef({ contains });
+      const envInjector = createEnvironmentInjector(
+        [{ provide: ElementRef, useValue: hostEl }],
+        null as unknown as EnvironmentInjector,
+      );
       const component = runInInjectionContext(
         envInjector,
-        () => new AnimatedDropdownComponent(hostEl),
+        () => new AnimatedDropdownComponent(),
       );
       return { component, envInjector };
     };

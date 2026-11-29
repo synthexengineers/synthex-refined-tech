@@ -3,8 +3,34 @@
   "title": "SynthexComponentRegistry",
   "description": "Catálogo canónico de componentes Synthex Refined Tech con identificadores cruzados por framework y estado de disponibilidad",
   "version": "1.2.0",
-  "updated_at": "2026-11-18",
+  "updated_at": "2026-11-29",
   "components": [
+    {
+      "id": "SRT-ALT-01",
+      "slug": "alert-banner",
+      "name": "Banner de Alerta Sobrio SRT",
+      "category": "feedback",
+      "description": "Tarjeta de alerta sobria SRT con fondo charcoal-surface, borde slateBorder, texto snow e indicador micro-dot de estado (pistachio, gold, red-400, snow).",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-alert-banner",
+          "import": "import { AlertBannerComponent } from '@synthex-engineers/refined-tech/angular';",
+          "snippet": "<st-alert-banner title=\"Umbral alcanzado\" message=\"El retainer supera el 80%.\" variant=\"warning\"></st-alert-banner>"
+        },
+        "react": {
+          "available": true,
+          "component": "AlertBanner",
+          "import": "import { AlertBanner } from '@synthex-engineers/refined-tech/react';",
+          "snippet": "<AlertBanner title=\"Umbral alcanzado\" message=\"El retainer supera el 80%.\" variant=\"warning\" />"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<div\n  role=\"alert\"\n  class=\"w-full p-4 rounded-xl bg-charcoal-surface border border-slateBorder text-snow flex items-start justify-between gap-3 font-sans\"\n>\n  <div class=\"flex items-start gap-2.5 min-w-0\">\n    <span class=\"w-1.5 h-1.5 rounded-full mt-1.5 shrink-0 bg-gold\"></span>\n    <div class=\"min-w-0 flex flex-col gap-0.5\">\n      <p class=\"text-xs font-semibold tracking-tight text-gold\">Umbral de bolsa alcanzado</p>\n      <p class=\"text-xs text-snow/80 leading-relaxed\">\n        El consumo actual supera el 80% de las horas contratadas en el periodo vigente.\n      </p>\n    </div>\n  </div>\n</div>"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: alert-banner | Angular: <st-alert-banner> | React: <AlertBanner> | Style: Charcoal Surface #161616 / Border #2A2A2A / Snow Text / Micro-Dot Indicator]"
+    },
     {
       "id": "SRT-DRP-02",
       "slug": "animated-dropdown",
@@ -236,6 +262,32 @@
         }
       },
       "ai_prompt_tag": "[SynthexComponent: command-k-trigger | Angular: <st-command-k-trigger> | React: <CommandKTrigger> | Style: Slate Container #1E1E1E / Muted Text / Keyboard Badge]"
+    },
+    {
+      "id": "SRT-PRG-01",
+      "slug": "dashboard-progress-bar",
+      "name": "Barra de Progreso Dashboard",
+      "category": "data-display",
+      "description": "Indicador de utilización presupuestaria o de bolsa de horas (retainer/target) con umbral de advertencia opcional al 80% y tokens sobrios SRT (pistachio, gold, snow, red-400).",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-dashboard-progress-bar",
+          "import": "import { DashboardProgressBarComponent } from '@synthex-engineers/refined-tech/angular';",
+          "snippet": "<st-dashboard-progress-bar label=\"Bolsa Retainer\" [value]=\"34\" [max]=\"40\" unit=\"h\" [showWarning]=\"true\"></st-dashboard-progress-bar>"
+        },
+        "react": {
+          "available": true,
+          "component": "DashboardProgressBar",
+          "import": "import { DashboardProgressBar } from '@synthex-engineers/refined-tech/react';",
+          "snippet": "<DashboardProgressBar label=\"Bolsa Retainer\" value={34} max={40} unit=\"h\" showWarning={true} />"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<div class=\"w-full p-4 rounded-xl bg-charcoal-surface border border-slateBorder flex flex-col gap-2.5 font-sans\">\n  <div class=\"flex items-center justify-between gap-3\">\n    <div class=\"flex items-center gap-2 min-w-0\">\n      <span class=\"w-1.5 h-1.5 rounded-full shrink-0 bg-gold\"></span>\n      <span class=\"text-xs font-medium text-snow truncate\">Bolsa de Horas Retainer</span>\n    </div>\n    <div class=\"flex items-center gap-2 shrink-0 font-mono text-xs tabular-nums\">\n      <span class=\"text-muted\">34h / 40h</span>\n      <span class=\"font-semibold text-gold\">85%</span>\n    </div>\n  </div>\n  <div\n    class=\"w-full h-2 rounded-full bg-charcoal border border-slateBorder overflow-hidden\"\n    role=\"progressbar\"\n    aria-label=\"Bolsa de Horas Retainer\"\n    aria-valuenow=\"34\"\n    aria-valuemin=\"0\"\n    aria-valuemax=\"40\"\n  >\n    <div class=\"h-full rounded-full bg-gold transition-all duration-300 ease-out w-4/5\"></div>\n  </div>\n  <p class=\"text-xs font-mono text-muted\">Umbral preventivo del 80% superado</p>\n</div>"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: dashboard-progress-bar | Angular: <st-dashboard-progress-bar> | React: <DashboardProgressBar> | Style: Charcoal Surface / Border #2A2A2A / Pistachio-Gold-Red400 Thresholds]"
     },
     {
       "id": "SRT-INP-02",

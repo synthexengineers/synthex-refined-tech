@@ -1,6 +1,7 @@
 // Synthex Refined Tech: Exportaciones Canónicas de Componentes Angular 19+ Standalone
 // Generado automáticamente por scripts/sync-components.js — No editar manualmente
 
+export * from '../alert-banner/angular/alert-banner.component';
 export * from '../animated-dropdown/angular/animated-dropdown.component';
 export * from '../badge-status/angular/badge-status.component';
 export * from '../bento-grid-card/angular/bento-grid-card.component';
@@ -9,6 +10,7 @@ export * from '../button-primary/angular/button-primary.component';
 export * from '../button-secondary/angular/button-secondary.component';
 export * from '../client-trust-card/angular/client-trust-card.component';
 export * from '../command-k-trigger/angular/command-k-trigger.component';
+export * from '../dashboard-progress-bar/angular/dashboard-progress-bar.component';
 export * from '../dropdown-select/angular/dropdown-select.component';
 export * from '../gsap-footer-bounce/angular/footer-bounce.component';
 export * from '../gsap-magnetic-button/angular/magnetic-button.component';
