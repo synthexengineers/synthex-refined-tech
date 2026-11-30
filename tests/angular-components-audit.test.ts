@@ -24,6 +24,7 @@ import { ModalDialogComponent } from '../src/components/library/modal-dialog/ang
 import { ModalDialog } from '../src/components/library/modal-dialog/react/modal-dialog';
 import { RoleViewSwitcherComponent } from '../src/components/library/role-view-switcher/angular/role-view-switcher.component';
 import { WorkspaceSwitcherComponent } from '../src/components/library/workspace-switcher/angular/workspace-switcher.component';
+import { WorkspaceSwitcher } from '../src/components/library/workspace-switcher/react/WorkspaceSwitcher';
 
 const libraryDir = path.resolve(__dirname, '../src/components/library');
 
@@ -302,7 +303,11 @@ describe('SRT Audit & Upgrade: Angular 22 Standalone Components', () => {
 
   describe('Navigation Switchers & CommandK', () => {
     it('instancia CommandKTriggerComponent, RoleViewSwitcherComponent y WorkspaceSwitcherComponent limpiamente', () => {
-      const envInjector = createEnvironmentInjector([], null as unknown as EnvironmentInjector);
+      const contains = (node: unknown) => node === 'inside';
+      const envInjector = createEnvironmentInjector(
+        [{ provide: ElementRef, useValue: new ElementRef({ contains }) }],
+        null as unknown as EnvironmentInjector,
+      );
 
       const cmd = runInInjectionContext(envInjector, () => new CommandKTriggerComponent());
       const openSpy = vi.fn();
@@ -325,6 +330,76 @@ describe('SRT Audit & Upgrade: Angular 22 Standalone Components', () => {
       expect(ws.isOpen()).toBe(false);
 
       envInjector.destroy();
+    });
+  });
+
+  describe('WorkspaceSwitcherComponent (SRT-SWT-01)', () => {
+    it('usa inject(ElementRef), @HostListener click-outside/Escape, fullWidth, proyección [footer] y tokens SRT puros', () => {
+      const source = fs.readFileSync(
+        path.join(libraryDir, 'workspace-switcher/angular/workspace-switcher.component.ts'),
+        'utf8',
+      );
+      expect(source).toContain('inject(ElementRef)');
+      expect(source).not.toMatch(/constructor\s*\(\s*private\s+hostEl/);
+      expect(source).not.toContain('CommonModule');
+      expect(source).toContain("@HostListener('document:click', ['$event'])");
+      expect(source).toContain("@HostListener('document:keydown.escape')");
+      expect(source).toContain('fullWidth = input<boolean>(false)');
+      expect(source).toContain('<ng-content select="[footer]"></ng-content>');
+      expect(source).toContain('border-t border-slateBorder');
+      expect(source).toContain('justify-between');
+      expect(source).toContain('text-snow');
+
+      const contains = (node: unknown) => node === 'inside';
+      const envInjector = createEnvironmentInjector(
+        [{ provide: ElementRef, useValue: new ElementRef({ contains }) }],
+        null as unknown as EnvironmentInjector,
+      );
+      const ws = runInInjectionContext(envInjector, () => new WorkspaceSwitcherComponent());
+
+      expect(ws.fullWidth()).toBe(false);
+      (ws as unknown as { fullWidth: ReturnType<typeof signal<boolean>> }).fullWidth = signal(true);
+      expect(ws.fullWidth()).toBe(true);
+
+      // Apertura y cierre por click outside
+      ws.toggle();
+      expect(ws.isOpen()).toBe(true);
+      ws.onClickOutside({ target: 'inside' } as unknown as MouseEvent);
+      expect(ws.isOpen()).toBe(true);
+      ws.onClickOutside({ target: 'outside' } as unknown as MouseEvent);
+      expect(ws.isOpen()).toBe(false);
+
+      // Apertura y cierre por Escape
+      ws.toggle();
+      expect(ws.isOpen()).toBe(true);
+      ws.onEscapeKey();
+      expect(ws.isOpen()).toBe(false);
+
+      // Emisión de selectWorkspace y cierre automático
+      const wsSpy = vi.fn();
+      ws.onSelect.subscribe(wsSpy);
+      ws.toggle();
+      expect(ws.isOpen()).toBe(true);
+      ws.selectWorkspace({ id: 'filial-de', name: 'Synthex GmbH (Alemania)' });
+      expect(wsSpy).toHaveBeenCalledWith({ id: 'filial-de', name: 'Synthex GmbH (Alemania)' });
+      expect(ws.isOpen()).toBe(false);
+
+      envInjector.destroy();
+
+      // Verificación React SSR para fullWidth y tokens SRT
+      const reactCompact = renderToString(React.createElement(WorkspaceSwitcher));
+      expect(reactCompact).toContain('inline-block');
+      expect(reactCompact).toContain('text-snow');
+
+      const reactFull = renderToString(
+        React.createElement(WorkspaceSwitcher, {
+          fullWidth: true,
+          footer: React.createElement('button', { type: 'button' }, 'Crear empresa'),
+        }),
+      );
+      expect(reactFull).toContain('w-full');
+      expect(reactFull).toContain('justify-between');
+      expect(reactFull).not.toContain('inline-block');
     });
   });
 });
