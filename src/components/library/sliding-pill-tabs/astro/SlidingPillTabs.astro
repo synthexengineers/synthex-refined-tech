@@ -1,0 +1,135 @@
+---
+export interface SlidingTabItem {
+  id: string;
+  label: string;
+  controls?: string;
+  labelI18nKey?: string;
+}
+
+interface Props {
+  tabs?: SlidingTabItem[];
+  activeTabId?: string;
+  ariaLabel?: string;
+  id?: string;
+  className?: string;
+}
+
+const defaultTabs: SlidingTabItem[] = [
+  { id: 'engineering', label: 'Ingeniería', controls: 'panel-engineering' },
+  { id: 'cybersecurity', label: 'Ciberseguridad', controls: 'panel-cybersecurity' },
+  { id: 'on-demand', label: 'Bajo Demanda', controls: 'panel-on-demand' },
+];
+
+const {
+  tabs = defaultTabs,
+  activeTabId = tabs[0]?.id,
+  ariaLabel = 'Navegación de pestañas',
+  id = 'srt-sliding-tabs-' + Math.random().toString(36).substring(2, 7),
+  className = '',
+} = Astro.props;
+---
+
+<div class={`relative w-full max-w-full overflow-x-auto no-scrollbar touch-pan-x py-1 text-center ${className}`}>
+  <nav
+    id={id}
+    data-srt-sliding-tabs
+    class="relative inline-flex items-center p-1.5 rounded-full bg-slateSurface border border-slateBorder shadow-sm shrink-0 font-sans"
+    role="tablist"
+    aria-label={ariaLabel}
+  >
+    <div
+      data-srt-tab-pill
+      class="absolute top-1.5 bottom-1.5 left-0 rounded-full bg-pistachio shadow-sm pointer-events-none transition-none"
+      style="opacity: 0; width: 0px; transform: translateX(0px);"
+    ></div>
+
+    {tabs.map((tab) => {
+      const isSelected = tab.id === activeTabId;
+      return (
+        <button
+          type="button"
+          role="tab"
+          data-srt-tab-btn
+          data-tab-id={tab.id}
+          aria-controls={tab.controls}
+          aria-selected={isSelected ? 'true' : 'false'}
+          class={`relative z-10 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-sm font-display font-bold transition-colors duration-200 select-none whitespace-nowrap shrink-0 cursor-pointer ${
+            isSelected ? 'text-charcoal' : 'text-white/70 hover:text-white'
+          }`}
+        >
+          <span data-i18n={tab.labelI18nKey}>{tab.label}</span>
+        </button>
+      );
+    })}
+  </nav>
+</div>
+
+<script>
+  import gsap from 'gsap';
+
+  function initSrtSlidingTabs() {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    document.querySelectorAll<HTMLElement>('[data-srt-sliding-tabs]').forEach((nav) => {
+      if ((nav as any).__srtTabsBound) return;
+      (nav as any).__srtTabsBound = true;
+
+      const pill = nav.querySelector<HTMLElement>('[data-srt-tab-pill]');
+      const buttons = nav.querySelectorAll<HTMLButtonElement>('[data-srt-tab-btn]');
+      if (!pill || !buttons.length) return;
+
+      let activeBtn =
+        nav.querySelector<HTMLButtonElement>('[data-srt-tab-btn][aria-selected="true"]') ||
+        buttons[0];
+
+      function positionPill(target: HTMLButtonElement, immediate = false) {
+        const left = target.offsetLeft;
+        const width = target.offsetWidth;
+        if (immediate || prefersReducedMotion) {
+          gsap.set(pill, { x: left, width, opacity: 1 });
+        } else {
+          gsap.to(pill, {
+            x: left,
+            width,
+            opacity: 1,
+            duration: 0.35,
+            ease: 'power2.out',
+          });
+        }
+      }
+
+      requestAnimationFrame(() => positionPill(activeBtn, true));
+
+      if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(() => positionPill(activeBtn, true));
+        ro.observe(nav);
+        buttons.forEach((btn) => ro.observe(btn));
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn === activeBtn) return;
+          buttons.forEach((b) => {
+            b.setAttribute('aria-selected', 'false');
+            b.classList.remove('text-charcoal');
+            b.classList.add('text-white/70');
+          });
+          btn.setAttribute('aria-selected', 'true');
+          btn.classList.remove('text-white/70');
+          btn.classList.add('text-charcoal');
+          activeBtn = btn;
+          positionPill(btn, false);
+          nav.dispatchEvent(
+            new CustomEvent('srt:tab-change', {
+              bubbles: true,
+              detail: { tabId: btn.getAttribute('data-tab-id') },
+            }),
+          );
+        });
+      });
+    });
+  }
+
+  initSrtSlidingTabs();
+  document.addEventListener('astro:page-load', initSrtSlidingTabs);
+</script>

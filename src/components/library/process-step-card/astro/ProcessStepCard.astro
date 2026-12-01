@@ -24,7 +24,7 @@ const {
 } = Astro.props;
 ---
 
-<article class={`p-8 rounded-3xl bg-slateSurface/80 border border-slateBorder hover:border-pistachio/40 transition-all duration-300 flex flex-col group shadow-sm font-sans h-full ${badge ? 'justify-between' : 'justify-start'} ${className}`}>
+<article class={`p-8 rounded-3xl bg-slateSurface/80 border border-slateBorder hover:border-pistachio/40 transition-[border-color,background-color,box-shadow] duration-300 flex flex-col group shadow-sm font-sans h-full ${badge ? 'justify-between' : 'justify-start'} ${className}`}>
   <div>
     <div class="flex items-center justify-between mb-6">
       <span

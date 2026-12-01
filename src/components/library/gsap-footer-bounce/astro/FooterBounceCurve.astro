@@ -90,6 +90,48 @@ const containerHeight = typeof height === 'number' ? `${height}px` : height;
     }, 60);
   }
 
+  function isStaticAdaptiveMode(): boolean {
+    if (typeof window === "undefined") return false;
+    return (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.matchMedia("(hover: none)").matches ||
+      navigator.maxTouchPoints > 0 ||
+      window.matchMedia("(max-width: 768px)").matches
+    );
+  }
+
+  function revealContactCardOnce(prefersReduced: boolean) {
+    const contactCard = document.getElementById("footer-contact-card") as HTMLElement | null;
+    if (!contactCard || (contactCard as any).__synthexRevealed) return;
+    (contactCard as any).__synthexRevealed = true;
+
+    if (prefersReduced || !("IntersectionObserver" in window)) {
+      contactCard.style.opacity = "1";
+      contactCard.style.transform = "translateY(0)";
+      return;
+    }
+
+    contactCard.style.opacity = "0";
+    contactCard.style.transform = "translateY(16px)";
+    contactCard.style.transition = "opacity 0.45s ease-out, transform 0.45s ease-out";
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            contactCard.style.opacity = "1";
+            contactCard.style.transform = "translateY(0)";
+            io.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.1 },
+    );
+    io.observe(contactCard);
+  }
+
   function initFooterBounce() {
     const wrap = document.getElementById("footer-bounce-wrap");
     const bouncyPath = document.getElementById("bouncy-path");
@@ -105,14 +147,23 @@ const containerHeight = typeof height === 'number' ? `${height}px` : height;
       activeScrollTrigger = null;
     }
 
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (isStaticAdaptiveMode()) {
+      bouncyPath.setAttribute(
+        "d",
+        "M 0,32 Q 720,0 1440,32 L 1440,1000 L 0,1000 Z",
+      );
+      revealContactCardOnce(prefersReducedMotion);
+      return;
+    }
+
     const rest = "M 0,0 Q 720,0 1440,0 L 1440,1000 L 0,1000 Z";
     const isMobile = window.matchMedia("(max-width: 768px)").matches;
     const STRETCH_PIXELS = isMobile ? 48 : 68;
     const MAX_SAG_PIXELS = isMobile ? 38 : 52;
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
 
     if (!prefersReducedMotion) {
       let hasSnapped = false;
@@ -256,49 +307,51 @@ const containerHeight = typeof height === 'number' ? `${height}px` : height;
   }
 
   let lastBodyHeight = 0;
-  if (typeof window !== "undefined" && "ResizeObserver" in window) {
-    const bodyResizeObserver = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const height = entry.contentRect.height;
-        if (Math.abs(height - lastBodyHeight) > 15) {
-          lastBodyHeight = height;
-          scheduleRefresh();
+  if (!isStaticAdaptiveMode()) {
+    if (typeof window !== "undefined" && "ResizeObserver" in window) {
+      const bodyResizeObserver = new ResizeObserver((entries) => {
+        for (const entry of entries) {
+          const height = entry.contentRect.height;
+          if (Math.abs(height - lastBodyHeight) > 15) {
+            lastBodyHeight = height;
+            scheduleRefresh();
+          }
         }
-      }
-    });
-    if (document.body) {
-      lastBodyHeight = document.body.offsetHeight;
-      bodyResizeObserver.observe(document.body);
-    } else {
-      document.addEventListener("DOMContentLoaded", () => {
-        lastBodyHeight = document.body ? document.body.offsetHeight : 0;
-        bodyResizeObserver.observe(document.body);
       });
+      if (document.body) {
+        lastBodyHeight = document.body.offsetHeight;
+        bodyResizeObserver.observe(document.body);
+      } else {
+        document.addEventListener("DOMContentLoaded", () => {
+          lastBodyHeight = document.body ? document.body.offsetHeight : 0;
+          bodyResizeObserver.observe(document.body);
+        });
+      }
     }
-  }
 
-  window.addEventListener("synthex:lang-changed", () => {
-    scheduleRefresh();
-    setTimeout(scheduleRefresh, 120);
-  });
-
-  window.addEventListener("resize", () => {
-    const currentWidth = window.innerWidth;
-    if (Math.abs(currentWidth - lastWindowWidth) > 2) {
-      lastWindowWidth = currentWidth;
+    window.addEventListener("synthex:lang-changed", () => {
       scheduleRefresh();
-    }
-  });
+      setTimeout(scheduleRefresh, 120);
+    });
 
-  document.addEventListener(
-    "toggle",
-    (e) => {
-      if ((e.target as HTMLElement)?.tagName === "DETAILS") {
+    window.addEventListener("resize", () => {
+      const currentWidth = window.innerWidth;
+      if (Math.abs(currentWidth - lastWindowWidth) > 2) {
+        lastWindowWidth = currentWidth;
         scheduleRefresh();
       }
-    },
-    true,
-  );
+    });
+
+    document.addEventListener(
+      "toggle",
+      (e) => {
+        if ((e.target as HTMLElement)?.tagName === "DETAILS") {
+          scheduleRefresh();
+        }
+      },
+      true,
+    );
+  }
 
   let isPreloadedSession = false;
   try {

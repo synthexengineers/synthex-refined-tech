@@ -1,0 +1,32 @@
+{
+  "id": "SRT-TAB-01",
+  "slug": "sliding-pill-tabs",
+  "name": "Pestañas con Cápsula Deslizante",
+  "category": "navigation",
+  "description": "Cápsula de pestañas accesible (role=tablist) con indicador pistacho deslizante mediante GSAP, soporte táctil horizontal y ResizeObserver.",
+  "frameworks": {
+    "angular": {
+      "available": true,
+      "selector": "st-sliding-pill-tabs",
+      "import": "import { SlidingPillTabsComponent } from '@synthex-engineers/refined-tech/angular';",
+      "snippet": "<st-sliding-pill-tabs [tabs]=\"serviceTabs\" [(activeTabId)]=\"selectedTab\"></st-sliding-pill-tabs>"
+    },
+    "react": {
+      "available": true,
+      "component": "SlidingPillTabs",
+      "import": "import { SlidingPillTabs } from '@synthex-engineers/refined-tech/react';",
+      "snippet": "<SlidingPillTabs tabs={serviceTabs} activeId={selectedTab} onTabChange={setSelectedTab} />"
+    },
+    "astro": {
+      "available": true,
+      "component": "SlidingPillTabs",
+      "import": "import { SlidingPillTabs } from '@synthex-engineers/refined-tech/astro';",
+      "snippet": "<SlidingPillTabs tabs={serviceTabs} />"
+    },
+    "html": {
+      "available": true,
+      "snippet": "<nav\n  class=\"relative inline-flex items-center p-1.5 rounded-full bg-slateSurface border border-slateBorder shadow-sm shrink-0 font-sans gap-1\"\n  role=\"tablist\"\n  aria-label=\"Navegación de pestañas\"\n>\n  <button\n    type=\"button\"\n    role=\"tab\"\n    aria-selected=\"true\"\n    class=\"relative z-10 px-5 py-2 rounded-full text-sm font-display font-bold bg-pistachio text-charcoal select-none whitespace-nowrap cursor-pointer\"\n  >\n    Ingeniería\n  </button>\n  <button\n    type=\"button\"\n    role=\"tab\"\n    aria-selected=\"false\"\n    class=\"relative z-10 px-5 py-2 rounded-full text-sm font-display font-bold text-white/70 hover:text-white transition-colors select-none whitespace-nowrap cursor-pointer\"\n  >\n    Ciberseguridad\n  </button>\n  <button\n    type=\"button\"\n    role=\"tab\"\n    aria-selected=\"false\"\n    class=\"relative z-10 px-5 py-2 rounded-full text-sm font-display font-bold text-white/70 hover:text-white transition-colors select-none whitespace-nowrap cursor-pointer\"\n  >\n    Bajo Demanda\n  </button>\n</nav>"
+    }
+  },
+  "ai_prompt_tag": "[SynthexComponent: sliding-pill-tabs | Angular: <st-sliding-pill-tabs> | React: <SlidingPillTabs> | Astro: <SlidingPillTabs> | Style: Role Tablist Capsule / GSAP Sliding Pistachio Pill]"
+}

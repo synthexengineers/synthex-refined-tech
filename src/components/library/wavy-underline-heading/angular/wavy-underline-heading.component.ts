@@ -62,7 +62,12 @@ export class WavyUnderlineHeadingComponent {
     const el = this.wavyPathRef()?.nativeElement;
     if (!el) return;
 
-    const length = Math.ceil(el.getTotalLength()) + 20;
+    let length = 320;
+    try {
+      length = Math.ceil(el.getTotalLength()) + 20;
+    } catch {
+      length = 320;
+    }
     gsap.fromTo(
       el,
       {
@@ -74,6 +79,7 @@ export class WavyUnderlineHeadingComponent {
         strokeDashoffset: 0,
         duration: 0.8,
         ease: 'power2.inOut',
+        autoRound: false,
         overwrite: 'auto',
       }
     );

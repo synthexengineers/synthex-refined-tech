@@ -21,15 +21,15 @@ const computedAriaLabel = ariaLabel || `${currentLang.toUpperCase()} / ${targetL
   href={targetHref}
   id="lang-toggle-btn"
   data-target-lang={targetLang}
-  class={`inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg text-xs font-code font-medium leading-none text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-brand-pistachio/50 transition-all cursor-pointer shadow-sm group active:scale-95 select-none shrink-0 box-border ${className}`}
+  class={`inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg text-xs font-mono font-medium leading-none text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-colors cursor-pointer shadow-sm group active:scale-95 select-none shrink-0 box-border ${className}`}
   aria-label={computedAriaLabel}
 >
-  <span class="w-1.5 h-1.5 rounded-full bg-brand-pistachio shrink-0"></span>
-  <span class="lang-current-label text-brand-pistachio font-bold">
+  <span class="w-1.5 h-1.5 rounded-full bg-pistachio shrink-0"></span>
+  <span class="lang-current-label text-pistachio font-bold">
     {currentLang.toUpperCase()}
   </span>
-  <span class="text-white/30 font-light">/</span>
-  <span class="lang-target-label text-white/40 group-hover:text-white transition-colors">
+  <span class="text-slate-300 font-light">/</span>
+  <span class="lang-target-label text-slate-400 group-hover:text-white transition-colors">
     {targetLang.toUpperCase()}
   </span>
 </a>

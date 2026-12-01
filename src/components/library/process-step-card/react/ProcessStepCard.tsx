@@ -18,7 +18,7 @@ export const ProcessStepCard: React.FC<ProcessStepCardProps> = ({
   className = '',
 }) => {
   return (
-    <article className={`p-8 rounded-3xl bg-slateSurface/80 border border-slateBorder hover:border-pistachio/40 transition-all duration-300 flex flex-col justify-between group shadow-sm font-sans h-full ${className}`}>
+    <article className={`p-8 rounded-3xl bg-slateSurface/80 border border-slateBorder hover:border-pistachio/40 transition-colors transition-shadow duration-300 flex flex-col justify-between group shadow-sm font-sans h-full ${className}`}>
       <div>
         <div className="flex items-center justify-between mb-6">
           <span className="text-2xl sm:text-3xl font-mono font-bold text-pistachio tracking-tight">

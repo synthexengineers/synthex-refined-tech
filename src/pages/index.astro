@@ -8,11 +8,13 @@ const components = componentsData.components;
 ---
 
 <CatalogLayout title="Base de Datos de Componentes">
-  <Header />
-  <FilterNavbar />
+  <div class="sticky top-0 z-40 bg-charcoal/95 border-b border-slateBorder md:backdrop-blur-md shadow-md">
+    <Header totalCount={components.length} />
+    <FilterNavbar />
+  </div>
 
   <!-- Rejilla Principal de Componentes (Estilo Bento Modular) -->
-  <main class="flex-1 px-6 md:px-8 py-8 max-w-7xl mx-auto w-full">
+  <main class="flex-1 px-4 sm:px-6 md:px-8 py-8 max-w-7xl mx-auto w-full">
     <div id="components-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
       <!-- Tarjetas renderizadas reactivamente por el script del cliente -->
     </div>
@@ -20,7 +22,7 @@ const components = componentsData.components;
     <!-- Estado Vacío -->
     <div id="empty-state" class="hidden flex-col items-center justify-center py-24 text-center">
       <div class="w-12 h-12 rounded-xl bg-slateSurface border border-slateBorder flex items-center justify-center text-muted mb-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
         </svg>
       </div>
@@ -29,16 +31,11 @@ const components = componentsData.components;
     </div>
   </main>
 
-  <!-- Curva Oculta para Soporte GSAP -->
-  <div class="hidden">
-    <svg viewBox="0 0 1440 320">
-      <path id="bouncy-path-demo" d="M 0,160 Q 720,160 1440,160 L 1440,320 L 0,320 Z"></path>
-    </svg>
-  </div>
-
   <!-- Toast Discreto y Legible de Confirmación -->
   <div
     id="toast"
+    role="status"
+    aria-live="polite"
     class="fixed bottom-6 right-6 z-50 hidden items-center gap-2.5 bg-slateSurface border border-slateBorder px-4 py-2.5 rounded-xl shadow-2xl text-xs md:text-sm font-mono text-white transition-all duration-200"
   >
     <span class="w-2 h-2 rounded-full bg-pistachio"></span>
@@ -62,13 +59,67 @@ const components = componentsData.components;
     let searchQuery = '';
 
     const registry = (window as any).__COMPONENTS_REGISTRY__ || [];
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isTouchOrMobile =
+      window.matchMedia('(pointer: coarse)').matches ||
+      window.matchMedia('(hover: none)').matches ||
+      navigator.maxTouchPoints > 0 ||
+      window.matchMedia('(max-width: 768px)').matches;
 
     // Temporizador global en vivo
     let timerSeconds = 1 * 3600 + 42 * 60 + 18;
     let timerPaused = false;
     let timerInterval: any = null;
 
+    function closeAllDropdowns() {
+      document.querySelectorAll<HTMLElement>('.js-anim-drop-menu').forEach((menu) => {
+        if (!menu.classList.contains('hidden')) {
+          menu.classList.add('hidden');
+          const box = menu.closest('.js-anim-dropdown-box');
+          box?.querySelector('.js-anim-drop-chevron')?.classList.remove('rotate-180');
+          box?.querySelector('.js-anim-drop-trigger')?.setAttribute('aria-expanded', 'false');
+          const parentCard = box?.closest('.group') as HTMLElement | null;
+          if (parentCard) parentCard.style.zIndex = '';
+        }
+      });
+
+      document.querySelectorAll<HTMLElement>('.js-ws-dropdown').forEach((menu) => {
+        if (!menu.classList.contains('hidden')) {
+          menu.classList.add('hidden');
+          const box = menu.closest('.js-workspace-switcher-container');
+          box?.querySelector('.js-ws-arrow')?.classList.remove('rotate-180');
+          box?.querySelector('.js-ws-trigger')?.setAttribute('aria-expanded', 'false');
+          const parentCard = box?.closest('.group') as HTMLElement | null;
+          if (parentCard) parentCard.style.zIndex = '';
+        }
+      });
+
+      document.querySelectorAll<HTMLElement>('.js-lang-drop-menu').forEach((menu) => {
+        if (!menu.classList.contains('hidden')) {
+          menu.classList.add('hidden');
+          const box = menu.closest('.js-lang-dropdown-box');
+          box?.querySelector('.js-lang-drop-chevron')?.classList.remove('rotate-180');
+          box?.querySelector('.js-lang-drop-trigger')?.setAttribute('aria-expanded', 'false');
+          const parentCard = box?.closest('.group') as HTMLElement | null;
+          if (parentCard) parentCard.style.zIndex = '';
+        }
+      });
+    }
+
+    function initGlobalDelegation() {
+      document.addEventListener('click', () => {
+        closeAllDropdowns();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeAllDropdowns();
+        }
+      });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      initGlobalDelegation();
       initFilters();
       renderGrid();
     });
@@ -168,10 +219,9 @@ const components = componentsData.components;
         const isWide =
           c.slug === 'table-ledger-row' ||
           c.slug === 'gsap-footer-bounce' ||
-          c.slug === 'gsap-preloader' ||
-          c.slug === 'magic-link-card';
+          c.slug === 'gsap-preloader';
 
-        card.className = `bg-charcoal-surface border border-slateBorder/80 rounded-xl overflow-visible flex flex-col h-full hover:border-pistachio/40 transition-all duration-200 group shadow-lg relative ${
+        card.className = `bg-charcoal-surface border border-slateBorder/80 rounded-xl overflow-visible flex flex-col h-full hover:border-pistachio/40 transition-colors transition-shadow duration-200 group shadow-lg relative ${
           isWide ? 'col-span-1 md:col-span-2' : 'col-span-1'
         }`;
 
@@ -179,19 +229,19 @@ const components = componentsData.components;
         let previewHtml = '';
         if (c.slug === 'button-primary') {
           previewHtml = `
-            <button class="bg-pistachio text-charcoal hover:bg-pistachio-hover px-5 py-2.5 rounded-lg font-medium text-sm transition-colors shadow-sm active:scale-95 cursor-pointer font-sans js-action-btn" data-msg="Acción confirmada">
+            <button type="button" class="bg-pistachio text-charcoal hover:bg-pistachio-hover px-5 py-2.5 rounded-lg font-medium text-sm transition-colors shadow-sm active:scale-95 cursor-pointer font-sans js-action-btn" data-msg="Acción confirmada">
               Confirmar Acción
             </button>
           `;
         } else if (c.slug === 'button-secondary') {
           previewHtml = `
-            <button class="bg-slateSurface text-white border border-slateBorder hover:bg-slateBorder px-5 py-2.5 rounded-lg font-medium text-sm transition-colors cursor-pointer font-sans js-action-btn" data-msg="Operación cancelada">
+            <button type="button" class="bg-slateSurface text-white border border-slateBorder hover:bg-slateBorder px-5 py-2.5 rounded-lg font-medium text-sm transition-colors cursor-pointer font-sans js-action-btn" data-msg="Operación cancelada">
               Cancelar
             </button>
           `;
         } else if (c.slug === 'button-outline') {
           previewHtml = `
-            <button class="bg-transparent text-pistachio border border-pistachio/70 hover:bg-pistachio/10 px-5 py-2.5 rounded-lg font-medium text-sm transition-colors cursor-pointer font-sans js-action-btn" data-msg="Exportando registro de ledger...">
+            <button type="button" class="bg-transparent text-pistachio border border-pistachio/70 hover:bg-pistachio/10 px-5 py-2.5 rounded-lg font-medium text-sm transition-colors cursor-pointer font-sans js-action-btn" data-msg="Exportando registro de ledger...">
               Exportar Ledger
             </button>
           `;
@@ -205,9 +255,12 @@ const components = componentsData.components;
           `;
         } else if (c.slug === 'command-k-trigger') {
           previewHtml = `
-            <button id="demo-command-k-btn" type="button" class="flex items-center justify-between gap-4 bg-slateSurface text-muted border border-slateBorder hover:border-pistachio/60 hover:text-white px-4 py-2.5 rounded-lg text-sm transition-colors w-60 cursor-pointer shadow-sm active:scale-95">
-              <span>Buscar...</span>
-              <kbd class="bg-charcoal border border-slateBorder text-xs px-2 py-0.5 rounded text-white font-mono">Ctrl K</kbd>
+            <button id="demo-command-k-btn" type="button" class="inline-flex items-center gap-2 h-8 px-3 rounded-lg text-xs font-mono leading-none text-muted hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-colors cursor-pointer shadow-sm shrink-0 group active:scale-95 box-border">
+              <svg class="w-3.5 h-3.5 text-pistachio" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <span class="text-white/80 group-hover:text-white transition-colors">Buscar...</span>
+              <kbd class="inline-flex items-center justify-center h-5 px-1.5 text-xs font-mono leading-none bg-charcoal border border-slateBorder rounded text-white/70 shadow-inner">⌘K</kbd>
             </button>
           `;
         } else if (c.slug === 'metric-card') {
@@ -221,7 +274,7 @@ const components = componentsData.components;
         } else if (c.slug === 'badge-status') {
           previewHtml = `
             <div class="flex flex-col items-center gap-2">
-              <button id="demo-badge-status" type="button" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs md:text-sm font-mono bg-slateSurface border border-slateBorder hover:border-slateBorder shadow-sm cursor-pointer active:scale-95 transition-all select-none" title="Haz clic para alternar estado">
+              <button id="demo-badge-status" type="button" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs md:text-sm font-mono bg-slateSurface border border-slateBorder hover:border-slateBorder shadow-sm cursor-pointer active:scale-95 transition-colors select-none" title="Haz clic para alternar estado">
                 <span class="w-2 h-2 rounded-full bg-pistachio"></span>
                 <span class="text-pistachio">Ledger Sellado</span>
               </button>
@@ -231,7 +284,7 @@ const components = componentsData.components;
         } else if (c.slug === 'input-text') {
           previewHtml = `
             <div class="flex flex-col gap-1.5">
-              <input id="demo-input-text" type="text" value="B12345678" class="bg-charcoal border border-slateBorder focus:border-pistachio focus:outline-none text-white px-3.5 py-2 rounded-lg text-sm font-mono w-56 placeholder-muted shadow-inner transition-colors" placeholder="B12345678" />
+              <input id="demo-input-text" type="text" value="B12345678" aria-label="CIF de ejemplo" class="bg-charcoal border border-slateBorder focus:border-pistachio focus:outline-none text-white px-3.5 py-2 rounded-lg text-sm font-mono w-56 placeholder-muted shadow-inner transition-colors" placeholder="B12345678" />
               <span id="demo-input-feedback" class="text-xs font-mono text-muted">CIF verificado con formato legal</span>
             </div>
           `;
@@ -255,14 +308,29 @@ const components = componentsData.components;
           `;
         } else if (c.slug === 'manifesto-icon-box') {
           previewHtml = `
-            <div class="w-12 h-12 rounded-xl bg-pistachio flex items-center justify-center shadow-md select-none">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="26" height="26">
-                <g stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(41, 56)">
-                  <polyline points="40,24 14,46 40,68" />
-                  <line x1="53" y1="72" x2="69" y2="20" />
-                  <polyline points="82,24 108,46 82,68" />
-                </g>
-              </svg>
+            <div class="flex items-center gap-3 select-none">
+              <div class="w-12 h-12 rounded-2xl bg-charcoal border border-pistachio/30 flex items-center justify-center text-pistachio shadow-sm">
+                <svg viewBox="0 0 120 100" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <g transform="translate(1, 4)">
+                    <polyline points="38,26 12,50 38,74" />
+                    <line x1="52" y1="76" x2="68" y2="24" />
+                    <polyline points="82,26 108,50 82,74" />
+                  </g>
+                </svg>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-charcoal border border-pistachio/30 flex items-center justify-center text-pistachio shadow-sm">
+                <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="M12 2v20" stroke-dasharray="3 3" opacity="0.4" />
+                </svg>
+              </div>
+              <div class="w-12 h-12 rounded-2xl bg-pistachio border border-pistachio flex items-center justify-center text-charcoal shadow-sm">
+                <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+                  <circle cx="12" cy="16" r="1.5" />
+                </svg>
+              </div>
             </div>
           `;
         } else if (c.slug === 'workspace-switcher') {
@@ -271,7 +339,9 @@ const components = componentsData.components;
             <div class="relative inline-block js-workspace-switcher-container">
               <button
                 type="button"
-                class="js-ws-trigger flex items-center gap-2.5 bg-charcoal border border-slateBorder hover:border-pistachio/40 px-4 py-2.5 rounded-xl text-white text-sm cursor-pointer shadow-inner transition-all select-none group"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                class="js-ws-trigger flex items-center gap-2.5 bg-charcoal border border-slateBorder hover:border-pistachio/40 px-4 py-2.5 rounded-xl text-white text-sm cursor-pointer shadow-inner transition-colors select-none group"
               >
                 <div class="w-6 h-6 rounded-lg overflow-hidden flex-shrink-0">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
@@ -411,19 +481,19 @@ const components = componentsData.components;
         } else if (c.slug === 'gsap-footer-bounce') {
           previewHtml = `
             <div class="w-full flex flex-col items-center gap-3">
-              <div class="w-full h-16 bg-charcoal border border-slateBorder rounded-xl overflow-hidden flex items-center justify-center cursor-pointer js-bounce-trigger relative group/bounce">
-                <svg class="w-full h-12" viewBox="0 0 1440 320" preserveAspectRatio="none">
-                  <path class="js-bounce-path" fill="#E0F9B5" d="M 0,160 Q 720,160 1440,160 L 1440,320 L 0,320 Z"></path>
+              <div class="w-full h-20 bg-charcoal border border-slateBorder rounded-xl overflow-hidden flex items-center justify-center cursor-pointer js-bounce-trigger relative group/bounce">
+                <svg class="w-full h-full" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="js-bounce-path" fill="#E0F9B5" d="M 0,120 Q 720,120 1440,120 L 1440,320 L 0,320 Z"></path>
                 </svg>
-                <span class="absolute text-xs font-mono text-charcoal font-bold opacity-80 group-hover/bounce:opacity-100 transition-opacity">
+                <span class="relative z-10 px-3 py-1 rounded-full bg-charcoal text-pistachio border border-pistachio/30 text-xs font-mono font-semibold shadow-sm">
                   Rebote Elástico GSAP
                 </span>
               </div>
               <button
                 type="button"
-                class="js-bounce-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slateSurface hover:bg-slateBorder text-white border border-slateBorder hover:border-pistachio/50 text-xs font-mono transition-all cursor-pointer shadow-sm active:scale-95"
+                class="js-bounce-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slateSurface hover:bg-slateBorder text-white border border-slateBorder hover:border-pistachio/50 text-xs font-mono transition-colors cursor-pointer shadow-sm active:scale-95"
               >
-                <svg class="w-3.5 h-3.5 text-pistachio" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-3.5 h-3.5 text-pistachio" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
                 </svg>
                 <span>Recargar animación</span>
@@ -433,7 +503,7 @@ const components = componentsData.components;
         } else if (c.slug === 'gsap-magnetic-button') {
           previewHtml = `
             <div class="flex flex-col items-center gap-3">
-              <button class="js-mag-btn px-5 py-2.5 rounded-lg bg-slateSurface text-white border border-slateBorder text-sm font-medium hover:border-pistachio transition-colors relative cursor-pointer select-none shadow-sm font-sans flex items-center gap-2">
+              <button type="button" class="js-mag-btn px-5 py-2.5 rounded-lg bg-slateSurface text-white border border-slateBorder text-sm font-medium hover:border-pistachio transition-colors relative cursor-pointer select-none shadow-sm font-sans flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-pistachio"></span>
                 <span>Imán GSAP</span>
               </button>
@@ -624,13 +694,13 @@ const components = componentsData.components;
             <div class="flex flex-col items-center gap-2 select-none font-sans">
               <button
                 type="button"
-                class="js-lang-pill-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-all cursor-pointer shadow-sm group active:scale-95 select-none"
+                class="js-lang-pill-btn inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg text-xs font-mono font-medium leading-none text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-colors cursor-pointer shadow-sm group active:scale-95 select-none box-border"
                 aria-label="Cambiar idioma / Switch language"
               >
                 <span class="w-1.5 h-1.5 rounded-full bg-pistachio shrink-0"></span>
                 <span class="js-pill-es text-pistachio font-bold">ES</span>
-                <span class="text-white/30 font-light">/</span>
-                <span class="js-pill-en text-white/40 group-hover:text-white transition-colors">EN</span>
+                <span class="text-slate-300 font-light">/</span>
+                <span class="js-pill-en text-slate-400 group-hover:text-white transition-colors">EN</span>
               </button>
               <span class="text-xs font-mono text-muted">Clic para alternar idioma</span>
             </div>
@@ -640,7 +710,7 @@ const components = componentsData.components;
             <div class="relative inline-block text-left shrink-0 font-sans js-lang-dropdown-box">
               <button
                 type="button"
-                class="js-lang-drop-trigger flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-all cursor-pointer shadow-sm group select-none"
+                class="js-lang-drop-trigger flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-colors cursor-pointer shadow-sm group select-none"
                 aria-haspopup="listbox"
                 aria-expanded="false"
               >
@@ -667,28 +737,37 @@ const components = componentsData.components;
           `;
         } else if (c.slug === 'client-trust-card') {
           previewHtml = `
-            <div class="w-full max-w-xs font-sans">
+            <div class="w-full max-w-sm font-sans text-left">
               <a
-                href="https://sd-kpi.com/"
+                href="https://example.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group inline-flex items-center gap-4 px-5 py-3 rounded-2xl bg-slateSurface/60 border border-slateBorder hover:border-pistachio/50 hover:bg-slateCard/80 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 shadow-sm cursor-pointer w-full"
+                class="group block rounded-2xl bg-slateSurface/70 border border-slateBorder hover:border-pistachio/40 p-4 shadow-sm transition-colors transition-shadow duration-300"
               >
-                <img
-                  src="/brand/sd-m-logo-dark.png"
-                  alt="SD-M GmbH"
-                  class="h-6 w-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity"
-                  width="90"
-                  height="30"
-                  loading="lazy"
-                />
-                <div class="text-left border-l border-slateBorder/60 pl-3.5">
-                  <span class="block font-display font-bold text-sm text-white group-hover:text-pistachio transition-colors leading-tight">
-                    SD-M GmbH
+                <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slateBorder">
+                  <span class="font-mono text-xs uppercase tracking-widest text-pistachio font-semibold">
+                    Caso en producción
                   </span>
-                  <span class="block text-xs font-sans text-muted leading-tight mt-0.5">
-                    Alemania
+                  <span aria-hidden="true" class="font-mono text-xs text-muted group-hover:text-pistachio transition-colors">
+                    ↗
                   </span>
+                </div>
+                <div class="grid grid-cols-12 gap-3 items-center">
+                  <div class="col-span-4 bg-charcoal/90 border border-slateBorder group-hover:border-pistachio/25 rounded-xl p-3 flex items-center justify-center min-h-16 transition-colors">
+                    <svg class="w-7 h-7 text-pistachio" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                      <rect x="2" y="2" width="28" height="28" rx="8" stroke="#E0F9B5" stroke-opacity="0.35" stroke-width="1.5" />
+                      <path d="M8 21L13 15L17 18L24 10" stroke="#E0F9B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                      <circle cx="24" cy="10" r="2" fill="#E0F9B5" />
+                    </svg>
+                  </div>
+                  <div class="col-span-8 flex flex-col gap-1">
+                    <span class="font-display font-bold text-sm text-white group-hover:text-pistachio transition-colors leading-snug">
+                      Acme Industrial GmbH
+                    </span>
+                    <span class="text-xs text-white/75 font-sans leading-relaxed line-clamp-2">
+                      Analítica operativa B2B en producción con alta disponibilidad.
+                    </span>
+                  </div>
                 </div>
               </a>
             </div>
@@ -809,11 +888,74 @@ const components = componentsData.components;
               </div>
             </div>
           `;
+        } else if (c.slug === 'command-palette-modal') {
+          previewHtml = `
+            <div class="w-full max-w-xs bg-charcoal border border-slateBorder rounded-xl overflow-hidden shadow-xl text-left font-sans">
+              <div class="px-3.5 py-2.5 flex items-center gap-2.5 border-b border-slateBorder">
+                <svg class="w-4 h-4 text-pistachio shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input type="text" placeholder="Buscar comando..." aria-label="Filtrar comandos de demo" class="js-cmd-demo-input w-full bg-transparent text-xs text-white placeholder-muted focus:outline-none" />
+                <kbd class="px-1.5 py-0.5 text-xs font-mono text-white/70 bg-slateSurface border border-slateBorder rounded">ESC</kbd>
+              </div>
+              <div class="p-1.5 space-y-1">
+                <button type="button" class="js-cmd-demo-item js-action-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs text-white/80 hover:text-white hover:bg-slateSurface transition-colors cursor-pointer" data-msg="Navegando al Panel Principal">
+                  <span>Ir al Panel Principal</span>
+                  <span class="font-mono text-muted">#overview</span>
+                </button>
+                <button type="button" class="js-cmd-demo-item js-action-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs text-white/80 hover:text-white hover:bg-slateSurface transition-colors cursor-pointer" data-msg="Hash SHA-256 copiado">
+                  <span>Copiar hash SHA-256</span>
+                  <span class="font-mono text-pistachio">Clipboard</span>
+                </button>
+              </div>
+            </div>
+          `;
+        } else if (c.slug === 'smooth-accordion') {
+          previewHtml = `
+            <div class="w-full max-w-xs space-y-2 font-sans text-left">
+              <details class="group rounded-xl bg-slateSurface/70 border border-slateBorder hover:border-pistachio/30 transition-colors overflow-hidden" open>
+                <summary class="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer select-none list-none text-xs font-display font-bold text-white group-open:text-pistachio">
+                  <span>¿Cómo se sella el ledger?</span>
+                  <svg class="w-3.5 h-3.5 text-muted group-open:text-pistachio group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </summary>
+                <div class="px-3.5 pb-3 pt-1.5 text-xs text-white/80 border-t border-slateBorder/50">
+                  Encadenamiento SHA-256 verificable por bloque.
+                </div>
+              </details>
+              <details class="group rounded-xl bg-slateSurface/70 border border-slateBorder hover:border-pistachio/30 transition-colors overflow-hidden">
+                <summary class="px-3.5 py-2.5 flex items-center justify-between gap-2 cursor-pointer select-none list-none text-xs font-display font-bold text-white group-open:text-pistachio">
+                  <span>¿Cumple WCAG AA?</span>
+                  <svg class="w-3.5 h-3.5 text-muted group-open:text-pistachio group-open:rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </summary>
+                <div class="px-3.5 pb-3 pt-1.5 text-xs text-white/80 border-t border-slateBorder/50">
+                  Sí, todos los tokens mantienen contraste verificado.
+                </div>
+              </details>
+            </div>
+          `;
+        } else if (c.slug === 'sliding-pill-tabs') {
+          previewHtml = `
+            <nav class="relative inline-flex items-center p-1 rounded-full bg-slateSurface border border-slateBorder shadow-sm font-sans gap-1 js-demo-tabs" role="tablist" aria-label="Pestañas de demostración">
+              <button type="button" role="tab" aria-selected="true" class="js-demo-tab-btn px-3 py-1.5 rounded-full text-xs font-display font-bold bg-pistachio text-charcoal transition-colors cursor-pointer whitespace-nowrap">
+                Ingeniería
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="js-demo-tab-btn px-3 py-1.5 rounded-full text-xs font-display font-bold text-white/70 hover:text-white transition-colors cursor-pointer whitespace-nowrap">
+                Seguridad
+              </button>
+              <button type="button" role="tab" aria-selected="false" class="js-demo-tab-btn px-3 py-1.5 rounded-full text-xs font-display font-bold text-white/70 hover:text-white transition-colors cursor-pointer whitespace-nowrap">
+                Soporte
+              </button>
+            </nav>
+          `;
         }
 
         // Botones de framework disponibles en el footer
         let fwButtons = '';
-        const frameworks = ['angular', 'react', 'html'];
+        const frameworks = ['angular', 'react', 'astro', 'html'];
 
         frameworks.forEach((fw) => {
           const fwData = c.frameworks && c.frameworks[fw];
@@ -821,13 +963,14 @@ const components = componentsData.components;
             const label = fw.toUpperCase();
             const isAngular = fw === 'angular';
             fwButtons += `
-              <button 
+              <button
+                type="button"
                 data-slug="${c.slug}"
                 data-fw="${fw}"
-                class="js-copy-btn px-2.5 py-1.5 rounded-md bg-slateSurface hover:bg-pistachio hover:text-charcoal border border-slateBorder text-xs font-mono font-semibold transition-all flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm group-copy"
+                class="js-copy-btn px-2.5 py-1.5 rounded-md bg-slateSurface hover:bg-pistachio hover:text-charcoal border border-slateBorder text-xs font-mono font-semibold transition-colors flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm group/copy"
                 title="Copiar snippet para ${label}"
               >
-                <span class="${isAngular ? 'text-pistachio font-bold group-copy-hover:text-charcoal' : 'text-muted'}">✓</span>
+                <span class="${isAngular ? 'text-pistachio font-bold group-hover/copy:text-charcoal' : 'text-muted group-hover/copy:text-charcoal'}">✓</span>
                 <span>${label}</span>
               </button>
             `;
@@ -893,22 +1036,43 @@ const components = componentsData.components;
         });
       });
 
-      // SELECTOR DESPLEGABLE PRIMARIO
-      const demoSelects = document.querySelectorAll('.js-demo-select');
-      demoSelects.forEach((sel) => {
-        sel.addEventListener('change', (e) => {
-          const target = e.target as HTMLSelectElement;
-          const text = target.options[target.selectedIndex]?.text;
-          showToast(`Opción seleccionada: ${text}`);
-        });
-      });
-
       // DIÁLOGO MODAL DEMO
       const modalBtns = document.querySelectorAll('.js-modal-demo-btn');
       modalBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const msg = (btn as HTMLElement).getAttribute('data-msg') || 'Diálogo';
           showToast(msg);
+        });
+      });
+
+      // PALETA DE COMANDOS DEMO (FILTRADO REACTIVO)
+      const cmdDemoInput = document.querySelector('.js-cmd-demo-input') as HTMLInputElement | null;
+      if (cmdDemoInput) {
+        const cmdItems = cmdDemoInput.closest('.grid-canvas')?.querySelectorAll<HTMLElement>('.js-cmd-demo-item') || [];
+        cmdDemoInput.addEventListener('input', () => {
+          const q = cmdDemoInput.value.trim().toLowerCase();
+          cmdItems.forEach((item) => {
+            const txt = item.textContent?.toLowerCase() || '';
+            item.style.display = !q || txt.includes(q) ? 'flex' : 'none';
+          });
+        });
+      }
+
+      // PESTAÑAS CON CÁPSULA DESLIZANTE DEMO
+      document.querySelectorAll('.js-demo-tabs').forEach((tablist) => {
+        const tabBtns = tablist.querySelectorAll<HTMLButtonElement>('.js-demo-tab-btn');
+        tabBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            tabBtns.forEach((b) => {
+              b.setAttribute('aria-selected', 'false');
+              b.classList.remove('bg-pistachio', 'text-charcoal');
+              b.classList.add('text-white/70');
+            });
+            btn.setAttribute('aria-selected', 'true');
+            btn.classList.add('bg-pistachio', 'text-charcoal');
+            btn.classList.remove('text-white/70');
+            showToast(`Pestaña activa: ${btn.textContent?.trim()}`);
+          });
         });
       });
 
@@ -919,11 +1083,16 @@ const components = componentsData.components;
           const card = btn.closest('.grid-canvas') || btn.parentElement;
           const path = card?.querySelector('.js-wavy-path-demo') as SVGPathElement | null;
           if (path) {
-            const length = Math.ceil(path.getTotalLength()) + 20;
+            let length = 320;
+            try {
+              length = Math.ceil(path.getTotalLength()) + 20;
+            } catch {
+              length = 320;
+            }
             gsap.fromTo(
               path,
               { strokeDasharray: length, strokeDashoffset: length },
-              { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut', overwrite: 'auto' }
+              { strokeDashoffset: 0, duration: 0.8, ease: 'power2.inOut', autoRound: false, overwrite: 'auto' }
             );
             showToast('Animación de subrayado reproducida');
           }
@@ -945,14 +1114,12 @@ const components = componentsData.components;
           trigger.addEventListener('click', (e) => {
             e.stopPropagation();
             const isHidden = menu.classList.contains('hidden');
+            closeAllDropdowns();
             if (isHidden) {
               menu.classList.remove('hidden');
               chevron.classList.add('rotate-180');
+              trigger.setAttribute('aria-expanded', 'true');
               if (parentCard) parentCard.style.zIndex = '50';
-            } else {
-              menu.classList.add('hidden');
-              chevron.classList.remove('rotate-180');
-              if (parentCard) parentCard.style.zIndex = '';
             }
           });
 
@@ -976,17 +1143,10 @@ const components = componentsData.components;
               });
               menu.classList.add('hidden');
               chevron.classList.remove('rotate-180');
+              trigger.setAttribute('aria-expanded', 'false');
               if (parentCard) parentCard.style.zIndex = '';
               showToast(`Entorno activo: ${name}`);
             });
-          });
-
-          document.addEventListener('click', () => {
-            if (!menu.classList.contains('hidden')) {
-              menu.classList.add('hidden');
-              chevron.classList.remove('rotate-180');
-              if (parentCard) parentCard.style.zIndex = '';
-            }
           });
         }
       });
@@ -1004,14 +1164,12 @@ const components = componentsData.components;
         wsTrigger.addEventListener('click', (e) => {
           e.stopPropagation();
           const isHidden = wsDropdown.classList.contains('hidden');
+          closeAllDropdowns();
           if (isHidden) {
             wsDropdown.classList.remove('hidden');
             wsArrow.classList.add('rotate-180');
+            wsTrigger.setAttribute('aria-expanded', 'true');
             if (wsCard) wsCard.style.zIndex = '50';
-          } else {
-            wsDropdown.classList.add('hidden');
-            wsArrow.classList.remove('rotate-180');
-            if (wsCard) wsCard.style.zIndex = '';
           }
         });
 
@@ -1038,16 +1196,10 @@ const components = componentsData.components;
 
             wsDropdown.classList.add('hidden');
             wsArrow.classList.remove('rotate-180');
+            wsTrigger.setAttribute('aria-expanded', 'false');
+            if (wsCard) wsCard.style.zIndex = '';
             showToast(`Workspace activo: ${wsName}`);
           });
-        });
-
-        // Cerrar dropdown al hacer clic fuera
-        document.addEventListener('click', () => {
-          if (!wsDropdown.classList.contains('hidden')) {
-            wsDropdown.classList.add('hidden');
-            wsArrow.classList.remove('rotate-180');
-          }
         });
       }
 
@@ -1061,14 +1213,14 @@ const components = componentsData.components;
           const en = btn.querySelector('.js-pill-en');
           if (cur === 'ES') {
             es?.classList.add('text-pistachio', 'font-bold');
-            es?.classList.remove('text-white/40');
+            es?.classList.remove('text-slate-400');
             en?.classList.remove('text-pistachio', 'font-bold');
-            en?.classList.add('text-white/40');
+            en?.classList.add('text-slate-400');
           } else {
             en?.classList.add('text-pistachio', 'font-bold');
-            en?.classList.remove('text-white/40');
+            en?.classList.remove('text-slate-400');
             es?.classList.remove('text-pistachio', 'font-bold');
-            es?.classList.add('text-white/40');
+            es?.classList.add('text-slate-400');
           }
           showToast(`Idioma cambiado a: ${cur}`);
         });
@@ -1089,14 +1241,12 @@ const components = componentsData.components;
           trigger.addEventListener('click', (e) => {
             e.stopPropagation();
             const isHidden = menu.classList.contains('hidden');
+            closeAllDropdowns();
             if (isHidden) {
               menu.classList.remove('hidden');
               chevron.classList.add('rotate-180');
+              trigger.setAttribute('aria-expanded', 'true');
               if (parentCard) parentCard.style.zIndex = '50';
-            } else {
-              menu.classList.add('hidden');
-              chevron.classList.remove('rotate-180');
-              if (parentCard) parentCard.style.zIndex = '';
             }
           });
 
@@ -1122,17 +1272,10 @@ const components = componentsData.components;
 
               menu.classList.add('hidden');
               chevron.classList.remove('rotate-180');
+              trigger.setAttribute('aria-expanded', 'false');
               if (parentCard) parentCard.style.zIndex = '';
               showToast(`Idioma seleccionado: ${langCode}`);
             });
-          });
-
-          document.addEventListener('click', () => {
-            if (!menu.classList.contains('hidden')) {
-              menu.classList.add('hidden');
-              chevron.classList.remove('rotate-180');
-              if (parentCard) parentCard.style.zIndex = '';
-            }
           });
         }
       });
@@ -1248,9 +1391,9 @@ const components = componentsData.components;
         });
       }
 
-      // ANIMACIÓN DE BOTÓN MAGNÉTICO GSAP
+      // ANIMACIÓN DE BOTÓN MAGNÉTICO GSAP (Solo desktop y sin reduced-motion)
       const magBtn = document.querySelector('.js-mag-btn') as HTMLElement;
-      if (magBtn) {
+      if (magBtn && !isTouchOrMobile && !prefersReducedMotion) {
         const xTo = gsap.quickTo(magBtn, 'x', { duration: 0.3, ease: 'power2.out' });
         const yTo = gsap.quickTo(magBtn, 'y', { duration: 0.3, ease: 'power2.out' });
 
@@ -1268,30 +1411,32 @@ const components = componentsData.components;
         });
       }
 
-      // ANIMACIÓN DE REBOTE DE FOOTER GSAP
+      // ANIMACIÓN DE REBOTE DE FOOTER GSAP (Solo desktop y sin reduced-motion)
       const bounceTrigger = document.querySelector('.js-bounce-trigger');
       const bounceBtn = document.querySelector('.js-bounce-btn');
       const bouncePath = document.querySelector('.js-bounce-path');
 
       const playBounce = () => {
-        if (!bouncePath) return;
+        if (!bouncePath || isTouchOrMobile || prefersReducedMotion) return;
         gsap.fromTo(
           bouncePath,
-          { attr: { d: 'M 0,160 Q 720,310 1440,160 L 1440,320 L 0,320 Z' } },
+          { attr: { d: 'M 0,120 Q 720,280 1440,120 L 1440,320 L 0,320 Z' } },
           {
             duration: 2.2,
-            attr: { d: 'M 0,160 Q 720,160 1440,160 L 1440,320 L 0,320 Z' },
+            attr: { d: 'M 0,120 Q 720,120 1440,120 L 1440,320 L 0,320 Z' },
             ease: 'elastic.out(1.8, 0.22)',
             overwrite: 'auto',
           }
         );
       };
 
-      if (bounceTrigger) bounceTrigger.addEventListener('click', playBounce);
-      if (bounceBtn) bounceBtn.addEventListener('click', playBounce);
+      if (!isTouchOrMobile && !prefersReducedMotion) {
+        if (bounceTrigger) bounceTrigger.addEventListener('click', playBounce);
+        if (bounceBtn) bounceBtn.addEventListener('click', playBounce);
 
-      if (bouncePath) {
-        setTimeout(playBounce, 300);
+        if (bouncePath) {
+          setTimeout(playBounce, 300);
+        }
       }
 
       // ANIMACIÓN DE PRECARGA OFICIAL SYNTHEX (MorphSVG)
@@ -1357,7 +1502,9 @@ const components = componentsData.components;
       const preloaderSvg = document.getElementById('cat-preloader-svg');
       if (preloaderSvg) {
         preloaderSvg.addEventListener('click', playPreload);
-        setTimeout(playPreload, 250);
+        if (!prefersReducedMotion && !isTouchOrMobile) {
+          setTimeout(playPreload, 250);
+        }
       }
     }
 

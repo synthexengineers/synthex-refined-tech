@@ -5,7 +5,7 @@ import { Component, ChangeDetectionStrategy, input } from '@angular/core';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <article class="p-8 rounded-3xl bg-slateSurface/80 border border-slateBorder hover:border-pistachio/40 transition-all duration-300 flex flex-col justify-between group shadow-sm font-sans h-full">
+    <article class="p-8 rounded-3xl bg-slateSurface/80 border border-slateBorder hover:border-pistachio/40 transition-colors transition-shadow duration-300 flex flex-col justify-between group shadow-sm font-sans h-full">
       <div>
         <div class="flex items-center justify-between mb-6">
           <span class="text-2xl sm:text-3xl font-mono font-bold text-pistachio tracking-tight">

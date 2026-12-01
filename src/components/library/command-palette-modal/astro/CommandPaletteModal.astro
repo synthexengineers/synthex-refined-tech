@@ -1,0 +1,243 @@
+---
+export interface CommandPaletteItem {
+  id: string;
+  category: string;
+  label: string;
+  hint?: string;
+  href?: string;
+  copyValue?: string;
+  action?: string;
+}
+
+interface Props {
+  items?: CommandPaletteItem[];
+  placeholder?: string;
+  emptyText?: string;
+  ariaLabel?: string;
+  toastCopiedText?: string;
+  className?: string;
+}
+
+const defaultItems: CommandPaletteItem[] = [
+  { id: 'nav-overview', category: 'Navegación', label: 'Ir al Panel Principal', hint: '#overview', href: '#overview' },
+  { id: 'nav-ledger', category: 'Navegación', label: 'Abrir Registro Criptográfico', hint: '#ledger', href: '#ledger' },
+  { id: 'act-copy-hash', category: 'Acciones', label: 'Copiar último hash SHA-256', hint: 'Clipboard', copyValue: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855' },
+  { id: 'act-export', category: 'Acciones', label: 'Exportar resumen mensual', hint: 'CSV / PDF', action: 'export-report' },
+];
+
+const {
+  items = defaultItems,
+  placeholder = 'Buscar comandos, secciones o copiar tokens...',
+  emptyText = 'Sin resultados para',
+  ariaLabel = 'Paleta de comandos Spotlight',
+  toastCopiedText = 'Copiado al portapapeles',
+  className = '',
+} = Astro.props;
+
+const grouped = items.reduce<Record<string, CommandPaletteItem[]>>((acc, item) => {
+  if (!acc[item.category]) acc[item.category] = [];
+  acc[item.category].push(item);
+  return acc;
+}, {});
+---
+
+<div
+  id="srt-cmd-palette-backdrop"
+  class={`fixed inset-0 z-50 bg-black/75 backdrop-blur-md hidden items-start justify-center pt-20 sm:pt-28 p-4 transition-opacity duration-200 font-sans ${className}`}
+  role="dialog"
+  aria-modal="true"
+  aria-label={ariaLabel}
+  data-toast-copied={toastCopiedText}
+>
+  <div
+    id="srt-cmd-palette-modal"
+    class="w-full max-w-xl bg-charcoal border border-slateBorder rounded-2xl shadow-2xl overflow-hidden transform scale-95 transition-transform duration-200"
+  >
+    <div class="px-5 py-4 flex items-center gap-3">
+      <svg class="w-5 h-5 text-pistachio shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+      <input
+        type="text"
+        id="srt-cmd-palette-input"
+        placeholder={placeholder}
+        class="w-full bg-transparent text-base text-white placeholder-muted focus:outline-none font-sans"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <kbd class="hidden sm:inline-flex items-center justify-center h-5 px-2 text-xs font-mono text-white/70 bg-slateSurface border border-slateBorder rounded shrink-0">ESC</kbd>
+    </div>
+
+    <div id="srt-cmd-palette-results" class="max-h-80 overflow-y-auto p-2 space-y-1 border-t border-slateBorder">
+      {Object.entries(grouped).map(([category, groupItems]) => (
+        <div class="srt-cmd-group">
+          <div class="srt-cmd-category px-3 pt-2.5 pb-1 text-xs font-mono font-semibold tracking-wider text-muted uppercase">
+            {category}
+          </div>
+          {groupItems.map((item) =>
+            item.href ? (
+              <a
+                href={item.href}
+                class="srt-cmd-item flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-slateSurface transition-colors cursor-pointer"
+                data-label={item.label.toLowerCase()}
+              >
+                <span>{item.label}</span>
+                {item.hint && <span class="text-xs font-mono text-muted">{item.hint}</span>}
+              </a>
+            ) : (
+              <button
+                type="button"
+                class="srt-cmd-item w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-white/80 hover:text-white hover:bg-slateSurface transition-colors text-left cursor-pointer"
+                data-label={item.label.toLowerCase()}
+                data-copy-text={item.copyValue}
+                data-custom-action={item.action}
+              >
+                <span>{item.label}</span>
+                {item.hint && <span class="text-xs font-mono text-muted">{item.hint}</span>}
+              </button>
+            ),
+          )}
+        </div>
+      ))}
+
+      <div id="srt-cmd-empty-state" class="hidden py-8 px-4 text-center text-xs sm:text-sm text-muted font-mono">
+        <span>{emptyText}</span> "<span id="srt-cmd-empty-query" class="text-pistachio font-semibold"></span>"
+      </div>
+    </div>
+  </div>
+</div>
+
+<div
+  id="srt-cmd-toast"
+  class="hidden fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-full bg-pistachio text-charcoal text-xs sm:text-sm font-mono font-bold shadow-lg items-center gap-2"
+  role="status"
+  aria-live="polite"
+>
+  <svg class="w-4 h-4 text-charcoal shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+  </svg>
+  <span id="srt-cmd-toast-msg">{toastCopiedText}</span>
+</div>
+
+<script>
+  function initSrtCommandPalette() {
+    const backdrop = document.getElementById('srt-cmd-palette-backdrop');
+    const modal = document.getElementById('srt-cmd-palette-modal');
+    const input = document.getElementById('srt-cmd-palette-input') as HTMLInputElement | null;
+    const emptyState = document.getElementById('srt-cmd-empty-state');
+    const emptyQuery = document.getElementById('srt-cmd-empty-query');
+    const toast = document.getElementById('srt-cmd-toast');
+    const toastMsg = document.getElementById('srt-cmd-toast-msg');
+
+    if (!backdrop || !modal || (backdrop as any).__srtPaletteBound) return;
+    (backdrop as any).__srtPaletteBound = true;
+
+    let toastTimer: any = null;
+    function showToast(message: string) {
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('flex');
+        toast.classList.add('hidden');
+      }, 2200);
+    }
+
+    function filterItems(query: string) {
+      const term = query.trim().toLowerCase();
+      let visibleCount = 0;
+
+      backdrop!.querySelectorAll('.srt-cmd-group').forEach((group) => {
+        let groupVisible = 0;
+        group.querySelectorAll<HTMLElement>('.srt-cmd-item').forEach((item) => {
+          const text = item.getAttribute('data-label') || item.textContent?.toLowerCase() || '';
+          const match = !term || text.includes(term);
+          item.style.display = match ? 'flex' : 'none';
+          if (match) {
+            groupVisible++;
+            visibleCount++;
+          }
+        });
+        const header = group.querySelector<HTMLElement>('.srt-cmd-category');
+        if (header) header.style.display = groupVisible > 0 ? 'block' : 'none';
+      });
+
+      if (visibleCount === 0 && term) {
+        emptyState?.classList.remove('hidden');
+        if (emptyQuery) emptyQuery.textContent = term;
+      } else {
+        emptyState?.classList.add('hidden');
+      }
+    }
+
+    function openPalette() {
+      backdrop!.classList.remove('hidden');
+      backdrop!.classList.add('flex');
+      if (input) input.value = '';
+      filterItems('');
+      requestAnimationFrame(() => {
+        modal!.classList.remove('scale-95');
+        modal!.classList.add('scale-100');
+        input?.focus();
+      });
+    }
+
+    function closePalette() {
+      modal!.classList.remove('scale-100');
+      modal!.classList.add('scale-95');
+      setTimeout(() => {
+        backdrop!.classList.remove('flex');
+        backdrop!.classList.add('hidden');
+      }, 150);
+    }
+
+    document.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('[data-open-cmd]')) {
+        e.preventDefault();
+        openPalette();
+        return;
+      }
+      if (e.target === backdrop) {
+        closePalette();
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        backdrop.classList.contains('hidden') ? openPalette() : closePalette();
+      } else if (e.key === 'Escape' && !backdrop.classList.contains('hidden')) {
+        e.preventDefault();
+        closePalette();
+      }
+    });
+
+    input?.addEventListener('input', () => filterItems(input.value));
+
+    backdrop.querySelectorAll<HTMLElement>('[data-copy-text]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const val = btn.getAttribute('data-copy-text');
+        if (val && navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(val);
+        }
+        closePalette();
+        const label = backdrop.getAttribute('data-toast-copied') || 'Copiado al portapapeles';
+        showToast(label);
+      });
+    });
+
+    backdrop.querySelectorAll<HTMLElement>('[data-custom-action]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const action = btn.getAttribute('data-custom-action');
+        closePalette();
+        window.dispatchEvent(new CustomEvent('synthex:command-action', { detail: { action } }));
+      });
+    });
+  }
+
+  initSrtCommandPalette();
+  document.addEventListener('astro:page-load', initSrtCommandPalette);
+</script>

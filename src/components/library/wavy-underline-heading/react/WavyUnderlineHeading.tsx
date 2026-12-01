@@ -20,7 +20,12 @@ export const WavyUnderlineHeading: React.FC<WavyUnderlineHeadingProps> = ({
 
   const triggerAnimation = () => {
     if (!pathRef.current) return;
-    const length = Math.ceil(pathRef.current.getTotalLength()) + 20;
+    let length = 320;
+    try {
+      length = Math.ceil(pathRef.current.getTotalLength()) + 20;
+    } catch {
+      length = 320;
+    }
 
     gsap.fromTo(
       pathRef.current,
@@ -33,6 +38,7 @@ export const WavyUnderlineHeading: React.FC<WavyUnderlineHeadingProps> = ({
         strokeDashoffset: 0,
         duration: 0.8,
         ease: 'power2.inOut',
+        autoRound: false,
         overwrite: 'auto',
       }
     );

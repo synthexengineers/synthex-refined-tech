@@ -73,19 +73,19 @@ const distAstroComponentsDir = path.join(distAstroDir, 'components');
 fs.mkdirSync(distAstroComponentsDir, { recursive: true });
 
 const libraryDir = path.join(rootDir, 'src', 'components', 'library');
-const astroEntries = [
-  { slug: 'button-outline', file: 'ButtonOutline.astro', name: 'ButtonOutline' },
-  { slug: 'button-primary', file: 'ButtonPrimary.astro', name: 'ButtonPrimary' },
-  { slug: 'button-secondary', file: 'ButtonSecondary.astro', name: 'ButtonSecondary' },
-  { slug: 'client-trust-card', file: 'ClientTrustCard.astro', name: 'ClientTrustCard' },
-  { slug: 'gsap-footer-bounce', file: 'FooterBounceCurve.astro', name: 'FooterBounceCurve' },
-  { slug: 'gsap-preloader', file: 'Preloader.astro', name: 'Preloader' },
-  { slug: 'help-tooltip', file: 'HelpTooltip.astro', name: 'HelpTooltip' },
-  { slug: 'language-selector-pill', file: 'LanguageSelectorPill.astro', name: 'LanguageSelectorPill' },
-  { slug: 'process-step-card', file: 'ProcessStepCard.astro', name: 'ProcessStepCard' },
-  { slug: 'solution-bento-card', file: 'SolutionBentoCard.astro', name: 'SolutionBentoCard' },
-  { slug: 'wavy-underline-heading', file: 'WavyUnderlineHeading.astro', name: 'WavyUnderlineHeading' },
-];
+const astroEntries = fs
+  .readdirSync(libraryDir, { withFileTypes: true })
+  .filter((e) => e.isDirectory() && e.name !== 'angular' && e.name !== 'react' && e.name !== 'astro' && !e.name.startsWith('.'))
+  .map((e) => e.name)
+  .sort()
+  .flatMap((slug) => {
+    const astroDir = path.join(libraryDir, slug, 'astro');
+    if (!fs.existsSync(astroDir)) return [];
+    const astroFiles = fs.readdirSync(astroDir).filter((f) => f.endsWith('.astro'));
+    if (astroFiles.length === 0) return [];
+    const file = astroFiles[0];
+    return [{ slug, file, name: file.replace(/\.astro$/, '') }];
+  });
 
 for (const entry of astroEntries) {
   const srcFile = path.join(libraryDir, entry.slug, 'astro', entry.file);

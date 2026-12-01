@@ -1,8 +1,18 @@
 {
   "name": "@synthex-engineers/refined-tech",
   "type": "module",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Librería canónica de diseño, componentes multi-framework y catálogo interactivo Synthex Refined Tech",
+  "license": "MIT",
+  "author": "Synthex Engineers",
+  "homepage": "https://synthex-refined-tech.netlify.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/synthexengineers/synthex-refined-tech.git"
+  },
+  "bugs": {
+    "url": "https://github.com/synthexengineers/synthex-refined-tech/issues"
+  },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -11,7 +21,10 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "README.es.md",
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "exports": {
     ".": {

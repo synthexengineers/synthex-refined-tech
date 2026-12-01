@@ -3,30 +3,30 @@
   "slug": "client-trust-card",
   "name": "Tarjeta de Confianza Institucional",
   "category": "cards",
-  "description": "Tarjeta minimalista para acreditación de clientes institucionales con logotipo integrado con transparencia, razón social destacada, país y enlace directo a la empresa.",
+  "description": "Tarjeta editorial de caso en producción con cabecera kicker + flecha diagonal, rejilla de 12 columnas, caja oscura para logotipo corporativo, razón social y resumen técnico.",
   "frameworks": {
-    "html": {
-      "available": true,
-      "snippet": "<a\r\n  href=\"https://sd-kpi.com/\"\r\n  target=\"_blank\"\r\n  rel=\"noopener noreferrer\"\r\n  class=\"group inline-flex items-center gap-4 sm:gap-5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-slateSurface/60 border border-slateBorder hover:border-pistachio/50 hover:bg-slateCard/80 hover:scale-105 active:scale-95 transition-all duration-300 shadow-sm cursor-pointer font-sans\"\r\n  aria-label=\"SD-M GmbH - Alemania\"\r\n>\r\n  <img\r\n    src=\"/brand/sd-m-logo-dark.png\"\r\n    alt=\"SD-M GmbH\"\r\n    class=\"h-7 sm:h-8 w-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity\"\r\n    width=\"120\"\r\n    height=\"44\"\r\n    loading=\"lazy\"\r\n  />\r\n  <div class=\"text-left border-l border-slateBorder/60 pl-4 sm:pl-5\">\r\n    <span class=\"block font-display font-bold text-base sm:text-lg text-white group-hover:text-pistachio transition-colors leading-tight\">\r\n      SD-M GmbH\r\n    </span>\r\n    <span class=\"block text-sm font-sans text-muted leading-tight mt-0.5\">\r\n      Alemania\r\n    </span>\r\n  </div>\r\n</a>"
-    },
     "angular": {
       "available": true,
       "selector": "st-client-trust-card",
       "import": "import { ClientTrustCardComponent } from '@synthex-engineers/refined-tech/angular';",
-      "snippet": "<st-client-trust-card clientName=\"SD-M GmbH\" location=\"Alemania\" href=\"https://sd-kpi.com/\" logoSrc=\"/brand/sd-m-logo-dark.png\"></st-client-trust-card>"
+      "snippet": "<st-client-trust-card clientName=\"Acme Industrial GmbH\" kicker=\"Caso en producción\" summary=\"Plataforma B2B en producción.\" href=\"https://example.com\"></st-client-trust-card>"
     },
     "react": {
       "available": true,
       "component": "ClientTrustCard",
       "import": "import { ClientTrustCard } from '@synthex-engineers/refined-tech/react';",
-      "snippet": "<ClientTrustCard clientName=\"SD-M GmbH\" location=\"Alemania\" href=\"https://sd-kpi.com/\" logoSrc=\"/brand/sd-m-logo-dark.png\" />"
+      "snippet": "<ClientTrustCard clientName=\"Acme Industrial GmbH\" kicker=\"Caso en producción\" summary=\"Plataforma B2B en producción.\" href=\"https://example.com\" />"
     },
     "astro": {
       "available": true,
       "component": "ClientTrustCard",
       "import": "import { ClientTrustCard } from '@synthex-engineers/refined-tech/astro';",
-      "snippet": "<ClientTrustCard />"
+      "snippet": "<ClientTrustCard clientName=\"Acme Industrial GmbH\" kicker=\"Caso en producción\" summary=\"Plataforma B2B en producción.\" href=\"https://example.com\" />"
+    },
+    "html": {
+      "available": true,
+      "snippet": "<a\n  href=\"https://example.com\"\n  target=\"_blank\"\n  rel=\"noopener noreferrer\"\n  aria-label=\"Acme Industrial GmbH - Caso en producción\"\n  class=\"group block rounded-2xl bg-slateSurface/70 border border-slateBorder hover:border-pistachio/40 p-6 sm:p-8 shadow-sm transition-colors transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60 font-sans\"\n>\n  <div class=\"flex items-center justify-between gap-3 pb-4 mb-6 border-b border-slateBorder\">\n    <span class=\"font-mono text-xs uppercase tracking-widest text-pistachio font-semibold\">\n      Caso en producción\n    </span>\n    <span\n      aria-hidden=\"true\"\n      class=\"font-mono text-xs text-muted group-hover:text-pistachio transition-transform transition-colors duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5\"\n    >\n      ↗\n    </span>\n  </div>\n\n  <div class=\"grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center\">\n    <div class=\"md:col-span-4 bg-charcoal/90 border border-slateBorder group-hover:border-pistachio/25 rounded-xl p-6 sm:p-7 flex items-center justify-center min-h-28 transition-colors duration-300\">\n      <div class=\"flex items-center gap-3 text-pistachio transition-transform duration-300 group-hover:scale-105\">\n        <svg class=\"w-9 h-9\" viewBox=\"0 0 32 32\" fill=\"none\" aria-hidden=\"true\">\n          <rect x=\"2\" y=\"2\" width=\"28\" height=\"28\" rx=\"8\" stroke=\"#E0F9B5\" stroke-opacity=\"0.35\" stroke-width=\"1.5\" />\n          <path d=\"M8 21L13 15L17 18L24 10\" stroke=\"#E0F9B5\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />\n          <circle cx=\"24\" cy=\"10\" r=\"2\" fill=\"#E0F9B5\" />\n        </svg>\n        <span class=\"font-display font-bold text-lg tracking-tight text-white\">ACME</span>\n      </div>\n    </div>\n\n    <div class=\"md:col-span-8 flex flex-col gap-2.5 text-left\">\n      <h3 class=\"text-xl sm:text-2xl font-display font-bold text-white tracking-tight leading-snug group-hover:text-pistachio transition-colors duration-300\">\n        Acme Industrial GmbH\n      </h3>\n      <p class=\"text-sm sm:text-base text-white/75 font-sans leading-relaxed\">\n        Plataforma B2B de analítica operativa y automatización de procesos en producción con arquitectura limpia y disponibilidad continua.\n      </p>\n    </div>\n  </div>\n</a>"
     }
   },
-  "ai_prompt_tag": "[SynthexComponent: client-trust-card | Angular: <st-client-trust-card> | React: <ClientTrustCard> | Style: Slate Surface #1E1E1E / Border #2A2A2A / Pistachio Hover / Analytical Vector Logo]"
+  "ai_prompt_tag": "[SynthexComponent: client-trust-card | Angular: <st-client-trust-card> | React: <ClientTrustCard> | Style: Editorial Case Study Card / Slate Surface #1E1E1E / Border #2A2A2A / 12-Col Grid]"
 }

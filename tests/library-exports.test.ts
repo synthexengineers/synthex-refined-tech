@@ -65,11 +65,14 @@ describe('Synthex Refined Tech: Integridad del Registro y Módulos de Librería'
     expect(angularExports.SolutionBentoCardComponent).toBeDefined();
     expect(angularExports.DashboardProgressBarComponent).toBeDefined();
     expect(angularExports.AlertBannerComponent).toBeDefined();
+    expect(angularExports.CommandPaletteModalComponent).toBeDefined();
+    expect(angularExports.SmoothAccordionComponent).toBeDefined();
+    expect(angularExports.SlidingPillTabsComponent).toBeDefined();
   }, 20000);
 
-  it('debe existir el barril de React con los 27 componentes', async () => {
+  it('debe existir el barril de React con los componentes canónicos', async () => {
     const reactExports = await import('../src/components/library/react/index');
-    expect(Object.keys(reactExports).length).toBeGreaterThanOrEqual(27);
+    expect(Object.keys(reactExports).length).toBeGreaterThanOrEqual(33);
     expect(reactExports.ButtonPrimary).toBeDefined();
     expect(reactExports.ButtonSecondary).toBeDefined();
     expect(reactExports.ButtonOutline).toBeDefined();
@@ -98,6 +101,9 @@ describe('Synthex Refined Tech: Integridad del Registro y Módulos de Librería'
     expect(reactExports.SolutionBentoCard).toBeDefined();
     expect(reactExports.DashboardProgressBar).toBeDefined();
     expect(reactExports.AlertBanner).toBeDefined();
+    expect(reactExports.CommandPaletteModal).toBeDefined();
+    expect(reactExports.SmoothAccordion).toBeDefined();
+    expect(reactExports.SlidingPillTabs).toBeDefined();
   }, 20000);
 
   it('debe existir el barril de Astro con los componentes canónicos exportados', async () => {
@@ -107,7 +113,12 @@ describe('Synthex Refined Tech: Integridad del Registro y Módulos de Librería'
     expect(fs.existsSync(barrelPath)).toBe(true);
     const content = fs.readFileSync(barrelPath, 'utf8');
     expect(content).toContain('ClientTrustCard');
+    expect(content).toContain('CommandKTrigger');
+    expect(content).toContain('CommandPaletteModal');
+    expect(content).toContain('ManifestoIconBox');
     expect(content).toContain('ProcessStepCard');
+    expect(content).toContain('SlidingPillTabs');
+    expect(content).toContain('SmoothAccordion');
     expect(content).toContain('SolutionBentoCard');
     expect(content).toContain('HelpTooltip');
     expect(content).toContain('WavyUnderlineHeading');

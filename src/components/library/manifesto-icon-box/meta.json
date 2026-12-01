@@ -20,6 +20,12 @@
       "component": "ManifestoIconBox",
       "import": "import { ManifestoIconBox } from '@synthex-engineers/refined-tech/react';",
       "snippet": "<ManifestoIconBox size={40} />"
+    },
+    "astro": {
+      "available": true,
+      "component": "ManifestoIconBox",
+      "import": "import { ManifestoIconBox } from '@synthex-engineers/refined-tech/astro';",
+      "snippet": "<ManifestoIconBox />"
     }
   },
   "ai_prompt_tag": "[SynthexComponent: manifesto-icon-box | Squircle Pistachio #E0F9B5 / Official Pure SVG Logo #111111]"

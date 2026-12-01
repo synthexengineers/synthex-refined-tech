@@ -25,6 +25,12 @@ import { ModalDialog } from '../src/components/library/modal-dialog/react/modal-
 import { RoleViewSwitcherComponent } from '../src/components/library/role-view-switcher/angular/role-view-switcher.component';
 import { WorkspaceSwitcherComponent } from '../src/components/library/workspace-switcher/angular/workspace-switcher.component';
 import { WorkspaceSwitcher } from '../src/components/library/workspace-switcher/react/WorkspaceSwitcher';
+import { CommandPaletteModalComponent } from '../src/components/library/command-palette-modal/angular/command-palette-modal.component';
+import { CommandPaletteModal } from '../src/components/library/command-palette-modal/react/CommandPaletteModal';
+import { SmoothAccordionComponent } from '../src/components/library/smooth-accordion/angular/smooth-accordion.component';
+import { SmoothAccordion } from '../src/components/library/smooth-accordion/react/SmoothAccordion';
+import { SlidingPillTabsComponent } from '../src/components/library/sliding-pill-tabs/angular/sliding-pill-tabs.component';
+import { SlidingPillTabs } from '../src/components/library/sliding-pill-tabs/react/SlidingPillTabs';
 
 const libraryDir = path.resolve(__dirname, '../src/components/library');
 
@@ -35,6 +41,9 @@ const auditedSlugs = [
   'bento-grid-card',
   'badge-status',
   'command-k-trigger',
+  'command-palette-modal',
+  'smooth-accordion',
+  'sliding-pill-tabs',
   'role-view-switcher',
   'workspace-switcher',
 ];
@@ -400,6 +409,76 @@ describe('SRT Audit & Upgrade: Angular 22 Standalone Components', () => {
       expect(reactFull).toContain('w-full');
       expect(reactFull).toContain('justify-between');
       expect(reactFull).not.toContain('inline-block');
+    });
+  });
+
+  describe('Promoted Primitives: CommandPaletteModal, SmoothAccordion & SlidingPillTabs', () => {
+    it('instancia y valida CommandPaletteModalComponent (SRT-CMD-02) y CommandPaletteModal React', () => {
+      const envInjector = createEnvironmentInjector([], null as unknown as EnvironmentInjector);
+      const comp = runInInjectionContext(envInjector, () => new CommandPaletteModalComponent());
+      const closedSpy = vi.fn();
+      comp.closed.subscribe(closedSpy);
+
+      comp.visible.set(true);
+      comp.query.set('hash');
+      expect(comp.filteredItems().length).toBe(1);
+      comp.onEscapeKey();
+      expect(comp.visible()).toBe(false);
+      expect(closedSpy).toHaveBeenCalledTimes(1);
+      envInjector.destroy();
+
+      const closedHtml = renderToString(
+        React.createElement(CommandPaletteModal, { isOpen: false, onClose: () => undefined }),
+      );
+      expect(closedHtml).toBe('');
+
+      const openHtml = renderToString(
+        React.createElement(CommandPaletteModal, { isOpen: true, onClose: () => undefined }),
+      );
+      expect(openHtml).toContain('role="dialog"');
+      expect(openHtml).toContain('max-h-palette');
+    });
+
+    it('instancia y valida SmoothAccordionComponent (SRT-ACC-01) y SmoothAccordion React', () => {
+      const envInjector = createEnvironmentInjector([], null as unknown as EnvironmentInjector);
+      const comp = runInInjectionContext(envInjector, () => new SmoothAccordionComponent());
+      expect(comp.isOpen(0)).toBe(true);
+      comp.toggle(0);
+      expect(comp.isOpen(0)).toBe(false);
+      comp.toggle(1);
+      expect(comp.isOpen(1)).toBe(true);
+      envInjector.destroy();
+
+      const html = renderToString(
+        React.createElement(SmoothAccordion, {
+          items: [{ title: 'Pregunta 1', content: 'Respuesta 1', defaultOpen: true }],
+        }),
+      );
+      expect(html).toContain('Pregunta 1');
+      expect(html).toContain('Respuesta 1');
+    });
+
+    it('instancia y valida SlidingPillTabsComponent (SRT-TAB-01) y SlidingPillTabs React', () => {
+      const envInjector = createEnvironmentInjector([], null as unknown as EnvironmentInjector);
+      const comp = runInInjectionContext(envInjector, () => new SlidingPillTabsComponent());
+      const tabSpy = vi.fn();
+      comp.tabChange.subscribe(tabSpy);
+      comp.selectTab('cybersecurity');
+      expect(comp.activeTabId()).toBe('cybersecurity');
+      expect(tabSpy).toHaveBeenCalledWith('cybersecurity');
+      envInjector.destroy();
+
+      const html = renderToString(
+        React.createElement(SlidingPillTabs, {
+          tabs: [
+            { id: 'eng', label: 'Ingeniería' },
+            { id: 'sec', label: 'Ciberseguridad' },
+          ],
+          activeId: 'eng',
+        }),
+      );
+      expect(html).toContain('role="tablist"');
+      expect(html).toContain('Ingeniería');
     });
   });
 });

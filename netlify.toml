@@ -3,6 +3,8 @@
   publish = "dist-catalog"
 
 [build.environment]
+  NODE_VERSION = "24"
+  ASTRO_TELEMETRY_DISABLED = "1"
   NPM_FLAGS = "--legacy-peer-deps"
 
 [[headers]]

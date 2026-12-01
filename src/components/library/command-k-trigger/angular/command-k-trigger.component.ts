@@ -7,19 +7,32 @@ import { Component, ChangeDetectionStrategy, output, input } from '@angular/core
   template: `
     <button
       type="button"
+      data-open-cmd
       (click)="onOpen.emit()"
-      class="flex items-center justify-between gap-3 h-8 bg-slateSurface text-muted border border-slateBorder px-3 rounded-md text-xs leading-none hover:border-pistachio/40 transition-colors w-48 cursor-pointer font-sans box-border"
+      [attr.aria-label]="placeholder() + ' ' + shortcut()"
+      class="inline-flex items-center gap-2 h-8 px-2.5 sm:px-3 rounded-lg text-xs font-mono leading-none text-muted hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-colors cursor-pointer shadow-sm shrink-0 group active:scale-95 box-border"
     >
-      <span class="flex items-center gap-1.5">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-        <span>{{ placeholder() }}</span>
+      <svg
+        class="w-3.5 h-3.5 text-pistachio group-hover:scale-110 transition-transform"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+      <span class="hidden sm:inline text-white/80 group-hover:text-white transition-colors">
+        {{ placeholder() }}
       </span>
-      <kbd class="inline-flex items-center justify-center h-5 px-1.5 rounded leading-none bg-charcoal border border-slateBorder text-xs text-white font-mono">{{ shortcut() }}</kbd>
+      <kbd class="hidden lg:inline-flex items-center justify-center h-5 px-1.5 rounded leading-none bg-charcoal border border-slateBorder text-xs text-white/70 font-mono shadow-inner">
+        {{ shortcut() }}
+      </kbd>
     </button>
   `,
 })
 export class CommandKTriggerComponent {
-  placeholder = input<string>('Buscar o ejecutar...');
-  shortcut = input<string>('Ctrl K');
+  placeholder = input<string>('Buscar...');
+  shortcut = input<string>('⌘K');
   onOpen = output<void>();
 }

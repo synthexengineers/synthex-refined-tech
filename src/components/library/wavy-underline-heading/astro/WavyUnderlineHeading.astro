@@ -74,7 +74,13 @@ const {
         return;
       }
 
-      const pathLength = Math.ceil(path.getTotalLength()) + 20;
+      let pathLength = 320;
+      try {
+        pathLength = Math.ceil(path.getTotalLength()) + 20;
+      } catch {
+        pathLength = 320;
+      }
+
       gsap.set(path, {
         strokeDasharray: pathLength,
         strokeDashoffset: pathLength,
@@ -88,6 +94,7 @@ const {
           strokeDashoffset: 0,
           duration: 0.65,
           ease: 'power2.inOut',
+          autoRound: false,
         });
     });
   }

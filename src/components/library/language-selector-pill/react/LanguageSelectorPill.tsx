@@ -17,15 +17,15 @@ export const LanguageSelectorPill: React.FC<LanguageSelectorPillProps> = ({
     <button
       type="button"
       onClick={() => onLangChange?.(nextLang)}
-      className={`inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg text-xs font-code font-medium leading-none text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-all cursor-pointer shadow-sm group active:scale-95 select-none box-border ${className}`}
+      className={`inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-lg text-xs font-mono font-medium leading-none text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-colors cursor-pointer shadow-sm group active:scale-95 select-none box-border ${className}`}
       aria-label={`Idioma: ${currentLang.toUpperCase()} - Cambiar a ${nextLang.toUpperCase()}`}
     >
       <span className="w-1.5 h-1.5 rounded-full bg-pistachio shrink-0"></span>
-      <span className={currentLang === 'es' ? 'text-pistachio font-bold' : 'text-white/40 group-hover:text-white transition-colors'}>
+      <span className={currentLang === 'es' ? 'text-pistachio font-bold' : 'text-slate-400 group-hover:text-white transition-colors'}>
         ES
       </span>
-      <span className="text-white/30 font-light">/</span>
-      <span className={currentLang === 'en' ? 'text-pistachio font-bold' : 'text-white/40 group-hover:text-white transition-colors'}>
+      <span className="text-slate-300 font-light">/</span>
+      <span className={currentLang === 'en' ? 'text-pistachio font-bold' : 'text-slate-400 group-hover:text-white transition-colors'}>
         EN
       </span>
     </button>

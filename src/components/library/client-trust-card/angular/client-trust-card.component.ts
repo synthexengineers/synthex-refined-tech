@@ -9,44 +9,63 @@ import { Component, ChangeDetectionStrategy, input } from '@angular/core';
       [href]="href()"
       target="_blank"
       rel="noopener noreferrer"
-      class="group inline-flex items-center gap-4 sm:gap-5 px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl bg-slateSurface/60 border border-slateBorder hover:border-pistachio/50 hover:bg-slateCard/80 hover:scale-105 active:scale-95 transition-all duration-300 shadow-sm cursor-pointer font-sans"
-      [attr.aria-label]="clientName() + (location() ? ' - ' + location() : '')"
+      class="group block rounded-2xl bg-slateSurface/70 border border-slateBorder hover:border-pistachio/40 p-6 sm:p-8 shadow-sm transition-colors transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60 font-sans"
+      [attr.aria-label]="clientName() + ' - ' + kicker()"
     >
-      @if (logoSrc()) {
-        <img
-          [src]="logoSrc()"
-          [alt]="clientName()"
-          class="h-7 sm:h-8 w-auto object-contain opacity-90 group-hover:opacity-100 transition-opacity"
-          width="120"
-          height="44"
-          loading="lazy"
-        />
-      } @else {
-        <div class="w-8 h-8 rounded-lg bg-slateSurface border border-slateBorder flex items-center justify-center text-pistachio shrink-0">
-          <svg class="w-5 h-5 text-pistachio transition-transform duration-300 group-hover:scale-105" viewBox="0 0 32 32" fill="none">
-            <path d="M7 21L12 16L16 19L24 10" stroke="#E0F9B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            <circle cx="24" cy="10" r="2" fill="#E0F9B5" />
-            <path d="M19 10H24V15" stroke="#E0F9B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </div>
-      }
-
-      <div class="text-left border-l border-slateBorder/60 pl-4 sm:pl-5">
-        <span class="block font-display font-bold text-base sm:text-lg text-white group-hover:text-pistachio transition-colors leading-tight">
-          {{ clientName() }}
+      <div class="flex items-center justify-between gap-3 pb-4 mb-6 border-b border-slateBorder">
+        <span class="font-mono text-xs uppercase tracking-widest text-pistachio font-semibold">
+          {{ kicker() }}
         </span>
-        @if (location()) {
-          <span class="block text-sm font-sans text-muted leading-tight mt-0.5">
-            {{ location() }}
-          </span>
-        }
+        <span
+          aria-hidden="true"
+          class="font-mono text-xs text-muted group-hover:text-pistachio transition-transform transition-colors duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+        >
+          ↗
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
+        <div class="md:col-span-4 bg-charcoal/90 border border-slateBorder group-hover:border-pistachio/25 rounded-xl p-6 sm:p-7 flex items-center justify-center min-h-28 transition-colors duration-300">
+          @if (logoSrc()) {
+            <img
+              [src]="logoSrc()"
+              [alt]="clientName()"
+              class="h-11 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+              width="160"
+              height="48"
+              loading="lazy"
+              decoding="async"
+            />
+          } @else {
+            <div class="flex items-center gap-3 text-pistachio transition-transform duration-300 group-hover:scale-105">
+              <svg class="w-9 h-9" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="28" height="28" rx="8" stroke="#E0F9B5" stroke-opacity="0.35" stroke-width="1.5" />
+                <path d="M8 21L13 15L17 18L24 10" stroke="#E0F9B5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="24" cy="10" r="2" fill="#E0F9B5" />
+              </svg>
+              <span class="font-display font-bold text-lg tracking-tight text-white">ACME</span>
+            </div>
+          }
+        </div>
+
+        <div class="md:col-span-8 flex flex-col gap-2.5 text-left">
+          <h3 class="text-xl sm:text-2xl font-display font-bold text-white tracking-tight leading-snug group-hover:text-pistachio transition-colors duration-300">
+            {{ clientName() }}
+          </h3>
+          <p class="text-sm sm:text-base text-white/75 font-sans leading-relaxed">
+            {{ summary() }}
+          </p>
+        </div>
       </div>
     </a>
   `,
 })
 export class ClientTrustCardComponent {
-  clientName = input<string>('SD-M GmbH');
-  location = input<string>('Alemania');
-  href = input<string>('https://sd-kpi.com/');
-  logoSrc = input<string>('/brand/sd-m-logo-dark.png');
+  clientName = input<string>('Acme Industrial GmbH');
+  kicker = input<string>('Caso en producción');
+  summary = input<string>(
+    'Plataforma B2B de analítica operativa y automatización de procesos en producción con arquitectura limpia y disponibilidad continua.',
+  );
+  href = input<string>('https://example.com');
+  logoSrc = input<string>('');
 }
