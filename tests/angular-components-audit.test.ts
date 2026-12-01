@@ -53,7 +53,7 @@ describe('SRT Audit & Upgrade: Angular 22 Standalone Components', () => {
     for (const slug of auditedSlugs) {
       it(`${slug}: plantilla Angular válida sin colores prohibidos (amber/emerald/blue/red-500) ni clases arbitrarias`, () => {
         const angularDir = path.join(libraryDir, slug, 'angular');
-        const tsFile = fs.readdirSync(angularDir).find((f) => f.endsWith('.component.ts'));
+        const tsFile = fs.readdirSync(angularDir).find((f: string) => f.endsWith('.component.ts'));
         expect(tsFile).toBeDefined();
 
         const fullPath = path.join(angularDir, tsFile!);

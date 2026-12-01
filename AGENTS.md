@@ -104,6 +104,7 @@ brand/synthex-refined-tech/
     - Los componentes específicos de dominio de una aplicación residen en su aplicación respectiva consumiendo las primitivas y tokens de SRT.
 15. **Consumo Mandatorio de Botones Oficiales de SRT:**
     - Toda acción o botón interactivo en las aplicaciones consumidoras debe emplear `button-primary`, `button-secondary` o `button-outline`.
-16. **Sincronización de `package-lock.json` en Repositorio Independiente y `esbuild` Explícito:**
-    - `esbuild` (`^0.28.2`) debe declararse explícitamente en `devDependencies` junto con `allowScripts: { esbuild: true, sharp: true }`.
+16. **Sincronización de `package-lock.json` en Repositorio Independiente, `esbuild` y `@types/node` Explícitos:**
+    - `esbuild` (`^0.28.2`) y `@types/node` deben declararse explícitamente en `devDependencies` junto con `allowScripts: { esbuild: true, sharp: true }`.
+    - Dado que este paquete opera como repositorio independiente en GitHub Actions y Netlify (sin acceso al `node_modules` de la raíz del monorepo), `tsconfig.json` debe fijar `"typeRoots": ["./node_modules/@types"]` para evitar que `astro check` o `tsc` hereden silenciosamente definiciones globales desde `../../node_modules/@types`.
     - Siempre que cambie la versión del paquete o sus dependencias, debe regenerarse `package-lock.json` con `npm --prefix brand/synthex-refined-tech install --package-lock-only --workspaces=false --legacy-peer-deps` y mantener `npm ci --legacy-peer-deps` en los flujos de GitHub Actions.

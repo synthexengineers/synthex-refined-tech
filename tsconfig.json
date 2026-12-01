@@ -6,6 +6,7 @@
     "experimentalDecorators": true,
     "useDefineForClassFields": false,
     "baseUrl": ".",
+    "typeRoots": ["./node_modules/@types"],
     "paths": {
       "@/*": ["src/*"],
       "@components/*": ["src/components/*"],
