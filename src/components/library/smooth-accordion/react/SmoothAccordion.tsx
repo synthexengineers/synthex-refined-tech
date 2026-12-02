@@ -55,15 +55,13 @@ export const SmoothAccordion: React.FC<SmoothAccordionProps> = ({
               aria-expanded={isOpen}
               onClick={() => toggleIndex(idx)}
               className={`w-full p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 text-left ${
-                isLight ? 'focus-visible:ring-pistachio-ink/40' : 'focus-visible:ring-pistachio/60'
+                isLight ? 'focus-visible:ring-charcoal/40' : 'focus-visible:ring-pistachio/60'
               }`}
             >
               <span
                 className={`text-base sm:text-lg font-display font-bold transition-colors ${
                   isLight
-                    ? isOpen
-                      ? 'text-pistachio-ink'
-                      : 'text-inkLight'
+                    ? 'text-inkLight'
                     : isOpen
                       ? 'text-pistachio'
                       : 'text-white'
@@ -75,8 +73,8 @@ export const SmoothAccordion: React.FC<SmoothAccordionProps> = ({
                 className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
                   isLight
                     ? isOpen
-                      ? 'bg-pistachio-tint border-borderLightStrong'
-                      : 'bg-canvasLight border-borderLight'
+                      ? 'bg-charcoal border-charcoal'
+                      : 'bg-surfaceLightMuted border-borderLight'
                     : isOpen
                       ? 'bg-pistachio/15 border-pistachio/30'
                       : 'bg-charcoal border-slateBorder'
@@ -88,7 +86,7 @@ export const SmoothAccordion: React.FC<SmoothAccordionProps> = ({
                   }motion-reduce:transition-none ${
                     isLight
                       ? isOpen
-                        ? 'text-pistachio-ink rotate-180'
+                        ? 'text-pistachio rotate-180'
                         : 'text-mutedLight'
                       : isOpen
                         ? 'text-pistachio rotate-180'

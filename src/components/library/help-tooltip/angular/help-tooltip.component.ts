@@ -1,16 +1,15 @@
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, ChangeDetectionStrategy, computed, input } from '@angular/core';
 
 @Component({
   selector: 'st-help-tooltip',
   standalone: true,
-  imports: [CommonModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="relative inline-flex items-center group/tooltip font-sans select-none">
       <button
         type="button"
-        class="w-5 h-5 rounded-full bg-slateSurface border border-slateBorder text-muted hover:text-pistachio hover:border-pistachio/50 flex items-center justify-center text-xs font-mono transition-colors cursor-help focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60 focus-visible:border-pistachio"
+        class="w-5 h-5 rounded-full border flex items-center justify-center text-xs font-mono transition-colors cursor-help focus-visible:outline-none focus-visible:ring-2"
+        [class]="triggerClass()"
         [attr.aria-label]="ariaLabel() || text()"
       >
         ?
@@ -38,4 +37,11 @@ export class HelpTooltipComponent {
   text = input.required<string>();
   title = input<string>('Información');
   ariaLabel = input<string>('');
+  theme = input<'dark' | 'light'>('dark');
+
+  triggerClass = computed(() =>
+    this.theme() === 'light'
+      ? 'bg-surfaceLightMuted hover:bg-charcoal text-inkLight hover:text-pistachio border-borderLightStrong hover:border-charcoal focus-visible:ring-charcoal/40'
+      : 'bg-slateSurface border-slateBorder text-muted hover:text-pistachio hover:border-pistachio/50 focus-visible:ring-pistachio/60 focus-visible:border-pistachio',
+  );
 }

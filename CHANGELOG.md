@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-02
+
+### Added
+
+- Promoted new multi-framework **`PricingCard`** (`SRT-CRD-08`) across Angular, React, Astro, and HTML with Dual Editorial styling (`theme?: 'dark' | 'light'`), featured top pill, monospace pricing block, and bottom-aligned CTA.
+- Added `theme?: 'dark' | 'light'` prop across Astro, React, and Angular for `SolutionBentoCard` (`SRT-CRD-07`), `ProcessStepCard` (`SRT-CRD-06`), `HelpTooltip` (`SRT-TLP-01`), and `WavyUnderlineHeading` (`SRT-GSAP-UND01`).
+- Added `variant?: 'pistachio' | 'dark'` and optional `fillColor` props to `FooterBounceCurve.astro` (`SRT-GSAP-FBT01`) to support `#111111` Charcoal footer transitions.
+
+### Changed
+
+- Updated `FooterBounceCurve.astro` to render a flat top edge (`M 0,0 Q 720,0 1440,0 L 1440,1000 L 0,1000 Z`) on iOS / touch / mobile devices while preserving the full GSAP elastic curve on desktop.
+- Refined light-mode styles in `SlidingPillTabs` (`SRT-TAB-01`) and `SmoothAccordion` (`SRT-ACC-01`) to use high-contrast Light Editorial tokens (`#111111` charcoal, `#E0F9B5` pistachio, `#F0F2EC` muted surface) without dark olive ink.
+
 ## [2.0.0] - 2026-12-02
 
 ### Breaking Changes
@@ -53,7 +66,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial public NPM package build (`@synthex-engineers/refined-tech`) with Angular Ivy partial compilation, React ESM/CJS, Astro components, Tailwind preset, and CSS tokens.
 
-[Unreleased]: https://github.com/synthexengineers/synthex-refined-tech/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/synthexengineers/synthex-refined-tech/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/synthexengineers/synthex-refined-tech/releases/tag/v2.1.0
 [2.0.0]: https://github.com/synthexengineers/synthex-refined-tech/releases/tag/v2.0.0
 [1.2.0]: https://github.com/synthexengineers/synthex-refined-tech/releases/tag/v1.2.0
 [1.1.1]: https://github.com/synthexengineers/synthex-refined-tech/releases/tag/v1.1.1

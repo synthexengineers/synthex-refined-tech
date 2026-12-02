@@ -6,6 +6,7 @@ interface Props {
   bulletPoints?: string[];
   ctaText?: string;
   ctaHref?: string;
+  theme?: 'dark' | 'light';
   className?: string;
   badgeI18nKey?: string;
   titleI18nKey?: string;
@@ -21,6 +22,7 @@ const {
   bulletPoints = [],
   ctaText = "Ver tarifas",
   ctaHref = "/servicios/",
+  theme = "dark",
   className = "",
   badgeI18nKey,
   titleI18nKey,
@@ -28,12 +30,22 @@ const {
   ctaI18nKey,
   bulletPointsI18nKeys = [],
 } = Astro.props;
+
+const isLight = theme === "light";
 ---
 
-<article class={`p-8 sm:p-10 rounded-3xl bg-slateSurface/80 border border-slateBorder hover:border-pistachio/40 transition-surface duration-300 flex flex-col justify-between group shadow-sm font-sans h-full ${className}`}>
+<article class={`p-8 sm:p-10 rounded-3xl border transition-surface duration-300 flex flex-col justify-between group font-sans h-full ${
+  isLight
+    ? "bg-surfaceLight border-borderLight hover:border-borderLightStrong shadow-card-light"
+    : "bg-slateSurface/80 border-slateBorder hover:border-pistachio/40 shadow-sm"
+} ${className}`}>
   <div>
     <div class="flex items-center justify-between mb-6">
-      <div class="w-12 h-12 rounded-xl bg-pistachio/10 border border-pistachio/20 flex items-center justify-center text-pistachio group-hover:scale-105 transition-transform">
+      <div class={`w-12 h-12 rounded-xl border flex items-center justify-center group-hover:scale-105 transition-transform ${
+        isLight
+          ? "bg-pistachio-tint border-borderLight text-inkLight"
+          : "bg-pistachio/10 border-pistachio/20 text-pistachio"
+      }`}>
         <slot name="icon">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
@@ -42,7 +54,11 @@ const {
       </div>
       {badge && (
         <span
-          class="px-3.5 py-1 rounded-full bg-slateCard text-pistachio text-sm font-mono font-semibold border border-slateBorder"
+          class={`px-3.5 py-1 rounded-full text-sm font-mono font-semibold border ${
+            isLight
+              ? "bg-pistachio-tint text-inkLight border-borderLight"
+              : "bg-slateCard text-pistachio border-slateBorder"
+          }`}
           data-i18n={badgeI18nKey}
         >
           {badge}
@@ -51,24 +67,26 @@ const {
     </div>
 
     <h3
-      class="text-2xl sm:text-3xl font-display font-bold text-white mb-4 group-hover:text-pistachio transition-colors"
+      class={`text-2xl sm:text-3xl font-display font-bold mb-4 transition-colors ${
+        isLight ? "text-inkLight" : "text-white group-hover:text-pistachio"
+      }`}
       data-i18n={titleI18nKey}
     >
       {title}
     </h3>
 
     <p
-      class="text-base text-muted font-sans leading-relaxed mb-8"
+      class={`text-base font-sans leading-relaxed mb-8 ${isLight ? "text-mutedLight" : "text-muted"}`}
       data-i18n={descI18nKey}
     >
       {description}
     </p>
 
     {bulletPoints.length > 0 && (
-      <ul class="space-y-3 mb-10 text-sm sm:text-base font-sans text-white/80">
+      <ul class={`space-y-3 mb-10 text-sm sm:text-base font-sans ${isLight ? "text-mutedLight" : "text-white/80"}`}>
         {bulletPoints.map((point, idx) => (
           <li class="flex items-start gap-3">
-            <span class="w-1.5 h-1.5 rounded-full bg-pistachio mt-2 shrink-0"></span>
+            <span class={`w-1.5 h-1.5 rounded-full mt-2 shrink-0 ${isLight ? "bg-status-success-light" : "bg-pistachio"}`}></span>
             <span data-i18n={bulletPointsI18nKeys[idx]}>{point}</span>
           </li>
         ))}
@@ -79,10 +97,14 @@ const {
   <div>
     <a
       href={ctaHref}
-      class="inline-flex items-center justify-between w-full px-5 py-3.5 rounded-xl bg-slateCard hover:bg-slateBorder/80 text-white hover:text-pistachio border border-slateBorder hover:border-pistachio/50 font-display font-semibold text-sm sm:text-base transition-colors duration-200 group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
+      class={`inline-flex items-center justify-between w-full px-5 py-3.5 rounded-xl border font-display font-semibold text-sm sm:text-base transition-colors duration-200 group/btn focus-visible:outline-none focus-visible:ring-2 ${
+        isLight
+          ? "bg-surfaceLightMuted hover:bg-charcoal text-inkLight hover:text-pistachio border-borderLightStrong hover:border-charcoal focus-visible:ring-charcoal/40"
+          : "bg-slateCard hover:bg-slateBorder/80 text-white hover:text-pistachio border-slateBorder hover:border-pistachio/50 focus-visible:ring-pistachio/60"
+      }`}
     >
       <span data-i18n={ctaI18nKey}>{ctaText}</span>
-      <svg class="w-4 h-4 text-pistachio transform group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <svg class={`w-4 h-4 transform group-hover/btn:translate-x-1 transition-transform ${isLight ? "text-inkLight group-hover/btn:text-pistachio" : "text-pistachio"}`} fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
       </svg>
     </a>

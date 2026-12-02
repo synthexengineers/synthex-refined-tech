@@ -4,6 +4,7 @@ interface Props {
   title: string;
   description: string;
   badge?: string;
+  theme?: 'dark' | 'light';
   className?: string;
   stepNumberI18nKey?: string;
   titleI18nKey?: string;
@@ -16,24 +17,35 @@ const {
   title,
   description,
   badge,
+  theme = "dark",
   className = "",
   stepNumberI18nKey,
   titleI18nKey,
   descI18nKey,
   badgeI18nKey,
 } = Astro.props;
+
+const isLight = theme === "light";
 ---
 
-<article class={`p-8 rounded-3xl bg-slateSurface/80 border border-slateBorder hover:border-pistachio/40 transition-surface duration-300 flex flex-col group shadow-sm font-sans h-full ${badge ? 'justify-between' : 'justify-start'} ${className}`}>
+<article class={`p-8 rounded-3xl border transition-surface duration-300 flex flex-col group font-sans h-full ${
+  isLight
+    ? "bg-surfaceLight border-borderLight hover:border-borderLightStrong shadow-card-light"
+    : "bg-slateSurface/80 border-slateBorder hover:border-pistachio/40 shadow-sm"
+} ${badge ? 'justify-between' : 'justify-start'} ${className}`}>
   <div>
     <div class="flex items-center justify-between mb-6">
       <span
-        class="text-2xl sm:text-3xl font-mono font-bold text-pistachio tracking-tight"
+        class={`text-2xl sm:text-3xl font-mono font-bold tracking-tight ${isLight ? "text-inkLight" : "text-pistachio"}`}
         data-i18n={stepNumberI18nKey}
       >
         {stepNumber}
       </span>
-      <div class="w-8 h-8 rounded-lg bg-pistachio/10 border border-pistachio/20 flex items-center justify-center text-pistachio">
+      <div class={`w-8 h-8 rounded-lg border flex items-center justify-center ${
+        isLight
+          ? "bg-pistachio-tint border-borderLight text-inkLight"
+          : "bg-pistachio/10 border-pistachio/20 text-pistachio"
+      }`}>
         <slot name="icon">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
@@ -43,14 +55,16 @@ const {
     </div>
 
     <h3
-      class="text-xl sm:text-2xl font-display font-bold text-white mb-3 group-hover:text-pistachio transition-colors"
+      class={`text-xl sm:text-2xl font-display font-bold mb-3 transition-colors ${
+        isLight ? "text-inkLight" : "text-white group-hover:text-pistachio"
+      }`}
       data-i18n={titleI18nKey}
     >
       {title}
     </h3>
 
     <p
-      class="text-sm sm:text-base text-muted font-sans leading-relaxed"
+      class={`text-sm sm:text-base font-sans leading-relaxed ${isLight ? "text-mutedLight" : "text-muted"}`}
       data-i18n={descI18nKey}
     >
       {description}
@@ -58,11 +72,15 @@ const {
   </div>
 
   {badge && (
-    <div
-      class="mt-8 pt-4 border-t border-slateBorder/50 text-sm font-mono text-muted"
-      data-i18n={badgeI18nKey}
-    >
-      {badge}
+    <div class={`mt-8 pt-4 border-t ${isLight ? "border-borderLight" : "border-slateBorder/50"}`}>
+      <span
+        class={isLight
+          ? "inline-flex px-3 py-1 rounded-full bg-pistachio-tint border border-borderLight text-inkLight text-xs font-mono font-semibold"
+          : "text-sm font-mono text-muted"}
+        data-i18n={badgeI18nKey}
+      >
+        {badge}
+      </span>
     </div>
   )}
 </article>

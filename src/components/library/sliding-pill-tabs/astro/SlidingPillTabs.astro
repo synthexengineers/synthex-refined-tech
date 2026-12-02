@@ -46,8 +46,8 @@ const isLight = theme === 'light';
   >
     <div
       data-srt-tab-pill
-      class={`absolute top-1.5 bottom-1.5 left-0 rounded-full bg-pistachio shadow-sm pointer-events-none transition-none ${
-        isLight ? 'border border-borderLightStrong' : ''
+      class={`absolute top-1.5 bottom-1.5 left-0 rounded-full shadow-sm pointer-events-none transition-none ${
+        isLight ? 'bg-charcoal' : 'bg-pistachio'
       }`}
       style="opacity: 0; width: 0px; transform: translateX(0px);"
     ></div>
@@ -63,10 +63,12 @@ const isLight = theme === 'light';
           aria-controls={tab.controls}
           aria-selected={isSelected ? 'true' : 'false'}
           class={`relative z-10 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-sm font-display font-bold transition-colors duration-200 select-none whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${
-            isLight ? 'focus-visible:ring-pistachio-ink/40' : 'focus-visible:ring-pistachio/60'
+            isLight ? 'focus-visible:ring-charcoal/40' : 'focus-visible:ring-pistachio/60'
           } ${
             isSelected
-              ? 'text-charcoal'
+              ? isLight
+                ? 'text-pistachio'
+                : 'text-charcoal'
               : isLight
                 ? 'text-mutedLight hover:text-inkLight'
                 : 'text-white/70 hover:text-white'
@@ -90,6 +92,7 @@ const isLight = theme === 'light';
       (nav as any).__srtTabsBound = true;
 
       const isLight = nav.getAttribute('data-theme') === 'light';
+      const activeClass = isLight ? 'text-pistachio' : 'text-charcoal';
       const inactiveClass = isLight ? 'text-mutedLight' : 'text-white/70';
       const pill = nav.querySelector<HTMLElement>('[data-srt-tab-pill]');
       const buttons = nav.querySelectorAll<HTMLButtonElement>('[data-srt-tab-btn]');
@@ -128,12 +131,12 @@ const isLight = theme === 'light';
           if (btn === activeBtn) return;
           buttons.forEach((b) => {
             b.setAttribute('aria-selected', 'false');
-            b.classList.remove('text-charcoal');
+            b.classList.remove(activeClass);
             b.classList.add(inactiveClass);
           });
           btn.setAttribute('aria-selected', 'true');
           btn.classList.remove(inactiveClass);
-          btn.classList.add('text-charcoal');
+          btn.classList.add(activeClass);
           activeBtn = btn;
           positionPill(btn, false);
           nav.dispatchEvent(

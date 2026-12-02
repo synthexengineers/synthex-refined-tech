@@ -5,6 +5,7 @@ interface Props {
   titleKey?: string;
   descKey?: string;
   align?: 'left' | 'center' | 'right';
+  theme?: 'dark' | 'light';
   className?: string;
 }
 
@@ -14,8 +15,11 @@ const {
   titleKey,
   descKey,
   align = 'center',
+  theme = 'dark',
   className = '',
 } = Astro.props;
+
+const isLight = theme === 'light';
 ---
 
 <span
@@ -24,7 +28,11 @@ const {
 >
   <button
     type="button"
-    class="info-bubble-trigger w-4 h-4 rounded-full bg-white/10 hover:bg-pistachio/20 text-white/70 hover:text-pistachio border border-white/20 hover:border-pistachio/40 text-xs font-mono font-bold inline-flex items-center justify-center cursor-help transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60 shrink-0 select-none"
+    class={`info-bubble-trigger w-4 h-4 rounded-full border text-xs font-mono font-bold inline-flex items-center justify-center cursor-help transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 shrink-0 select-none ${
+      isLight
+        ? 'bg-surfaceLightMuted hover:bg-charcoal text-inkLight hover:text-pistachio border-borderLightStrong hover:border-charcoal focus-visible:ring-charcoal/40'
+        : 'bg-white/10 hover:bg-pistachio/20 text-white/70 hover:text-pistachio border-white/20 hover:border-pistachio/40 focus-visible:ring-pistachio/60'
+    }`}
     aria-label={`${title}: ${description}`}
     aria-expanded="false"
   >

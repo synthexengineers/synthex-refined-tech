@@ -45,6 +45,7 @@ const auditedSlugs = [
   'sliding-pill-tabs',
   'role-view-switcher',
   'workspace-switcher',
+  'pricing-card',
 ];
 
 describe('SRT Audit & Upgrade: Angular 22 Standalone Components', () => {

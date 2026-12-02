@@ -56,8 +56,8 @@ export class SlidingPillTabsComponent {
     const active = this.activeTabId() === id;
     if (this.theme() === 'light') {
       return active
-        ? 'bg-pistachio text-charcoal border border-borderLightStrong focus-visible:ring-2 focus-visible:ring-pistachio-ink/40'
-        : 'text-mutedLight hover:text-inkLight focus-visible:ring-2 focus-visible:ring-pistachio-ink/40';
+        ? 'bg-charcoal text-pistachio focus-visible:ring-2 focus-visible:ring-charcoal/40'
+        : 'text-mutedLight hover:text-inkLight focus-visible:ring-2 focus-visible:ring-charcoal/40';
     }
     return active
       ? 'bg-pistachio text-charcoal focus-visible:ring-2 focus-visible:ring-pistachio/60'

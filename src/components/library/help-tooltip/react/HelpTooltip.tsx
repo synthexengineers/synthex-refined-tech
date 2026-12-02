@@ -4,18 +4,25 @@ export interface HelpTooltipProps {
   text: string;
   title?: string;
   ariaLabel?: string;
+  theme?: 'dark' | 'light';
 }
 
 export const HelpTooltip: React.FC<HelpTooltipProps> = ({
   text,
   title = 'Información',
   ariaLabel,
+  theme = 'dark',
 }) => {
+  const isLight = theme === 'light';
   return (
     <div className="relative inline-flex items-center group/tooltip font-sans select-none">
       <button
         type="button"
-        className="w-5 h-5 rounded-full bg-slateSurface border border-slateBorder text-muted hover:text-pistachio hover:border-pistachio/50 flex items-center justify-center text-xs font-mono transition-colors cursor-help focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60 focus-visible:border-pistachio"
+        className={`w-5 h-5 rounded-full border flex items-center justify-center text-xs font-mono transition-colors cursor-help focus-visible:outline-none focus-visible:ring-2 ${
+          isLight
+            ? 'bg-surfaceLightMuted hover:bg-charcoal text-inkLight hover:text-pistachio border-borderLightStrong hover:border-charcoal focus-visible:ring-charcoal/40'
+            : 'bg-slateSurface border-slateBorder text-muted hover:text-pistachio hover:border-pistachio/50 focus-visible:ring-pistachio/60 focus-visible:border-pistachio'
+        }`}
         aria-label={ariaLabel || text}
       >
         ?

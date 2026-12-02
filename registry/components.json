@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "SynthexComponentRegistry",
   "description": "Catálogo canónico de componentes Synthex Refined Tech con identificadores cruzados por framework y estado de disponibilidad",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "updated_at": "2026-12-02",
   "components": [
     {
@@ -642,6 +642,38 @@
         }
       },
       "ai_prompt_tag": "[SynthexComponent: modal-dialog | Angular: <st-modal-dialog> | Backdrop: w-screen h-screen bg-black/80 backdrop-blur-md | Close: Backdrop Click + SVG X]"
+    },
+    {
+      "id": "SRT-CRD-08",
+      "slug": "pricing-card",
+      "name": "Tarjeta de Tarifa y Plan",
+      "category": "cards",
+      "description": "Tarjeta modular de precios y planes Dual Editorial con bloque de tarifa monoespaciada, píldora de plan destacado, lista de entregables y botón CTA alineado al pie.",
+      "frameworks": {
+        "angular": {
+          "available": true,
+          "selector": "st-pricing-card",
+          "import": "import { PricingCardComponent } from '@synthex-engineers/refined-tech/angular';",
+          "snippet": "<st-pricing-card title=\"Bolsa 40 horas\" badge=\"40 horas\" price=\"1.700 €\" priceSuffix=\"+ IVA\" [featured]=\"true\" theme=\"light\"></st-pricing-card>"
+        },
+        "react": {
+          "available": true,
+          "component": "PricingCard",
+          "import": "import { PricingCard } from '@synthex-engineers/refined-tech/react';",
+          "snippet": "<PricingCard title=\"Bolsa 40 horas\" badge=\"40 horas\" price=\"1.700 €\" priceSuffix=\"+ IVA\" featured theme=\"light\" />"
+        },
+        "astro": {
+          "available": true,
+          "component": "PricingCard",
+          "import": "import { PricingCard } from '@synthex-engineers/refined-tech/astro';",
+          "snippet": "<PricingCard title=\"Bolsa 40 horas\" badge=\"40 horas\" price=\"1.700 €\" priceSuffix=\"+ IVA\" featured theme=\"light\" />"
+        },
+        "html": {
+          "available": true,
+          "snippet": "<article class=\"p-8 rounded-3xl bg-surfaceLight border border-charcoal ring-1 ring-charcoal/10 shadow-elevated-light transition-surface duration-300 flex flex-col relative h-full font-sans max-w-sm\">\n  <div class=\"absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-charcoal text-pistachio text-sm font-mono font-bold shadow-md whitespace-nowrap\">\n    Recomendado\n  </div>\n\n  <div class=\"flex-1 flex flex-col space-y-6\">\n    <div class=\"flex items-center justify-between gap-3\">\n      <span class=\"inline-flex items-center px-3.5 py-1.5 rounded-full bg-pistachio-tint text-inkLight border border-borderLight text-sm font-mono font-bold whitespace-nowrap\">\n        40 horas\n      </span>\n      <span class=\"text-sm font-mono text-mutedLight whitespace-nowrap\">\n        6 meses validez\n      </span>\n    </div>\n\n    <div class=\"space-y-2\">\n      <h3 class=\"text-2xl sm:text-3xl font-display font-bold text-inkLight tracking-tight\">\n        Bolsa 40 horas\n      </h3>\n      <p class=\"text-base text-mutedLight font-sans leading-relaxed\">\n        Integraciones complejas, automatizaciones y soporte técnico trimestral.\n      </p>\n    </div>\n\n    <div class=\"p-5 sm:p-6 rounded-2xl bg-surfaceLightMuted border border-borderLight space-y-2\">\n      <div class=\"flex items-baseline gap-2\">\n        <span class=\"text-3xl sm:text-4xl font-mono font-bold text-inkLight tracking-tight whitespace-nowrap tabular-nums\">\n          1.700 €\n        </span>\n        <span class=\"text-sm font-mono text-mutedLight whitespace-nowrap\">+ IVA</span>\n      </div>\n      <div class=\"text-sm font-mono text-inkLight font-semibold whitespace-nowrap pt-2 border-t border-borderLight\">\n        42,50 € / hora\n      </div>\n    </div>\n\n    <ul class=\"space-y-3 pt-1 text-sm sm:text-base font-sans text-mutedLight\">\n      <li class=\"flex items-start gap-3\">\n        <span class=\"w-5 h-5 rounded-full bg-pistachio-tint flex items-center justify-center shrink-0 mt-0.5\">\n          <svg class=\"w-3.5 h-3.5 text-status-success-light\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\" aria-hidden=\"true\">\n            <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 13l4 4L19 7\" />\n          </svg>\n        </span>\n        <span class=\"flex-1 leading-relaxed\">Respuesta técnica garantizada &lt; 24h</span>\n      </li>\n      <li class=\"flex items-start gap-3\">\n        <span class=\"w-5 h-5 rounded-full bg-pistachio-tint flex items-center justify-center shrink-0 mt-0.5\">\n          <svg class=\"w-3.5 h-3.5 text-status-success-light\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2.5\" aria-hidden=\"true\">\n            <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M5 13l4 4L19 7\" />\n          </svg>\n        </span>\n        <span class=\"flex-1 leading-relaxed\">Trato directo de ingeniero a ingeniero</span>\n      </li>\n    </ul>\n  </div>\n\n  <div class=\"mt-auto pt-6\">\n    <button\n      type=\"button\"\n      class=\"w-full py-3.5 px-6 rounded-full bg-charcoal hover:bg-black text-pistachio font-display font-bold text-base transition-colors duration-200 shadow-sm flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-charcoal/40\"\n    >\n      <span>Solicitar bolsa de horas</span>\n      <svg class=\"w-4 h-4 shrink-0\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M14 5l7 7m0 0l-7 7m7-7H3\" />\n      </svg>\n    </button>\n  </div>\n</article>"
+        }
+      },
+      "ai_prompt_tag": "[SynthexComponent: pricing-card | Angular: <st-pricing-card> | React: <PricingCard> | Astro: <PricingCard> | Style: Dual Editorial Pricing Card / Monospace Rate Block / Top Featured Pill / Bottom Aligned CTA]"
     },
     {
       "id": "SRT-CRD-06",

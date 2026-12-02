@@ -43,7 +43,7 @@ describe('SRT Adaptive iOS 60fps, Production Sync & Living Preview Audit', () =>
     expect(content).toMatch(/duration:\s*1\.45[\s\S]*?ease:\s*["']elastic\.out\(1\.25,\s*0\.32\)["']/);
 
     expect(content).toContain('isStaticAdaptiveMode');
-    expect(content).toContain('M 0,32 Q 720,0 1440,32 L 1440,1000 L 0,1000 Z');
+    expect(content).toContain('M 0,0 Q 720,0 1440,0 L 1440,1000 L 0,1000 Z');
     expect(content).toContain('IntersectionObserver');
   });
 

@@ -23,6 +23,7 @@ export * from '../magic-link-card/angular/magic-link-card.component';
 export * from '../manifesto-icon-box/angular/manifesto-icon-box.component';
 export * from '../metric-card/angular/metric-card.component';
 export * from '../modal-dialog/angular/modal-dialog.component';
+export * from '../pricing-card/angular/pricing-card.component';
 export * from '../process-step-card/angular/process-step-card.component';
 export * from '../role-view-switcher/angular/role-view-switcher.component';
 export * from '../sliding-pill-tabs/angular/sliding-pill-tabs.component';

@@ -214,6 +214,7 @@ describe('SRT Audit Standards — Librería de Componentes (Sin clases arbitrari
       'language-selector-pill',
       'magic-link-card',
       'modal-dialog',
+      'pricing-card',
       'role-view-switcher',
       'sliding-pill-tabs',
       'solution-bento-card',

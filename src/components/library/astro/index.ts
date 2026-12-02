@@ -12,6 +12,7 @@ export { default as Preloader } from '../gsap-preloader/astro/Preloader.astro';
 export { default as HelpTooltip } from '../help-tooltip/astro/HelpTooltip.astro';
 export { default as LanguageSelectorPill } from '../language-selector-pill/astro/LanguageSelectorPill.astro';
 export { default as ManifestoIconBox } from '../manifesto-icon-box/astro/ManifestoIconBox.astro';
+export { default as PricingCard } from '../pricing-card/astro/PricingCard.astro';
 export { default as ProcessStepCard } from '../process-step-card/astro/ProcessStepCard.astro';
 export { default as SlidingPillTabs } from '../sliding-pill-tabs/astro/SlidingPillTabs.astro';
 export { default as SmoothAccordion } from '../smooth-accordion/astro/SmoothAccordion.astro';

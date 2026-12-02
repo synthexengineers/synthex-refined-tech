@@ -87,7 +87,7 @@ export class SmoothAccordionComponent {
       : 'bg-slateSurface/70 border-slateBorder hover:border-pistachio/30',
   );
   focusRingClass = computed(() =>
-    this.theme() === 'light' ? 'focus-visible:ring-pistachio-ink/40' : 'focus-visible:ring-pistachio/60',
+    this.theme() === 'light' ? 'focus-visible:ring-charcoal/40' : 'focus-visible:ring-pistachio/60',
   );
   contentClass = computed(() =>
     this.theme() === 'light'
@@ -97,7 +97,7 @@ export class SmoothAccordionComponent {
 
   titleColorClass(open: boolean): string {
     if (this.theme() === 'light') {
-      return open ? 'text-pistachio-ink' : 'text-inkLight';
+      return 'text-inkLight';
     }
     return open ? 'text-pistachio' : 'text-white';
   }
@@ -105,15 +105,15 @@ export class SmoothAccordionComponent {
   badgeCircleClass(open: boolean): string {
     if (this.theme() === 'light') {
       return open
-        ? 'bg-pistachio-tint border-borderLightStrong'
-        : 'bg-canvasLight border-borderLight';
+        ? 'bg-charcoal border-charcoal'
+        : 'bg-surfaceLightMuted border-borderLight';
     }
     return open ? 'bg-pistachio-muted border-pistachio' : 'bg-charcoal border-slateBorder';
   }
 
   chevronColorClass(open: boolean): string {
     if (this.theme() === 'light') {
-      return open ? 'text-pistachio-ink' : 'text-mutedLight';
+      return open ? 'text-pistachio' : 'text-mutedLight';
     }
     return open ? 'text-pistachio' : 'text-muted';
   }

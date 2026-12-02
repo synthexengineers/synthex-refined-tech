@@ -60,8 +60,8 @@ export const SlidingPillTabs: React.FC<SlidingPillTabsProps> = ({
       >
         <div
           ref={pillRef}
-          className={`absolute top-1.5 bottom-1.5 left-0 rounded-full bg-pistachio shadow-sm pointer-events-none transition-layout duration-300 ease-out motion-reduce:transition-none ${
-            isLight ? 'border border-borderLightStrong' : ''
+          className={`absolute top-1.5 bottom-1.5 left-0 rounded-full shadow-sm pointer-events-none transition-layout duration-300 ease-out motion-reduce:transition-none ${
+            isLight ? 'bg-charcoal' : 'bg-pistachio'
           }`}
           style={{ opacity: 0, width: 0 }}
         />
@@ -78,10 +78,12 @@ export const SlidingPillTabs: React.FC<SlidingPillTabsProps> = ({
               aria-selected={isSelected}
               onClick={() => handleSelect(tab.id)}
               className={`relative z-10 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-sm font-display font-bold transition-colors duration-200 select-none whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${
-                isLight ? 'focus-visible:ring-pistachio-ink/40' : 'focus-visible:ring-pistachio/60'
+                isLight ? 'focus-visible:ring-charcoal/40' : 'focus-visible:ring-pistachio/60'
               } ${
                 isSelected
-                  ? 'text-charcoal'
+                  ? isLight
+                    ? 'text-pistachio'
+                    : 'text-charcoal'
                   : isLight
                     ? 'text-mutedLight hover:text-inkLight'
                     : 'text-white/70 hover:text-white'

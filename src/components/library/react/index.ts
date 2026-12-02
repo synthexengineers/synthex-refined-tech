@@ -23,6 +23,7 @@ export * from '../magic-link-card/react/MagicLinkCard';
 export * from '../manifesto-icon-box/react/ManifestoIconBox';
 export * from '../metric-card/react/MetricCard';
 export * from '../modal-dialog/react/modal-dialog';
+export * from '../pricing-card/react/PricingCard';
 export * from '../process-step-card/react/ProcessStepCard';
 export * from '../role-view-switcher/react/RoleViewSwitcher';
 export * from '../sliding-pill-tabs/react/SlidingPillTabs';

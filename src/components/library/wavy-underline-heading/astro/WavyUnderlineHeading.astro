@@ -4,6 +4,7 @@ interface Props {
   prefixText?: string;
   highlightText?: string;
   strokeColor?: string;
+  theme?: 'dark' | 'light';
   className?: string;
   headingClass?: string;
   prefixI18nKey?: string;
@@ -15,21 +16,28 @@ const {
   as: Tag = 'h2',
   prefixText = "Ingeniería con",
   highlightText = "total transparencia.",
-  strokeColor = "#E0F9B5",
+  strokeColor,
+  theme = "dark",
   className = "",
-  headingClass = "text-2xl sm:text-3xl md:text-4xl font-display font-bold text-white tracking-tight leading-snug",
+  headingClass,
   prefixI18nKey,
   highlightI18nKey,
   id = "wavy-heading-" + Math.random().toString(36).substring(2, 7),
 } = Astro.props;
+
+const isLight = theme === 'light';
+const resolvedStroke = strokeColor ?? (isLight ? '#111111' : '#E0F9B5');
+const resolvedHeadingClass =
+  headingClass ??
+  `text-2xl sm:text-3xl md:text-4xl font-display font-bold ${isLight ? 'text-inkLight' : 'text-white'} tracking-tight leading-snug`;
 ---
 
-<div class={`w-full text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60 ${className}`}>
-  <Tag class={headingClass}>
+<div class={`w-full text-center focus-visible:outline-none focus-visible:ring-2 ${isLight ? 'focus-visible:ring-charcoal/40' : 'focus-visible:ring-pistachio/60'} ${className}`}>
+  <Tag class={resolvedHeadingClass}>
     {prefixText && (
       <span class="inline relative z-10" data-i18n={prefixI18nKey}>{prefixText}</span>
     )}{" "}
-    <span class="services-hero-highlight inline-block relative text-pistachio">
+    <span class={`services-hero-highlight inline-block relative ${isLight ? 'text-inkLight' : 'text-pistachio'}`}>
       <span class="relative z-10" data-i18n={highlightI18nKey}>{highlightText}</span>
       <svg
         id={`${id}-svg`}
@@ -45,7 +53,7 @@ const {
           id={`${id}-path`}
           class="wavy-underline-path"
           d="M2 10 Q 35 2, 75 9 T 150 9 T 225 9 T 298 9"
-          stroke={strokeColor}
+          stroke={resolvedStroke}
           stroke-width="3"
           stroke-linecap="round"
           style="stroke-dasharray: 450; stroke-dashoffset: 450; opacity: 0;"

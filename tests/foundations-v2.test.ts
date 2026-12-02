@@ -100,7 +100,7 @@ describe('SRT v2.0.0 — Fundamentos Completos, Dual Editorial y Cero Neón', ()
     const foundations = fs.readFileSync(path.join(ROOT, 'src/components/core/FoundationsSection.astro'), 'utf8');
     const indexAstro = fs.readFileSync(path.join(ROOT, 'src/pages/index.astro'), 'utf8');
 
-    expect(header).toContain('v2.0');
+    expect(header).toContain('v2.1');
     expect(header).toContain('tab-view-components');
     expect(header).toContain('tab-view-foundations');
     expect(header).toContain('preview-theme-toggle');

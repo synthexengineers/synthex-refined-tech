@@ -19,6 +19,14 @@ interface Props {
    * Amplitud vertical máxima de la deformación elástica en unidades de viewBox (por defecto: 70).
    */
   bounceAmplitude?: number;
+  /**
+   * Variante visual de relleno del trazado: 'pistachio' (gradiente clásico) o 'dark' (#111111).
+   */
+  variant?: 'pistachio' | 'dark';
+  /**
+   * Color explícito opcional para sobrescribir el relleno del trazado.
+   */
+  fillColor?: string;
 }
 
 const {
@@ -26,9 +34,14 @@ const {
   class: className = '',
   triggerId = 'contacto',
   bounceAmplitude = 70,
+  variant = 'pistachio',
+  fillColor,
 } = Astro.props;
 
 const containerHeight = typeof height === 'number' ? `${height}px` : height;
+const resolvedFill =
+  fillColor ?? (variant === 'dark' ? '#111111' : 'url(#footer-bounce-gradient)');
+const useDefaultGradient = !fillColor && variant !== 'dark';
 ---
 
 <div
@@ -41,6 +54,7 @@ const containerHeight = typeof height === 'number' ? `${height}px` : height;
   aria-hidden="true"
   data-trigger-id={triggerId}
   data-amplitude={bounceAmplitude}
+  data-variant={variant}
 >
   <svg
     id="footer-bounce-svg"
@@ -50,19 +64,21 @@ const containerHeight = typeof height === 'number' ? `${height}px` : height;
     preserveAspectRatio="none"
     aria-hidden="true"
   >
-    <defs>
-      <!-- Gradiente oficial Synthex: Pistacho (#E0F9B5) a Blanco Nieve (#F4FDE4) -->
-      <linearGradient id="footer-bounce-gradient" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#E0F9B5" />
-        <stop offset="100%" stop-color="#F4FDE4" />
-      </linearGradient>
-    </defs>
+    {useDefaultGradient && (
+      <defs>
+        <!-- Gradiente oficial Synthex: Pistacho (#E0F9B5) a Blanco Nieve (#F4FDE4) -->
+        <linearGradient id="footer-bounce-gradient" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E0F9B5" />
+          <stop offset="100%" stop-color="#F4FDE4" />
+        </linearGradient>
+      </defs>
+    )}
 
-    <!-- Trazado ÚNICO: Fondo Pistacho Deformable GPU-friendly sin filtro Perlin CPU -->
+    <!-- Trazado ÚNICO: Fondo Deformable GPU-friendly sin filtro Perlin CPU -->
     <path
       id="bouncy-path"
       class="footer-bounce-path"
-      fill="url(#footer-bounce-gradient)"
+      fill={resolvedFill}
       d="M 0,0 Q 720,0 1440,0 L 1440,1000 L 0,1000 Z"
     />
   </svg>
@@ -155,7 +171,7 @@ const containerHeight = typeof height === 'number' ? `${height}px` : height;
     if (isStaticAdaptiveMode()) {
       bouncyPath.setAttribute(
         "d",
-        "M 0,32 Q 720,0 1440,32 L 1440,1000 L 0,1000 Z",
+        "M 0,0 Q 720,0 1440,0 L 1440,1000 L 0,1000 Z",
       );
       revealContactCardOnce(prefersReducedMotion);
       return;

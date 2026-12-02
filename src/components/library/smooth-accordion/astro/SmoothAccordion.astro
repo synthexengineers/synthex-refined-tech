@@ -44,13 +44,13 @@ const isLight = theme === 'light';
     >
       <summary
         class={`p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer select-none list-none focus-visible:outline-none focus-visible:ring-2 rounded-2xl ${
-          isLight ? 'focus-visible:ring-pistachio-ink/40' : 'focus-visible:ring-pistachio/60'
+          isLight ? 'focus-visible:ring-charcoal/40' : 'focus-visible:ring-pistachio/60'
         }`}
       >
         <span
           class={`text-base sm:text-lg font-display font-bold transition-colors ${
             isLight
-              ? 'text-inkLight group-open:text-pistachio-ink'
+              ? 'text-inkLight'
               : 'text-white group-open:text-pistachio'
           }`}
           data-i18n={item.titleI18nKey}
@@ -60,13 +60,13 @@ const isLight = theme === 'light';
         <div
           class={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
             isLight
-              ? 'bg-canvasLight border-borderLight group-open:bg-pistachio-tint group-open:border-borderLightStrong'
+              ? 'bg-surfaceLightMuted border-borderLight group-open:bg-charcoal group-open:border-charcoal'
               : 'bg-charcoal border-slateBorder group-open:bg-pistachio/15 group-open:border-pistachio/30'
           }`}
         >
           <svg
             class={`w-4 h-4 group-open:rotate-180 transform transition-transform duration-300 ease-out motion-reduce:transition-none ${
-              isLight ? 'text-mutedLight group-open:text-pistachio-ink' : 'text-muted group-open:text-pistachio'
+              isLight ? 'text-mutedLight group-open:text-pistachio' : 'text-muted group-open:text-pistachio'
             }`}
             fill="none"
             viewBox="0 0 24 24"
