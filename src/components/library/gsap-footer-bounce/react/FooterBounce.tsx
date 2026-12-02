@@ -14,6 +14,10 @@ export const FooterBounce: React.FC<FooterBounceProps> = ({
 
   const triggerBounce = () => {
     if (!pathRef.current) return;
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      pathRef.current.setAttribute('d', 'M 0,160 Q 720,160 1440,160 L 1440,320 L 0,320 Z');
+      return;
+    }
     gsap.fromTo(
       pathRef.current,
       { attr: { d: 'M 0,160 Q 720,310 1440,160 L 1440,320 L 0,320 Z' } },
@@ -34,7 +38,7 @@ export const FooterBounce: React.FC<FooterBounceProps> = ({
     <div
       className={`relative w-full overflow-hidden bg-charcoal border border-slateBorder rounded-xl p-4 flex flex-col items-center justify-center gap-3 ${className}`}
     >
-      <svg className="w-full h-16" viewBox="0 0 1440 320" preserveAspectRatio="none">
+      <svg className="w-full h-16" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
         <path
           ref={pathRef}
           fill={color}
@@ -44,9 +48,9 @@ export const FooterBounce: React.FC<FooterBounceProps> = ({
       <button
         type="button"
         onClick={triggerBounce}
-        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slateSurface hover:bg-slateBorder text-white border border-slateBorder text-xs font-mono transition-colors cursor-pointer"
+        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slateSurface hover:bg-slateBorder text-white border border-slateBorder text-xs font-mono transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
       >
-        <svg className="w-3.5 h-3.5 text-pistachio" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+        <svg className="w-3.5 h-3.5 text-pistachio" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
           <path
             strokeLinecap="round"
             strokeLinejoin="round"

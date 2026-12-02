@@ -19,6 +19,7 @@ import gsap from 'gsap';
             preserveAspectRatio="none"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
           >
             <path
               #wavyPath
@@ -35,9 +36,9 @@ import gsap from 'gsap';
         <button
           type="button"
           (click)="triggerAnimation()"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slateSurface hover:bg-slateBorder text-white border border-slateBorder text-xs font-mono transition-colors cursor-pointer mt-2"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slateSurface hover:bg-slateBorder text-white border border-slateBorder text-xs font-mono transition-colors cursor-pointer mt-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
         >
-          <svg class="w-3.5 h-3.5 text-pistachio" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          <svg class="w-3.5 h-3.5 text-pistachio" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           <span>Recargar animación</span>
         </button>
       }
@@ -68,6 +69,16 @@ export class WavyUnderlineHeadingComponent {
     } catch {
       length = 320;
     }
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
+
+    if (prefersReducedMotion) {
+      gsap.set(el, { strokeDasharray: length, strokeDashoffset: 0, opacity: 1 });
+      return;
+    }
+
     gsap.fromTo(
       el,
       {

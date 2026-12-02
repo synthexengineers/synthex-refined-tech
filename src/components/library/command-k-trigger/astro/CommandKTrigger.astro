@@ -9,7 +9,7 @@ interface Props {
 }
 
 const {
-  label = 'Buscar...',
+  label = 'Buscar…',
   shortcut = '⌘K',
   ariaLabel,
   labelI18nKey,
@@ -23,7 +23,7 @@ const computedAriaLabel = ariaLabel || `${label} ${shortcut}`;
 <button
   type="button"
   data-open-cmd
-  class={`inline-flex items-center gap-2 h-8 px-2.5 sm:px-3 rounded-lg text-xs font-mono leading-none text-muted hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-colors cursor-pointer shadow-sm shrink-0 group active:scale-95 box-border ${className}`}
+  class={`inline-flex items-center gap-2 h-8 px-2.5 sm:px-3 rounded-lg text-xs font-mono leading-none text-muted hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-colors cursor-pointer shadow-sm shrink-0 group active:scale-95 box-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60 ${className}`}
   aria-label={computedAriaLabel}
   data-i18n-aria={ariaI18nKey}
 >

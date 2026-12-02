@@ -1,36 +1,34 @@
 ---
 interface Props {
-  type?: "button" | "submit" | "reset";
+  type?: 'button' | 'submit' | 'reset';
   href?: string;
+  theme?: 'dark' | 'light';
   className?: string;
   dataI18n?: string;
 }
 
 const {
-  type = "button",
+  type = 'button',
   href,
-  className = "",
+  theme = 'dark',
+  className = '',
   dataI18n,
   ...rest
 } = Astro.props;
+
+const themeClasses =
+  theme === 'light'
+    ? 'border border-borderLightStrong focus-visible:ring-pistachio-ink/40'
+    : 'focus-visible:ring-pistachio/60';
+const baseClasses = `bg-pistachio text-charcoal hover:bg-pistachio-hover min-h-btn-primary px-5 py-2.5 rounded-full font-display font-bold text-sm transition-colors duration-base shadow-sm active:scale-95 inline-flex items-center justify-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${themeClasses} ${className}`;
 ---
 
 {href ? (
-  <a
-    href={href}
-    class={`bg-pistachio text-charcoal hover:bg-snow px-5 py-2.5 rounded-full font-display font-bold text-sm transition-all duration-200 shadow-sm active:scale-95 inline-flex items-center justify-center gap-2 cursor-pointer ${className}`}
-    data-i18n={dataI18n}
-    {...rest}
-  >
+  <a href={href} class={baseClasses} data-i18n={dataI18n} {...rest}>
     <slot />
   </a>
 ) : (
-  <button
-    type={type}
-    class={`bg-pistachio text-charcoal hover:bg-snow px-5 py-2.5 rounded-full font-display font-bold text-sm transition-all duration-200 shadow-sm active:scale-95 inline-flex items-center justify-center gap-2 cursor-pointer ${className}`}
-    data-i18n={dataI18n}
-    {...rest}
-  >
+  <button type={type} class={baseClasses} data-i18n={dataI18n} {...rest}>
     <slot />
   </button>
 )}

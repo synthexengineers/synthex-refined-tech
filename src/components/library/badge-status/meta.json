@@ -7,7 +7,7 @@
   "frameworks": {
     "html": {
       "available": true,
-      "snippet": "<span class=\"inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-mono bg-slateSurface text-pistachio border border-slateBorder\">\r\n  <span class=\"w-1.5 h-1.5 rounded-full bg-pistachio\"></span>\r\n  Ledger Sellado\r\n</span>"
+      "snippet": "<span class=\"inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-slateSurface text-pistachio border border-slateBorder\">\n  <span class=\"w-1.5 h-1.5 rounded-full bg-pistachio\"></span>\n  Ledger Sellado\n</span>"
     },
     "angular": {
       "available": true,

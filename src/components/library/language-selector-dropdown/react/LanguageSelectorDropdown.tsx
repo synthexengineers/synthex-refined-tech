@@ -38,7 +38,7 @@ export const LanguageSelectorDropdown: React.FC<LanguageSelectorDropdownProps> =
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-code font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-all cursor-pointer shadow-sm group select-none"
+        className="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-colors cursor-pointer shadow-sm group select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-label={`Idioma: ${currentLang.toUpperCase()}`}
@@ -51,10 +51,11 @@ export const LanguageSelectorDropdown: React.FC<LanguageSelectorDropdownProps> =
           className={`w-3.5 h-3.5 text-white/50 transition-transform duration-200 ease-out group-hover:text-white shrink-0 ${isOpen ? 'rotate-180' : ''}`}
           fill="none"
           stroke="currentColor"
-          stroke-width="2"
+          strokeWidth="2"
           viewBox="0 0 24 24"
+          aria-hidden="true"
         >
-          <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M19 9l-7 7-7-7" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </button>
 
@@ -70,7 +71,7 @@ export const LanguageSelectorDropdown: React.FC<LanguageSelectorDropdownProps> =
           <button
             type="button"
             onClick={() => selectLang('es')}
-            className="w-full text-left px-3 py-2 hover:bg-slateBorder flex items-center justify-between text-xs font-code transition-colors cursor-pointer text-white"
+            className="w-full text-left px-3 py-2 hover:bg-slateBorder flex items-center justify-between text-xs font-mono transition-colors cursor-pointer text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
           >
             <div className="flex items-center gap-2">
               <span className="text-white/60 font-mono text-xs">ES</span>
@@ -84,7 +85,7 @@ export const LanguageSelectorDropdown: React.FC<LanguageSelectorDropdownProps> =
           <button
             type="button"
             onClick={() => selectLang('en')}
-            className="w-full text-left px-3 py-2 hover:bg-slateBorder flex items-center justify-between text-xs font-code transition-colors cursor-pointer text-white"
+            className="w-full text-left px-3 py-2 hover:bg-slateBorder flex items-center justify-between text-xs font-mono transition-colors cursor-pointer text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
           >
             <div className="flex items-center gap-2">
               <span className="text-white/60 font-mono text-xs">EN</span>

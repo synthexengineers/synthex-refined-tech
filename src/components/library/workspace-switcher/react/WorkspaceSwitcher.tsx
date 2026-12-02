@@ -73,12 +73,12 @@ export const WorkspaceSwitcher: React.FC<WorkspaceSwitcherProps> = ({
         onClick={() => setIsOpen(!isOpen)}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
-        className={`flex items-center gap-2 bg-charcoal border border-slateBorder hover:border-pistachio/40 px-3 py-1.5 rounded-lg text-snow transition-colors cursor-pointer ${
+        className={`flex items-center gap-2 bg-charcoal border border-slateBorder hover:border-pistachio/40 px-3 py-1.5 rounded-lg text-snow transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60 ${
           fullWidth ? 'w-full justify-between' : ''
         }`}
       >
         <span className="flex items-center gap-2 min-w-0">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="18" height="18" className="shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="18" height="18" className="shrink-0" aria-hidden="true">
             <rect x="10" y="10" width="180" height="180" rx="52" fill="#E0F9B5" />
             <g stroke="#111111" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" fill="none" transform="translate(41, 56)">
               <polyline points="40,24 14,46 40,68" />
@@ -105,7 +105,7 @@ export const WorkspaceSwitcher: React.FC<WorkspaceSwitcherProps> = ({
               role="option"
               aria-selected={item.id === selected?.id}
               onClick={() => handleSelect(item)}
-              className="w-full text-left px-3 py-2 hover:bg-slateBorder text-snow flex items-center justify-between text-xs transition-colors cursor-pointer"
+              className="w-full text-left px-3 py-2 hover:bg-slateBorder text-snow flex items-center justify-between text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
             >
               <span className="truncate">{item.name}</span>
               {item.id === selected?.id && <span className="text-pistachio shrink-0">✓</span>}

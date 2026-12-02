@@ -24,7 +24,7 @@ const {
 >
   <button
     type="button"
-    class="info-bubble-trigger w-4 h-4 rounded-full bg-white/10 hover:bg-pistachio/20 text-white/70 hover:text-pistachio border border-white/20 hover:border-pistachio/40 text-xs font-mono font-bold inline-flex items-center justify-center cursor-help transition-all duration-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-pistachio shrink-0 select-none"
+    class="info-bubble-trigger w-4 h-4 rounded-full bg-white/10 hover:bg-pistachio/20 text-white/70 hover:text-pistachio border border-white/20 hover:border-pistachio/40 text-xs font-mono font-bold inline-flex items-center justify-center cursor-help transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60 shrink-0 select-none"
     aria-label={`${title}: ${description}`}
     aria-expanded="false"
   >
@@ -34,18 +34,18 @@ const {
   <!-- Popover Flotante Accesible (Hover, Focus & Click/Tap): sale justo arriba a 8px sin tapar el botón ? -->
   <span
     role="tooltip"
-    class="info-bubble-tooltip absolute bottom-[calc(100%+8px)] left-1/2 -translate-x-1/2 w-64 sm:w-72 max-w-[calc(100vw-32px)] p-3.5 rounded-xl border border-white/20 text-left shadow-2xl z-[100] pointer-events-none opacity-0 invisible transition-opacity duration-200"
+    class="info-bubble-tooltip absolute bottom-full mb-2 left-1/2 -translate-x-1/2 w-64 sm:w-72 max-w-xs p-3.5 rounded-xl border border-white/20 text-left shadow-2xl z-tooltip pointer-events-none opacity-0 invisible transition-opacity duration-200 motion-reduce:transition-none"
   >
     <span class="block text-xs font-display font-bold text-pistachio mb-1" data-i18n={titleKey}>
       {title}
     </span>
-    <span class="block text-xs font-body text-white/90 leading-relaxed" data-i18n={descKey}>
+    <span class="block text-xs font-sans text-white/90 leading-relaxed" data-i18n={descKey}>
       {description}
     </span>
 
     <!-- Flecha indicadora apuntando al botón ? -->
     <span
-      class="info-bubble-arrow absolute top-full left-1/2 -translate-x-1/2 -mt-[1px] border-[5px] border-transparent border-t-[#141414] pointer-events-none"
+      class="info-bubble-arrow absolute top-full left-1/2 -translate-x-1/2 border-transparent pointer-events-none"
     ></span>
   </span>
 </span>
@@ -79,6 +79,8 @@ const {
   }
 
   .info-bubble-arrow {
+    margin-top: -1px;
+    border-width: 5px;
     border-top-color: #141414 !important;
   }
 

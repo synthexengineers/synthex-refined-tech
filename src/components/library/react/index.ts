@@ -12,7 +12,6 @@ export * from '../client-trust-card/react/ClientTrustCard';
 export * from '../command-k-trigger/react/CommandKTrigger';
 export * from '../command-palette-modal/react/CommandPaletteModal';
 export * from '../dashboard-progress-bar/react/DashboardProgressBar';
-export * from '../dropdown-select/react/dropdown-select';
 export * from '../gsap-footer-bounce/react/FooterBounce';
 export * from '../gsap-magnetic-button/react/MagneticButton';
 export * from '../gsap-preloader/react/Preloader';

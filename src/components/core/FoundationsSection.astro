@@ -1,0 +1,466 @@
+---
+import {
+  colors,
+  fonts,
+  fontSizes,
+  fontWeights,
+  lineHeights,
+  letterSpacing,
+  radii,
+  spacing,
+  heights,
+  shadows,
+  motion,
+  breakpoints,
+} from '../../../tokens/index';
+
+interface SwatchItem {
+  name: string;
+  token: string;
+  value: string;
+  cssVar: string;
+  note: string;
+}
+
+const brandSwatches: SwatchItem[] = [
+  { name: 'Pistacho Corporativo', token: 'pistachio', value: colors.pistachio, cssVar: '--st-color-pistachio', note: 'Acento principal y CTA' },
+  { name: 'Pistacho Hover', token: 'pistachioHover', value: colors.pistachioHover, cssVar: '--st-color-pistachio-hover', note: 'Estado interactivo suave' },
+  { name: 'Tinta Pistacho', token: 'pistachioTint', value: colors.pistachioTint, cssVar: '--st-color-pistachio-tint', note: 'Fondo suave en modo claro' },
+  { name: 'Texto sobre Pistacho', token: 'pistachioInk', value: colors.pistachioInk, cssVar: '--st-color-pistachio-ink', note: 'Contraste AA sobre claro' },
+  { name: 'Blanco Nieve', token: 'snow', value: colors.snow, cssVar: '--st-color-snow', note: 'Lectura suave sobre oscuro' },
+  { name: 'Oro Ejecutivo', token: 'gold', value: colors.gold, cssVar: '--st-color-gold', note: 'Advertencias y acento VIP' },
+];
+
+const darkSwatches: SwatchItem[] = [
+  { name: 'Negro Carbón', token: 'charcoal', value: colors.charcoal, cssVar: '--st-color-charcoal', note: 'Lienzo base oscuro' },
+  { name: 'Carbón Superficie', token: 'charcoalSurface', value: colors.charcoalSurface, cssVar: '--st-color-charcoal-surface', note: 'Bloques y barras' },
+  { name: 'Carbón Tarjeta', token: 'charcoalCard', value: colors.charcoalCard, cssVar: '--st-color-charcoal-card', note: 'Contenedores elevados' },
+  { name: 'Pizarra Superficie', token: 'slateSurface', value: colors.slateSurface, cssVar: '--st-color-slate-surface', note: 'Tarjetas interactivas' },
+  { name: 'Borde Pizarra', token: 'slateBorder', value: colors.slateBorder, cssVar: '--st-color-slate-border', note: 'Separadores y trazos 1px' },
+  { name: 'Texto Secundario', token: 'muted', value: colors.muted, cssVar: '--st-color-text-muted', note: 'Contraste >= 4.5:1' },
+];
+
+const lightSwatches: SwatchItem[] = [
+  { name: 'Lienzo Claro', token: 'canvasLight', value: colors.canvasLight, cssVar: '--st-color-canvas-light', note: 'Fondo editorial cálido' },
+  { name: 'Superficie Blanca', token: 'surfaceLight', value: colors.surfaceLight, cssVar: '--st-color-surface-light', note: 'Tarjetas e inputs claros' },
+  { name: 'Superficie Apagada', token: 'surfaceLightMuted', value: colors.surfaceLightMuted, cssVar: '--st-color-surface-light-muted', note: 'Cabeceras y estados hover' },
+  { name: 'Borde Claro', token: 'borderLight', value: colors.borderLight, cssVar: '--st-color-border-light', note: 'Trazos 1px modo claro' },
+  { name: 'Tinta Principal', token: 'inkLight', value: colors.inkLight, cssVar: '--st-color-ink-light', note: 'Lectura principal 17:1' },
+  { name: 'Tinta Secundaria', token: 'mutedLight', value: colors.mutedLight, cssVar: '--st-color-muted-light', note: 'Lectura secundaria 7:1' },
+];
+
+const semanticSwatches: SwatchItem[] = [
+  { name: 'Éxito (Oscuro)', token: 'statusSuccess', value: colors.statusSuccess, cssVar: '--st-color-status-success', note: 'Confirmación sobre carbón' },
+  { name: 'Éxito (Claro)', token: 'statusSuccessLight', value: colors.statusSuccessLight, cssVar: '--st-color-status-success-light', note: 'Confirmación sobre claro' },
+  { name: 'Aviso (Oscuro)', token: 'statusWarning', value: colors.statusWarning, cssVar: '--st-color-status-warning', note: 'Prevención sobre carbón' },
+  { name: 'Aviso (Claro)', token: 'statusWarningLight', value: colors.statusWarningLight, cssVar: '--st-color-status-warning-light', note: 'Prevención sobre claro' },
+  { name: 'Error (Oscuro)', token: 'statusDanger', value: colors.statusDanger, cssVar: '--st-color-status-danger', note: 'Alerta crítica en carbón' },
+  { name: 'Error (Claro)', token: 'statusDangerLight', value: colors.statusDangerLight, cssVar: '--st-color-status-danger-light', note: 'Alerta crítica en claro' },
+  { name: 'Información (Oscuro)', token: 'statusInfo', value: colors.statusInfo, cssVar: '--st-color-status-info', note: 'Nota técnica en carbón' },
+  { name: 'Información (Claro)', token: 'statusInfoLight', value: colors.statusInfoLight, cssVar: '--st-color-status-info-light', note: 'Nota técnica en claro' },
+];
+
+const typeScaleList = Object.entries(fontSizes);
+const weightList = Object.entries(fontWeights);
+const spacingList = Object.entries(spacing);
+const heightList = Object.entries(heights);
+const radiiList = Object.entries(radii);
+const breakpointList = Object.entries(breakpoints);
+const motionDurations = Object.entries(motion).filter(([k]) => k.startsWith('duration'));
+const motionEasings = Object.entries(motion).filter(([k]) => k.startsWith('ease'));
+---
+
+<section id="foundations-view" class="hidden space-y-12 py-2 font-sans" aria-label="Fundamentos del sistema de diseño">
+  <!-- Cabecera de Fundamentos -->
+  <div class="rounded-2xl bg-charcoal-surface border border-slateBorder p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+    <div class="space-y-2 max-w-2xl">
+      <h2 class="font-display font-bold text-2xl sm:text-3xl text-white tracking-tight">
+        Fundamentos Visuales Synthex v2.0
+      </h2>
+      <p class="text-sm sm:text-base text-muted leading-relaxed">
+        Tokens oficiales sincronizados para entornos oscuros y claros editoriales. Haz clic sobre cualquier token para copiar su valor hexadecimal o nombre técnico al portapapeles.
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 font-mono text-xs shrink-0">
+      <span class="px-3 py-1.5 rounded-lg bg-charcoal border border-slateBorder text-pistachio">tokens/index.ts</span>
+      <span class="px-3 py-1.5 rounded-lg bg-charcoal border border-slateBorder text-snow">tokens/refined-tech.css</span>
+      <span class="px-3 py-1.5 rounded-lg bg-charcoal border border-slateBorder text-muted">tailwind-preset.js</span>
+    </div>
+  </div>
+
+  <!-- 1. Paletas Cromáticas -->
+  <div class="space-y-8">
+    <div class="space-y-1">
+      <h3 class="font-display font-bold text-xl text-white">Paleta Dual Editorial y Semántica</h3>
+      <p class="text-sm text-muted">Contraste mínimo WCAG AA (4.5:1) verificado automáticamente en superficies oscuras y claras.</p>
+    </div>
+
+    <!-- Acentos de Marca -->
+    <div class="space-y-3">
+      <h4 class="text-xs font-mono uppercase tracking-wider text-pistachio font-semibold">Acentos de Marca</h4>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {brandSwatches.map((s) => (
+          <button
+            type="button"
+            data-copy-token={s.value}
+            data-copy-label={`${s.name} (${s.value})`}
+            class="js-token-copy group text-left rounded-xl bg-charcoal-surface border border-slateBorder hover:border-pistachio/60 p-3.5 flex items-center gap-3.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
+          >
+            <span
+              class="w-12 h-12 rounded-lg border border-slateBorder shrink-0 shadow-sm"
+              style={`background-color: ${s.value};`}
+              aria-hidden="true"
+            ></span>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-semibold text-white truncate">{s.name}</span>
+                <span class="text-xs font-mono text-pistachio shrink-0">{s.value}</span>
+              </div>
+              <p class="text-xs font-mono text-muted truncate mt-0.5">{s.cssVar}</p>
+              <p class="text-xs text-muted truncate mt-0.5">{s.note}</p>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Superficies Dark & Light en comparativa directa -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="space-y-3 rounded-2xl bg-charcoal border border-slateBorder p-5">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-pistachio font-semibold">Modo Oscuro (Dark Editorial)</h4>
+          <span class="text-xs font-mono text-muted">Por defecto</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {darkSwatches.map((s) => (
+            <button
+              type="button"
+              data-copy-token={s.value}
+              data-copy-label={`${s.name} (${s.value})`}
+              class="js-token-copy text-left rounded-xl bg-slateSurface border border-slateBorder hover:border-pistachio/60 p-3 flex items-center gap-3 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
+            >
+              <span
+                class="w-9 h-9 rounded-md border border-slateBorder shrink-0"
+                style={`background-color: ${s.value};`}
+                aria-hidden="true"
+              ></span>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-semibold text-white truncate">{s.name}</div>
+                <div class="text-xs font-mono text-pistachio truncate">{s.value}</div>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="space-y-3 rounded-2xl bg-canvasLight border border-borderLight p-5 shadow-card-light">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-mono uppercase tracking-wider text-pistachio-ink font-semibold">Modo Claro (Light Editorial)</h4>
+          <span class="text-xs font-mono text-mutedLight">Lectura prolongada</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {lightSwatches.map((s) => (
+            <button
+              type="button"
+              data-copy-token={s.value}
+              data-copy-label={`${s.name} (${s.value})`}
+              class="js-token-copy text-left rounded-xl bg-surfaceLight border border-borderLight hover:border-pistachio-ink/60 p-3 flex items-center gap-3 transition-colors cursor-pointer shadow-card-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio-ink/40"
+            >
+              <span
+                class="w-9 h-9 rounded-md border border-borderLightStrong shrink-0"
+                style={`background-color: ${s.value};`}
+                aria-hidden="true"
+              ></span>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs font-semibold text-inkLight truncate">{s.name}</div>
+                <div class="text-xs font-mono text-pistachio-ink truncate">{s.value}</div>
+              </div>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Estados Semánticos -->
+    <div class="space-y-3">
+      <h4 class="text-xs font-mono uppercase tracking-wider text-muted font-semibold">Estados Semánticos (Oscuro y Claro)</h4>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {semanticSwatches.map((s) => (
+          <button
+            type="button"
+            data-copy-token={s.value}
+            data-copy-label={`${s.name} (${s.value})`}
+            class="js-token-copy text-left rounded-xl bg-charcoal-surface border border-slateBorder hover:border-pistachio/50 p-3 flex items-center gap-3 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
+          >
+            <span
+              class="w-8 h-8 rounded-md border border-slateBorder shrink-0"
+              style={`background-color: ${s.value};`}
+              aria-hidden="true"
+            ></span>
+            <div class="min-w-0 flex-1">
+              <div class="text-xs font-semibold text-white truncate">{s.name}</div>
+              <div class="text-xs font-mono text-muted truncate">{s.value}</div>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Tipografía y Escala -->
+  <div class="space-y-6">
+    <div class="space-y-1">
+      <h3 class="font-display font-bold text-xl text-white">Sistema Tipográfico</h3>
+      <p class="text-sm text-muted">Tres voces tipográficas calibradas: titulares en Outfit, cuerpo en Inter y métricas/código en JetBrains Mono.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <button
+        type="button"
+        data-copy-token={fonts.display}
+        data-copy-label="Familia Display (Outfit)"
+        class="js-token-copy text-left rounded-xl bg-charcoal-surface border border-slateBorder hover:border-pistachio/50 p-5 space-y-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
+      >
+        <span class="text-xs font-mono text-pistachio">font-display</span>
+        <div class="font-display text-3xl font-bold text-white tracking-tight">Outfit Aa Bb</div>
+        <p class="text-xs text-muted">Titulares monumentales, marcas y cabeceras de sección.</p>
+      </button>
+      <button
+        type="button"
+        data-copy-token={fonts.sans}
+        data-copy-label="Familia Sans (Inter)"
+        class="js-token-copy text-left rounded-xl bg-charcoal-surface border border-slateBorder hover:border-pistachio/50 p-5 space-y-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
+      >
+        <span class="text-xs font-mono text-pistachio">font-sans</span>
+        <div class="font-sans text-3xl font-semibold text-white">Inter Aa Bb</div>
+        <p class="text-xs text-muted">Lectura general, formularios, navegación y controles.</p>
+      </button>
+      <button
+        type="button"
+        data-copy-token={fonts.mono}
+        data-copy-label="Familia Mono (JetBrains Mono)"
+        class="js-token-copy text-left rounded-xl bg-charcoal-surface border border-slateBorder hover:border-pistachio/50 p-5 space-y-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
+      >
+        <span class="text-xs font-mono text-pistachio">font-mono</span>
+        <div class="font-mono text-3xl font-medium text-white tabular-nums">0123 €</div>
+        <p class="text-xs text-muted">Importes tabulares, atajos de teclado y trazas.</p>
+      </button>
+    </div>
+
+    <div class="rounded-2xl bg-charcoal-surface border border-slateBorder overflow-hidden">
+      <div class="px-5 py-3 border-b border-slateBorder flex flex-wrap items-center justify-between gap-2 bg-slateSurface/50">
+        <span class="text-xs font-mono uppercase tracking-wider text-muted font-semibold">Escala de Tamaños, Pesos e Interlineado</span>
+        <div class="flex flex-wrap gap-2 text-xs font-mono text-muted">
+          {weightList.map(([w, val]) => (
+            <span class="px-2 py-0.5 rounded bg-charcoal border border-slateBorder text-snow">{w}: {val}</span>
+          ))}
+        </div>
+      </div>
+      <div class="divide-y divide-slateBorder/50">
+        {typeScaleList.map(([key, px]) => (
+          <button
+            type="button"
+            data-copy-token={px}
+            data-copy-label={`fontSizes.${key} (${px})`}
+            class="js-token-copy w-full px-5 py-3 flex items-center justify-between gap-4 hover:bg-slateSurface/40 transition-colors text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
+          >
+            <div class="flex items-center gap-3 shrink-0 w-36">
+              <span class="text-xs font-mono text-pistachio font-semibold">{key}</span>
+              <span class="text-xs font-mono text-muted tabular-nums">{px}</span>
+            </div>
+            <span
+              class="font-display font-semibold text-white truncate flex-1"
+              style={`font-size: ${px}; line-height: ${lineHeights.snug}; letter-spacing: ${letterSpacing.tight};`}
+            >
+              Ingeniería limpia y precisa
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Espaciado, Alturas Interactivas y Breakpoints -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="rounded-2xl bg-charcoal-surface border border-slateBorder p-5 space-y-4">
+      <div>
+        <h3 class="font-display font-bold text-lg text-white">Escala de Espaciado</h3>
+        <p class="text-xs text-muted">Múltiplos consistentes en píxeles para ritmo, rellenos y márgenes.</p>
+      </div>
+      <div class="space-y-2.5">
+        {spacingList.map(([key, val]) => (
+          <button
+            type="button"
+            data-copy-token={val}
+            data-copy-label={`spacing['${key}'] (${val})`}
+            class="js-token-copy w-full flex items-center gap-3 py-1 hover:bg-slateSurface/40 rounded px-2 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
+          >
+            <span class="text-xs font-mono text-pistachio w-10 text-left shrink-0">{key}</span>
+            <span class="text-xs font-mono text-muted w-12 text-left shrink-0 tabular-nums">{val}</span>
+            <span class="h-2.5 rounded-full bg-pistachio/80 shrink-0" style={`width: ${val};`}></span>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="space-y-6">
+      <div class="rounded-2xl bg-charcoal-surface border border-slateBorder p-5 space-y-4">
+        <div>
+          <h3 class="font-display font-bold text-lg text-white">Alturas y Dimensiones Calibradas</h3>
+          <p class="text-xs text-muted">Medidas obligatorias para mantener ergonomía táctil y alineación.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {heightList.map(([key, val]) => (
+            <button
+              type="button"
+              data-copy-token={val}
+              data-copy-label={`heights.${key} (${val})`}
+              class="js-token-copy rounded-xl bg-slateSurface border border-slateBorder hover:border-pistachio/50 p-3 flex items-center justify-between text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
+            >
+              <span class="text-xs font-mono text-white">{key}</span>
+              <span class="text-xs font-mono text-pistachio font-semibold tabular-nums">{val}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-charcoal-surface border border-slateBorder p-5 space-y-4">
+        <div>
+          <h3 class="font-display font-bold text-lg text-white">Puntos de Ruptura (Breakpoints)</h3>
+          <p class="text-xs text-muted">Cortes adaptativos desde móvil (375px) hasta escritorio amplio (1440px).</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          {breakpointList.map(([key, val]) => (
+            <button
+              type="button"
+              data-copy-token={val}
+              data-copy-label={`breakpoints.${key} (${val})`}
+              class="js-token-copy px-3 py-2 rounded-lg bg-slateSurface border border-slateBorder hover:border-pistachio/50 font-mono text-xs flex items-center gap-2 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
+            >
+              <span class="text-pistachio font-semibold">{key}</span>
+              <span class="text-white tabular-nums">{val}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Radios, Sombras y Movimiento -->
+  <div class="space-y-6">
+    <div class="rounded-2xl bg-charcoal-surface border border-slateBorder p-5 space-y-4">
+      <div>
+        <h3 class="font-display font-bold text-lg text-white">Radios de Borde y Geometría</h3>
+        <p class="text-xs text-muted">Curvaturas coherentes entre botones, tarjetas, modales y el isotipo squircle.</p>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+        {radiiList.map(([key, val]) => (
+          <button
+            type="button"
+            data-copy-token={val}
+            data-copy-label={`radii.${key} (${val})`}
+            class="js-token-copy p-3 rounded-xl bg-slateSurface border border-slateBorder hover:border-pistachio/50 flex flex-col items-center gap-2.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
+          >
+            <span
+              class="w-12 h-12 bg-pistachio/15 border border-pistachio/60 block"
+              style={`border-radius: ${val};`}
+              aria-hidden="true"
+            ></span>
+            <div class="text-center">
+              <div class="text-xs font-mono text-white font-semibold">{key}</div>
+              <div class="text-xs font-mono text-muted tabular-nums">{val}</div>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="rounded-2xl bg-charcoal-surface border border-slateBorder p-5 space-y-4">
+        <div>
+          <h3 class="font-display font-bold text-lg text-white">Sombras y Elevación (Dark &amp; Light)</h3>
+          <p class="text-xs text-muted">Sombras suaves calibradas sin halos artificiales.</p>
+        </div>
+        <div class="space-y-3">
+          <button
+            type="button"
+            data-copy-token={shadows.subtle}
+            data-copy-label="shadows.subtle"
+            class="js-token-copy w-full p-3.5 rounded-xl bg-slateSurface border border-slateBorder text-left flex items-center justify-between gap-3 cursor-pointer hover:border-pistachio/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
+            style={`box-shadow: ${shadows.subtle};`}
+          >
+            <span class="text-xs font-mono text-white font-semibold">subtle (Dark)</span>
+            <span class="text-xs font-mono text-muted truncate">{shadows.subtle}</span>
+          </button>
+          <button
+            type="button"
+            data-copy-token={shadows.elevated}
+            data-copy-label="shadows.elevated"
+            class="js-token-copy w-full p-3.5 rounded-xl bg-slateSurface border border-slateBorder text-left flex items-center justify-between gap-3 cursor-pointer hover:border-pistachio/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
+            style={`box-shadow: ${shadows.elevated};`}
+          >
+            <span class="text-xs font-mono text-white font-semibold">elevated (Dark)</span>
+            <span class="text-xs font-mono text-muted truncate">{shadows.elevated}</span>
+          </button>
+          <div class="p-3 rounded-xl bg-canvasLight border border-borderLight space-y-2.5">
+            <button
+              type="button"
+              data-copy-token={shadows.cardLight}
+              data-copy-label="shadows.cardLight"
+              class="js-token-copy w-full p-3 rounded-lg bg-surfaceLight border border-borderLight text-left flex items-center justify-between gap-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio-ink/40"
+              style={`box-shadow: ${shadows.cardLight};`}
+            >
+              <span class="text-xs font-mono text-inkLight font-semibold">cardLight</span>
+              <span class="text-xs font-mono text-mutedLight truncate">{shadows.cardLight}</span>
+            </button>
+            <button
+              type="button"
+              data-copy-token={shadows.elevatedLight}
+              data-copy-label="shadows.elevatedLight"
+              class="js-token-copy w-full p-3 rounded-lg bg-surfaceLight border border-borderLight text-left flex items-center justify-between gap-3 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio-ink/40"
+              style={`box-shadow: ${shadows.elevatedLight};`}
+            >
+              <span class="text-xs font-mono text-inkLight font-semibold">elevatedLight</span>
+              <span class="text-xs font-mono text-mutedLight truncate">{shadows.elevatedLight}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-charcoal-surface border border-slateBorder p-5 space-y-4">
+        <div>
+          <h3 class="font-display font-bold text-lg text-white">Movimiento, Duraciones y Curvas</h3>
+          <p class="text-xs text-muted">Transiciones precisas con degradación respetuosa a prefers-reduced-motion.</p>
+        </div>
+        <div class="space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            {motionDurations.map(([key, val]) => (
+              <button
+                type="button"
+                data-copy-token={val}
+                data-copy-label={`motion.${key} (${val})`}
+                class="js-token-copy p-3 rounded-xl bg-slateSurface border border-slateBorder hover:border-pistachio/50 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
+              >
+                <div class="text-xs font-mono text-white font-semibold">{key}</div>
+                <div class="text-xs font-mono text-pistachio tabular-nums mt-0.5">{val}</div>
+              </button>
+            ))}
+          </div>
+          <div class="space-y-2 pt-1">
+            {motionEasings.map(([key, val]) => (
+              <button
+                type="button"
+                data-copy-token={val}
+                data-copy-label={`motion.${key}`}
+                class="js-token-copy w-full p-3 rounded-xl bg-slateSurface border border-slateBorder hover:border-pistachio/50 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
+              >
+                <span class="text-xs font-mono text-white font-semibold">{key}</span>
+                <span class="text-xs font-mono text-muted truncate">{val}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

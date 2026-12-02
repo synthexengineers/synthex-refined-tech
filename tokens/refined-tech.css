@@ -1,41 +1,106 @@
 /**
- * Synthex Refined Tech — Tokens CSS Oficiales
- * Derivado de brand/02-guidelines/tokens.json y vault/Arquitecturas/Synthex - Sistema de Diseño y Guía de Estilo Visual.md
+ * Synthex Refined Tech v2.0.0 — Tokens CSS Oficiales (Dual Editorial)
+ * Derivado de brand/02-guidelines/tokens.json
  */
 
 :root {
-  /* Paleta Canónica */
+  /* Paleta Dark Editorial */
   --st-color-charcoal: #111111;
   --st-color-charcoal-rgb: 17, 17, 17;
-  
+  --st-color-charcoal-surface: #161616;
+  --st-color-charcoal-card: #141414;
+
   --st-color-slate-surface: #1E1E1E;
   --st-color-slate-surface-rgb: 30, 30, 30;
-  
+  --st-color-slate-surface-card: #1A1A1A;
+  --st-color-slate-card: #1E1E1E;
+
   --st-color-slate-border: #2A2A2A;
   --st-color-slate-border-rgb: 42, 42, 42;
-  
+  --st-color-slate-border-subtle: #222222;
+  --st-color-slate-border-focus: #E0F9B5;
+
+  /* Paleta Light Editorial */
+  --st-color-canvas-light: #F7F8F5;
+  --st-color-surface-light: #FFFFFF;
+  --st-color-surface-light-muted: #F0F2EC;
+  --st-color-border-light: #E4E7DF;
+  --st-color-border-light-strong: #C8CEC0;
+
+  /* Acentos Corporativos (sin tonos neón) */
   --st-color-pistachio: #E0F9B5;
   --st-color-pistachio-rgb: 224, 249, 181;
-  
-  --st-color-electric: #CCF586;
-  --st-color-electric-rgb: 204, 245, 134;
-  
+  --st-color-pistachio-hover: #D2F29D;
+  --st-color-pistachio-muted: rgba(224, 249, 181, 0.15);
+  --st-color-pistachio-tint: #EEFBD7;
+  --st-color-pistachio-ink: #2D4A0A;
+
   --st-color-snow: #F4FDE4;
   --st-color-snow-rgb: 244, 253, 228;
-  
+
   --st-color-gold: #D4AF37;
   --st-color-gold-rgb: 212, 175, 55;
-  
+
   /* Textos y Contraste */
   --st-color-text-pure: #FFFFFF;
   --st-color-text-muted: #8E8E93;
+  --st-color-text-muted-dark: #85858A;
   --st-color-text-dark: #111111;
-  
+  --st-color-ink-light: #111111;
+  --st-color-muted-light: #4B5563;
+
+  /* Estados Semánticos */
+  --st-color-status-success: #86EFAC;
+  --st-color-status-success-light: #166534;
+  --st-color-status-success-bg: rgba(134, 239, 172, 0.12);
+  --st-color-status-warning: #FCD34D;
+  --st-color-status-warning-light: #92400E;
+  --st-color-status-warning-bg: rgba(252, 211, 77, 0.12);
+  --st-color-status-danger: #FDA4AF;
+  --st-color-status-danger-light: #9F1239;
+  --st-color-status-danger-bg: rgba(253, 164, 175, 0.12);
+  --st-color-status-info: #93C5FD;
+  --st-color-status-info-light: #1E40AF;
+  --st-color-status-info-bg: rgba(147, 197, 253, 0.12);
+
+  /* Variables Semánticas de Tema (Dark por defecto) */
+  --st-surface-canvas: var(--st-color-charcoal);
+  --st-surface-card: var(--st-color-slate-surface);
+  --st-surface-elevated: var(--st-color-charcoal-surface);
+  --st-border-default: var(--st-color-slate-border);
+  --st-text-primary: var(--st-color-text-pure);
+  --st-text-secondary: var(--st-color-text-muted);
+  --st-accent-text: var(--st-color-pistachio);
+  --st-accent-bg: var(--st-color-pistachio-muted);
+
   /* Tipografía */
   --st-font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
   --st-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --st-font-mono: 'JetBrains Mono', monospace;
-  
+
+  --st-font-size-xs: 12px;
+  --st-font-size-sm: 14px;
+  --st-font-size-base: 16px;
+  --st-font-size-lg: 18px;
+  --st-font-size-xl: 20px;
+  --st-font-size-2xl: 24px;
+  --st-font-size-3xl: 30px;
+  --st-font-size-4xl: 36px;
+  --st-font-size-display-sm: 44px;
+  --st-font-size-display-md: 56px;
+  --st-font-size-display-lg: 72px;
+
+  --st-line-height-tight: 1.1;
+  --st-line-height-snug: 1.25;
+  --st-line-height-normal: 1.5;
+  --st-line-height-relaxed: 1.65;
+
+  --st-tracking-tighter: -0.03em;
+  --st-tracking-tight: -0.015em;
+  --st-tracking-normal: 0em;
+  --st-tracking-wide: 0.04em;
+  --st-tracking-wider: 0.08em;
+
   /* Geometría y Radios de Borde */
   --st-radius-sm: 6px;
   --st-radius-md: 8px;
@@ -44,8 +109,8 @@
   --st-radius-2xl: 24px;
   --st-radius-squircle: 52px;
   --st-radius-full: 9999px;
-  
-  /* Escala Modular de Espaciado (Gap, Margin, Padding) */
+
+  /* Escala Modular de Espaciado */
   --st-space-0-5: 2px;
   --st-space-1: 4px;
   --st-space-1-5: 6px;
@@ -66,8 +131,42 @@
   --st-height-btn-micro: 32px;
   --st-height-topbar: 64px;
   --st-width-sidebar: 256px;
-  
+  --st-width-preloader: 420px;
+  --st-max-width-preloader: 420px;
+  --st-max-width-preloader-sm: 360px;
+  --st-max-width-preloader-compact: 340px;
+  --st-min-height-canvas: 140px;
+
+  /* Capas, Sombras y Movimiento */
+  --st-z-tooltip: 100;
+  --st-z-preloader: 9999;
+  --st-transition-width: width;
+  --st-transition-surface: color, background-color, border-color, box-shadow;
+  --st-transition-layout: transform, opacity, width;
+
+  --st-motion-fast: 150ms;
+  --st-motion-base: 220ms;
+  --st-motion-slow: 380ms;
+  --st-motion-cinematic: 650ms;
+  --st-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --st-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
   --st-border-thin: 1px solid var(--st-color-slate-border);
+  --st-border-light: 1px solid var(--st-color-border-light);
   --st-shadow-subtle: 0 4px 14px rgba(0, 0, 0, 0.25);
+  --st-shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.40);
   --st-shadow-glow-pistachio: 0 0 20px rgba(224, 249, 181, 0.15);
+  --st-shadow-card-light: 0 2px 12px rgba(17, 17, 17, 0.06);
+  --st-shadow-elevated-light: 0 12px 32px rgba(17, 17, 17, 0.10);
+}
+
+[data-theme='light'] {
+  --st-surface-canvas: var(--st-color-canvas-light);
+  --st-surface-card: var(--st-color-surface-light);
+  --st-surface-elevated: var(--st-color-surface-light-muted);
+  --st-border-default: var(--st-color-border-light);
+  --st-text-primary: var(--st-color-ink-light);
+  --st-text-secondary: var(--st-color-muted-light);
+  --st-accent-text: var(--st-color-pistachio-ink);
+  --st-accent-bg: var(--st-color-pistachio-tint);
 }

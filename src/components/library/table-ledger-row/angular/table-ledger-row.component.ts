@@ -7,19 +7,20 @@ import { Component, ChangeDetectionStrategy, input, output, computed } from '@an
   template: `
     <div class="flex items-center justify-between py-2 px-3 bg-charcoal hover:bg-charcoal-surface border-b border-slateBorder text-xs font-mono transition-colors">
       <div class="flex items-center gap-3">
-        <span class="text-muted w-12">#{{ index() }}</span>
+        <span class="text-muted w-12 tabular-nums">#{{ index() }}</span>
         <button
           type="button"
           (click)="onCopyHash.emit(hash())"
-          class="text-pistachio hover:underline cursor-pointer"
+          class="text-pistachio hover:underline cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
           title="Copiar hash completo"
+          aria-label="Copiar hash completo"
         >
           {{ truncatedHash() }}
         </button>
       </div>
 
       <div class="flex items-center gap-4">
-        <span class="text-muted text-xs">{{ timestamp() }}</span>
+        <span class="text-muted text-xs tabular-nums">{{ timestamp() }}</span>
         @if (verified()) {
           <span class="inline-flex items-center gap-1 text-xs text-pistachio">
             <span class="w-1.5 h-1.5 rounded-full bg-pistachio"></span>

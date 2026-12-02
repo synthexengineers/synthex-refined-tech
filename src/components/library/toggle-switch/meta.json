@@ -7,7 +7,7 @@
   "frameworks": {
     "html": {
       "available": true,
-      "snippet": "<label class=\"inline-flex items-center gap-2 cursor-pointer font-sans\">\r\n  <input type=\"checkbox\" checked class=\"sr-only peer\">\r\n  <div class=\"w-8 h-4 bg-slateBorder rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-charcoal after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-pistachio relative\"></div>\r\n  <span class=\"text-xs text-white font-medium\">Activo</span>\r\n</label>"
+      "snippet": "<label class=\"inline-flex items-center gap-2.5 cursor-pointer font-sans select-none\">\n  <input type=\"checkbox\" checked class=\"sr-only peer\">\n  <div class=\"w-10 h-5 bg-slateBorder rounded-full peer peer-checked:after:translate-x-5 after:content-empty after:absolute after:top-0.5 after:left-0.5 after:bg-charcoal after:rounded-full after:h-4 after:w-4 after:transition-transform transition-colors motion-reduce:transition-none peer-checked:bg-pistachio peer-focus-visible:ring-2 peer-focus-visible:ring-pistachio/60 relative\"></div>\n  <span class=\"text-sm text-white font-medium\">Activo</span>\n</label>"
     },
     "angular": {
       "available": true,

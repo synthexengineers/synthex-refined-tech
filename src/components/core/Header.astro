@@ -1,5 +1,5 @@
 ---
-// Cabecera institucional sobria con Isotipo Oficial Canónico
+// Cabecera institucional Dual Editorial con selector de sección y vista Oscuro/Claro
 import componentsData from '../../../registry/components.json';
 
 interface Props {
@@ -13,7 +13,7 @@ const { totalCount = componentsData.components.length } = Astro.props;
   <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
     <!-- Logomarca Oficial Canónica (Squircle Pistacho + Isotipo Vectorial) -->
     <div class="flex items-center gap-3 min-w-0">
-      <div class="w-8 h-8 rounded-lg overflow-hidden flex-shrink-0">
+      <div class="w-9 h-9 rounded-lg overflow-hidden flex-shrink-0">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true">
           <rect x="10" y="10" width="180" height="180" rx="52" fill="#E0F9B5" />
           <g stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(41, 56)">
@@ -26,17 +26,64 @@ const { totalCount = componentsData.components.length } = Astro.props;
 
       <div class="flex flex-col min-w-0">
         <div class="flex items-center gap-2">
-          <span class="font-display font-bold text-base tracking-tight text-white truncate">Synthex Refined Tech</span>
-          <span class="text-xs font-mono px-2 py-0.5 rounded bg-slateBorder text-pistachio border border-slateBorder/80 font-medium shrink-0">v1.2</span>
+          <h1 class="font-display font-bold text-base sm:text-lg tracking-tight text-white truncate">
+            Synthex Refined Tech
+          </h1>
+          <span class="text-xs font-mono px-2 py-0.5 rounded bg-slateSurface text-pistachio border border-slateBorder font-medium shrink-0">
+            v2.0
+          </span>
         </div>
-        <span class="hidden sm:inline text-xs text-muted mt-0.5 truncate">Base de Datos de Componentes &amp; Catálogo Modular Multi-Framework</span>
+        <span class="hidden sm:inline text-xs text-muted mt-0.5 truncate">
+          Sistema de Diseño Dual Editorial &amp; Librería Multi-Framework
+        </span>
       </div>
     </div>
 
-    <!-- Indicador Técnico de Estado -->
-    <div class="flex items-center gap-2 font-mono text-xs sm:text-sm text-muted shrink-0">
-      <span class="w-2 h-2 rounded-full bg-pistachio"></span>
-      <span id="components-count" class="text-white font-semibold">{totalCount}</span> componentes registrados
+    <!-- Navegación Principal del Portal + Conmutador de Previsualización Oscuro/Claro -->
+    <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
+      <div
+        class="inline-flex items-center gap-1 bg-charcoal-surface p-1 rounded-lg border border-slateBorder"
+        role="tablist"
+        aria-label="Secciones del portal"
+      >
+        <button
+          id="tab-view-components"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          class="view-tab-btn text-xs sm:text-sm px-3 py-1.5 rounded-md font-semibold transition-colors bg-pistachio text-charcoal cursor-pointer shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
+        >
+          Componentes
+        </button>
+        <button
+          id="tab-view-foundations"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          class="view-tab-btn text-xs sm:text-sm px-3 py-1.5 rounded-md font-medium transition-colors text-muted hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
+        >
+          Fundamentos
+        </button>
+      </div>
+
+      <button
+        id="preview-theme-toggle"
+        type="button"
+        aria-pressed="false"
+        data-preview-theme="dark"
+        class="inline-flex items-center gap-2 h-8 px-3 rounded-lg bg-slateSurface hover:bg-slateBorder border border-slateBorder hover:border-pistachio/50 text-xs font-mono text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
+        title="Alternar lienzo de previsualización entre Modo Oscuro y Modo Claro"
+      >
+        <span id="preview-theme-dot" class="w-2 h-2 rounded-full bg-pistachio shrink-0"></span>
+        <span>Vista:</span>
+        <span id="preview-theme-label" class="text-pistachio font-semibold">Oscuro</span>
+      </button>
+
+      <div class="hidden md:flex items-center gap-2 font-mono text-xs text-muted shrink-0 pl-1">
+        <span class="w-2 h-2 rounded-full bg-pistachio"></span>
+        <span id="components-count" class="text-white font-semibold">{totalCount}</span>
+        <span>componentes</span>
+      </div>
     </div>
   </div>
 </header>

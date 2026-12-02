@@ -9,7 +9,7 @@ import { Component, ChangeDetectionStrategy, input, output, signal } from '@angu
       <button
         type="button"
         (click)="isOpen.set(!isOpen())"
-        class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-code font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-all cursor-pointer shadow-sm group select-none"
+        class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono font-medium text-white/80 hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-colors cursor-pointer shadow-sm group select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
         aria-haspopup="listbox"
         [attr.aria-expanded]="isOpen()"
         [attr.aria-label]="'Idioma: ' + currentLang().toUpperCase()"
@@ -25,6 +25,7 @@ import { Component, ChangeDetectionStrategy, input, output, signal } from '@angu
           stroke="currentColor"
           stroke-width="2"
           viewBox="0 0 24 24"
+          aria-hidden="true"
         >
           <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
@@ -42,7 +43,7 @@ import { Component, ChangeDetectionStrategy, input, output, signal } from '@angu
           <button
             type="button"
             (click)="selectLang('es')"
-            class="w-full text-left px-3 py-2 hover:bg-slateBorder flex items-center justify-between text-xs font-code transition-colors cursor-pointer"
+            class="w-full text-left px-3 py-2 hover:bg-slateBorder flex items-center justify-between text-xs font-mono transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
             [class.text-white]="currentLang() === 'es'"
             [class.text-muted]="currentLang() !== 'es'"
           >
@@ -58,7 +59,7 @@ import { Component, ChangeDetectionStrategy, input, output, signal } from '@angu
           <button
             type="button"
             (click)="selectLang('en')"
-            class="w-full text-left px-3 py-2 hover:bg-slateBorder flex items-center justify-between text-xs font-code transition-colors cursor-pointer"
+            class="w-full text-left px-3 py-2 hover:bg-slateBorder flex items-center justify-between text-xs font-mono transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
             [class.text-white]="currentLang() === 'en'"
             [class.text-muted]="currentLang() !== 'en'"
           >

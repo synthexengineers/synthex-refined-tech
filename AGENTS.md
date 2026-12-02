@@ -39,7 +39,7 @@ brand/synthex-refined-tech/
     ├── index.ts               # Punto de entrada raíz de @synthex-engineers/refined-tech
     ├── layouts/               # Plantillas base (CatalogLayout.astro)
     ├── components/
-    │   ├── core/              # Componentes del visor (Header, FilterNavbar)
+    │   ├── core/              # Componentes del visor (Header, FilterNavbar, FoundationsSection)
     │   └── library/           # Componentes modulares (1 ID, 1 carpeta por tecnología)
     │       ├── angular/       # Barril auto-generado de componentes Angular 19+
     │       ├── react/         # Barril auto-generado de componentes React 19+
@@ -87,19 +87,19 @@ brand/synthex-refined-tech/
     - `@synthex-engineers/refined-tech/angular`: Componentes independientes Angular 19+ compilados con tipos `.d.ts`.
     - `@synthex-engineers/refined-tech/react`: Componentes tipados React 19+ compilados con tipos `.d.ts`.
     - `@synthex-engineers/refined-tech/astro`: Componentes nativos Astro empaquetados en `dist/astro/` con tipados.
-    - `@synthex-engineers/refined-tech/tokens`: Constantes TypeScript (`colors`, `fonts`, `radii`, `shadows`, `borders`).
-    - `@synthex-engineers/refined-tech/css`: Variables de diseño CSS (`:root`).
+    - `@synthex-engineers/refined-tech/tokens`: Constantes TypeScript (`colors`, `fonts`, `fontSizes`, `fontWeights`, `lineHeights`, `letterSpacing`, `radii`, `spacing`, `heights`, `shadows`, `borders`, `motion`, `breakpoints`).
+    - `@synthex-engineers/refined-tech/css`: Variables de diseño CSS (`:root` oscuro y `[data-theme="light"]` claro).
     - `@synthex-engineers/refined-tech/tailwind-preset`: Configuración compartida de Tailwind CSS.
     - `@synthex-engineers/refined-tech/registry`: Metadatos del registro JSON.
 11. **Pipeline de Empaquetado (`dist/`) y Publicación Automatizada vía Etiqueta Git:**
     - `npm run build:lib` compila mediante `tsup`, `ngc` y `scripts/build-package.js` generando los artefactos de distribución en `dist/`.
     - Queda terminantemente prohibido ejecutar `npm publish` manualmente en local; la publicación se dispara exclusivamente mediante etiqueta Git en CI/CD.
     - El catálogo web se compila en `dist-catalog/` (`outDir: './dist-catalog'` en `astro.config.mjs`) y se despliega en `synthex-refined-tech.netlify.app`.
-12. **Alineación Obligatoria con Estándares de UI y Cero Clases Arbitrarias:**
-    - Todo componente, plantilla, fragmento y tarjeta del catálogo debe utilizar exclusivamente tokens oficiales (`bg-charcoal`, `bg-charcoal-card`, `bg-charcoal-surface`, `bg-slateSurface`, `border-slateBorder`, `bg-pistachio`, `text-muted`, `text-snow`, `text-gold`).
-    - Queda prohibido utilizar clases arbitrarias con corchetes o tokens internos prefijados con `brand-` dentro de la librería pública.
+12. **Alineación Obligatoria con Estándares de UI Dual Editorial y Cero Clases Arbitrarias (v2.0.0):**
+    - Todo componente, plantilla, fragmento y tarjeta del catálogo debe utilizar exclusivamente tokens oficiales oscuros (`bg-charcoal`, `bg-charcoal-card`, `bg-charcoal-surface`, `bg-slateSurface`, `border-slateBorder`, `bg-pistachio`, `bg-pistachio-hover`, `text-muted`, `text-snow`, `text-gold`) o claros editoriales (`bg-canvasLight`, `bg-surfaceLight`, `bg-surfaceLightMuted`, `border-borderLight`, `border-borderLightStrong`, `text-inkLight`, `text-mutedLight`, `bg-pistachio-tint`, `text-pistachio-ink`).
+    - Queda prohibido utilizar `#CCF586`, `electric`, clases arbitrarias con corchetes o tokens internos prefijados con `brand-` dentro de la librería pública.
 13. **SRT como Fuente Única de Primitivas UI y Cero Duplicación por Texto:**
-    - `animated-dropdown` es la base única y universal para todos los desplegables del ecosistema.
+    - `animated-dropdown` es la base única y universal para todos los desplegables del ecosistema (en v2.0.0 se eliminó el antiguo `dropdown-select`).
 14. **Separación de Lógica de Negocio:**
     - Los componentes específicos de dominio de una aplicación residen en su aplicación respectiva consumiendo las primitivas y tokens de SRT.
 15. **Consumo Mandatorio de Botones Oficiales de SRT:**

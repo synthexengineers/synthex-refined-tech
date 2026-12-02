@@ -77,7 +77,7 @@ describe('SRT Adaptive iOS 60fps, Production Sync & Living Preview Audit', () =>
     for (const rel of astroFiles) {
       const content = fs.readFileSync(path.join(libraryDir, rel), 'utf-8');
       expect(content, rel).not.toContain('transition-all duration-300');
-      expect(content, rel).toContain('transition-[border-color,background-color,box-shadow] duration-300');
+      expect(content, rel).toContain('transition-surface duration-300');
     }
 
     const otherFiles = [

@@ -8,7 +8,7 @@ export interface CommandKTriggerProps {
 }
 
 export const CommandKTrigger: React.FC<CommandKTriggerProps> = ({
-  placeholder = 'Buscar...',
+  placeholder = 'Buscar…',
   shortcut = '⌘K',
   onOpen,
   className = '',
@@ -19,7 +19,7 @@ export const CommandKTrigger: React.FC<CommandKTriggerProps> = ({
       data-open-cmd
       onClick={onOpen}
       aria-label={`${placeholder} ${shortcut}`}
-      className={`inline-flex items-center gap-2 h-8 px-2.5 sm:px-3 rounded-lg text-xs font-mono leading-none text-muted hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-colors cursor-pointer shadow-sm shrink-0 group active:scale-95 box-border ${className}`}
+      className={`inline-flex items-center gap-2 h-8 px-2.5 sm:px-3 rounded-lg text-xs font-mono leading-none text-muted hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-colors cursor-pointer shadow-sm shrink-0 group active:scale-95 box-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60 ${className}`}
     >
       <svg
         className="w-3.5 h-3.5 text-pistachio group-hover:scale-110 transition-transform"

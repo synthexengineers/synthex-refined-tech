@@ -18,6 +18,7 @@ export const ManifestoIconBox: React.FC<ManifestoIconBoxProps> = ({
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 200 200"
         style={{ width: `${size * 0.6}px`, height: `${size * 0.6}px` }}
+        aria-hidden="true"
       >
         <g stroke="#111111" strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" fill="none" transform="translate(41, 56)">
           <polyline points="40,24 14,46 40,68" />

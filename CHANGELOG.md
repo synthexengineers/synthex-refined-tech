@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-02
+
+### Breaking Changes
+
+- Removed `#CCF586`, `electric`, `pistachioHover` (`#CCF586` -> `#D2F29D`), and `glowElectric` across `tokens/index.ts`, `tokens/refined-tech.css`, `tokens/tailwind-preset.js`, and all UI primitives in favor of soft pistachio and Dual Editorial tokens.
+- Removed `dropdown-select` (`st-dropdown-select` / `DropdownSelect`), unified cleanly into `animated-dropdown` (`st-animated-dropdown` / `AnimatedDropdown`).
+
+### Added
+
+- Unified Dual Editorial foundations (`Dark Editorial` + `Light Editorial`: `canvasLight`, `surfaceLight`, `surfaceLightMuted`, `borderLight`, `borderLightStrong`, `inkLight`, `mutedLight`, `pistachioTint`, `pistachioInk`), typography scale (`fontSizes`, `fontWeights`, `lineHeights`, `letterSpacing`), semantic status colors for dark and light modes, `motion` timings/easings, and responsive `breakpoints`.
+- `[data-theme="light"]` semantic CSS custom properties in `tokens/refined-tech.css` and complete Tailwind preset utilities.
+- Redesigned interactive Living Portal (`synthex-refined-tech.netlify.app`) with a dedicated **Fundamentos** view (`FoundationsSection.astro`) and a global **Vista Oscuro / Claro** preview switcher.
+- Added optional `theme?: 'dark' | 'light'` dual-mode support to the 14 core transversal primitives (`button-primary`, `button-secondary`, `button-outline`, `input-text`, `toggle-switch`, `animated-dropdown`, `badge-status`, `alert-banner`, `modal-dialog`, `command-palette-modal`, `bento-grid-card`, `metric-card`, `sliding-pill-tabs`, `smooth-accordion`) across Angular, React, and Astro.
+
+### Changed
+
+- Updated `scripts/sync-components.js` to read the package version dynamically from `package.json`.
+- Calibrated heights and typography across buttons, inputs, dropdowns, badges, alerts, and cards without arbitrary Tailwind classes.
+
 ## [1.2.0] - 2026-11-30
 
 ### Added
@@ -34,6 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial public NPM package build (`@synthex-engineers/refined-tech`) with Angular Ivy partial compilation, React ESM/CJS, Astro components, Tailwind preset, and CSS tokens.
 
-[Unreleased]: https://github.com/synthexengineers/synthex-refined-tech/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/synthexengineers/synthex-refined-tech/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/synthexengineers/synthex-refined-tech/releases/tag/v2.0.0
 [1.2.0]: https://github.com/synthexengineers/synthex-refined-tech/releases/tag/v1.2.0
 [1.1.1]: https://github.com/synthexengineers/synthex-refined-tech/releases/tag/v1.1.1

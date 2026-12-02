@@ -218,7 +218,12 @@ export function syncComponents() {
     };
   });
 
-  currentRegistry.version = '1.2.0';
+  let pkgVersion = '2.0.0';
+  try {
+    const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, 'package.json'), 'utf8'));
+    if (pkg?.version) pkgVersion = pkg.version;
+  } catch {}
+  currentRegistry.version = pkgVersion;
   currentRegistry.updated_at = new Date().toISOString().split('T')[0];
   currentRegistry.components = mergedComponents;
 

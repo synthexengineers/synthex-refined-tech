@@ -26,7 +26,7 @@ export const TableLedgerRow: React.FC<TableLedgerRowProps> = ({
     if (onCopyHash) {
       onCopyHash(hash);
     } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(hash);
+      navigator.clipboard.writeText(hash).catch(() => {});
     }
   };
 
@@ -35,19 +35,20 @@ export const TableLedgerRow: React.FC<TableLedgerRowProps> = ({
       className={`flex items-center justify-between py-2 px-3 bg-charcoal hover:bg-charcoal-surface border-b border-slateBorder text-xs font-mono transition-colors ${className}`}
     >
       <div className="flex items-center gap-3">
-        <span className="text-muted w-12 font-medium">#{index}</span>
+        <span className="text-muted w-12 font-medium tabular-nums">#{index}</span>
         <button
           type="button"
           onClick={handleCopy}
-          className="text-pistachio hover:underline cursor-pointer select-none font-medium"
+          className="text-pistachio hover:underline cursor-pointer select-none font-medium rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
           title="Copiar hash completo"
+          aria-label="Copiar hash completo"
         >
           {truncatedHash}
         </button>
       </div>
 
       <div className="flex items-center gap-4">
-        <span className="text-muted text-xs">{timestamp}</span>
+        <span className="text-muted text-xs tabular-nums">{timestamp}</span>
         {verified ? (
           <span className="inline-flex items-center gap-1.5 text-xs text-pistachio">
             <span className="w-1.5 h-1.5 rounded-full bg-pistachio"></span>

@@ -13,7 +13,7 @@
     },
     "html": {
       "available": true,
-      "snippet": "<div class=\"w-full h-16 bg-charcoal border border-slateBorder rounded-xl overflow-hidden flex items-center justify-center cursor-pointer relative\">\r\n  <svg class=\"w-full h-12\" viewBox=\"0 0 1440 320\" preserveAspectRatio=\"none\">\r\n    <path fill=\"#E0F9B5\" d=\"M 0,160 Q 720,160 1440,160 L 1440,320 L 0,320 Z\"></path>\r\n  </svg>\r\n  <span class=\"absolute text-xs font-mono text-charcoal font-bold\">\r\n    Rebote Elástico GSAP\r\n  </span>\r\n</div>"
+      "snippet": "<div class=\"w-full h-16 bg-charcoal border border-slateBorder rounded-xl overflow-hidden flex items-center justify-center cursor-pointer relative\">\r\n  <svg class=\"w-full h-12\" viewBox=\"0 0 1440 320\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\r\n    <path fill=\"#E0F9B5\" d=\"M 0,160 Q 720,160 1440,160 L 1440,320 L 0,320 Z\"></path>\r\n  </svg>\r\n  <span class=\"absolute text-xs font-mono text-charcoal font-bold\">\r\n    Rebote Elástico GSAP\r\n  </span>\r\n</div>"
     },
     "react": {
       "available": true,

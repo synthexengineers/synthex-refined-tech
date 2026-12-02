@@ -7,7 +7,7 @@
   "frameworks": {
     "html": {
       "available": true,
-      "snippet": "<button class=\"bg-pistachio text-charcoal hover:bg-pistachio-hover px-4 py-2 rounded-md font-medium text-xs transition-colors shadow-sm active:scale-95 inline-flex items-center justify-center gap-1.5 cursor-pointer\">\r\n  Confirmar Acción\r\n</button>"
+      "snippet": "<button type=\"button\" class=\"bg-pistachio text-charcoal hover:bg-pistachio-hover min-h-btn-secondary px-4 py-2 rounded-lg font-medium text-sm transition-colors duration-base shadow-sm active:scale-95 inline-flex items-center justify-center gap-2 cursor-pointer font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60\">\n  Confirmar Acción\n</button>"
     },
     "angular": {
       "available": true,

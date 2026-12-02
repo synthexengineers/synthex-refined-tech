@@ -12,7 +12,6 @@ export * from '../client-trust-card/angular/client-trust-card.component';
 export * from '../command-k-trigger/angular/command-k-trigger.component';
 export * from '../command-palette-modal/angular/command-palette-modal.component';
 export * from '../dashboard-progress-bar/angular/dashboard-progress-bar.component';
-export * from '../dropdown-select/angular/dropdown-select.component';
 export * from '../gsap-footer-bounce/angular/footer-bounce.component';
 export * from '../gsap-magnetic-button/angular/magnetic-button.component';
 export * from '../gsap-preloader/angular/preloader.component';

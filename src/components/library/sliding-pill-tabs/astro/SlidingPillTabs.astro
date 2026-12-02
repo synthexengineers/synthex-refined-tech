@@ -10,6 +10,7 @@ interface Props {
   tabs?: SlidingTabItem[];
   activeTabId?: string;
   ariaLabel?: string;
+  theme?: 'dark' | 'light';
   id?: string;
   className?: string;
 }
@@ -24,22 +25,30 @@ const {
   tabs = defaultTabs,
   activeTabId = tabs[0]?.id,
   ariaLabel = 'Navegación de pestañas',
+  theme = 'dark',
   id = 'srt-sliding-tabs-' + Math.random().toString(36).substring(2, 7),
   className = '',
 } = Astro.props;
+
+const isLight = theme === 'light';
 ---
 
 <div class={`relative w-full max-w-full overflow-x-auto no-scrollbar touch-pan-x py-1 text-center ${className}`}>
   <nav
     id={id}
     data-srt-sliding-tabs
-    class="relative inline-flex items-center p-1.5 rounded-full bg-slateSurface border border-slateBorder shadow-sm shrink-0 font-sans"
+    data-theme={theme}
+    class={`relative inline-flex items-center p-1.5 rounded-full border shadow-sm shrink-0 font-sans ${
+      isLight ? 'bg-surfaceLightMuted border-borderLight shadow-card-light' : 'bg-slateSurface border-slateBorder'
+    }`}
     role="tablist"
     aria-label={ariaLabel}
   >
     <div
       data-srt-tab-pill
-      class="absolute top-1.5 bottom-1.5 left-0 rounded-full bg-pistachio shadow-sm pointer-events-none transition-none"
+      class={`absolute top-1.5 bottom-1.5 left-0 rounded-full bg-pistachio shadow-sm pointer-events-none transition-none ${
+        isLight ? 'border border-borderLightStrong' : ''
+      }`}
       style="opacity: 0; width: 0px; transform: translateX(0px);"
     ></div>
 
@@ -53,8 +62,14 @@ const {
           data-tab-id={tab.id}
           aria-controls={tab.controls}
           aria-selected={isSelected ? 'true' : 'false'}
-          class={`relative z-10 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-sm font-display font-bold transition-colors duration-200 select-none whitespace-nowrap shrink-0 cursor-pointer ${
-            isSelected ? 'text-charcoal' : 'text-white/70 hover:text-white'
+          class={`relative z-10 px-4 sm:px-6 py-2 sm:py-2.5 rounded-full text-sm font-display font-bold transition-colors duration-200 select-none whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 ${
+            isLight ? 'focus-visible:ring-pistachio-ink/40' : 'focus-visible:ring-pistachio/60'
+          } ${
+            isSelected
+              ? 'text-charcoal'
+              : isLight
+                ? 'text-mutedLight hover:text-inkLight'
+                : 'text-white/70 hover:text-white'
           }`}
         >
           <span data-i18n={tab.labelI18nKey}>{tab.label}</span>
@@ -74,6 +89,8 @@ const {
       if ((nav as any).__srtTabsBound) return;
       (nav as any).__srtTabsBound = true;
 
+      const isLight = nav.getAttribute('data-theme') === 'light';
+      const inactiveClass = isLight ? 'text-mutedLight' : 'text-white/70';
       const pill = nav.querySelector<HTMLElement>('[data-srt-tab-pill]');
       const buttons = nav.querySelectorAll<HTMLButtonElement>('[data-srt-tab-btn]');
       if (!pill || !buttons.length) return;
@@ -112,10 +129,10 @@ const {
           buttons.forEach((b) => {
             b.setAttribute('aria-selected', 'false');
             b.classList.remove('text-charcoal');
-            b.classList.add('text-white/70');
+            b.classList.add(inactiveClass);
           });
           btn.setAttribute('aria-selected', 'true');
-          btn.classList.remove('text-white/70');
+          btn.classList.remove(inactiveClass);
           btn.classList.add('text-charcoal');
           activeBtn = btn;
           positionPill(btn, false);

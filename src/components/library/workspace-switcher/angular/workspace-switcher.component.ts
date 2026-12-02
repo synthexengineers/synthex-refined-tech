@@ -31,12 +31,12 @@ export interface WorkspaceItem {
         (click)="toggle()"
         aria-haspopup="listbox"
         [attr.aria-expanded]="isOpen()"
-        class="flex items-center gap-2 bg-charcoal border border-slateBorder hover:border-pistachio/40 px-3 py-1.5 rounded-lg text-snow transition-colors cursor-pointer"
+        class="flex items-center gap-2 bg-charcoal border border-slateBorder hover:border-pistachio/40 px-3 py-1.5 rounded-lg text-snow transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
         [class.w-full]="fullWidth()"
         [class.justify-between]="fullWidth()"
       >
         <span class="flex items-center gap-2 min-w-0">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="18" height="18" class="shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="18" height="18" class="shrink-0" aria-hidden="true">
             <rect x="10" y="10" width="180" height="180" rx="52" fill="#E0F9B5" />
             <g stroke="#111111" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(41, 56)">
               <polyline points="40,24 14,46 40,68" />
@@ -46,7 +46,7 @@ export interface WorkspaceItem {
           </svg>
           <span class="font-medium text-snow truncate">{{ currentWorkspace()?.name || 'Seleccionar Empresa' }}</span>
         </span>
-        <span class="text-muted text-xs font-mono shrink-0 transition-transform duration-200" [class.rotate-180]="isOpen()">▾</span>
+        <span class="text-muted text-xs font-mono shrink-0 transition-transform duration-200 motion-reduce:transition-none" [class.rotate-180]="isOpen()">▾</span>
       </button>
 
       @if (isOpen()) {
@@ -62,7 +62,7 @@ export interface WorkspaceItem {
               role="option"
               [attr.aria-selected]="item.id === currentWorkspace()?.id"
               (click)="selectWorkspace(item)"
-              class="w-full text-left px-3 py-2 hover:bg-slateBorder text-snow flex items-center justify-between text-xs transition-colors cursor-pointer"
+              class="w-full text-left px-3 py-2 hover:bg-slateBorder text-snow flex items-center justify-between text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
             >
               <span class="truncate">{{ item.name }}</span>
               @if (item.id === currentWorkspace()?.id) {

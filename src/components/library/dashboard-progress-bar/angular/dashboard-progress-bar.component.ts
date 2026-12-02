@@ -41,7 +41,7 @@ export type { ProgressTone, ProgressToneClasses };
         [attr.aria-valuemax]="max()"
       >
         <div
-          class="h-full rounded-full transition-all duration-300 ease-out"
+          class="h-full rounded-full transition-width duration-300 ease-out motion-reduce:transition-none"
           [class]="toneClasses().barClass"
           [style.width.%]="barWidthPercent()"
         ></div>

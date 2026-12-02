@@ -7,7 +7,7 @@
   "frameworks": {
     "html": {
       "available": true,
-      "snippet": "<div class=\"p-4 rounded-xl bg-slateSurface border border-slateBorder flex flex-col gap-1 w-56 font-sans\">\n  <span class=\"text-xs text-muted uppercase font-mono tracking-wider\">Facturación 3T</span>\n  <span class=\"text-2xl font-bold text-white font-mono\">14.850 €</span>\n  <span class=\"text-xs text-pistachio font-mono\">↑ +12.4% vs anterior</span>\n</div>"
+      "snippet": "<div class=\"p-4 rounded-xl bg-slateSurface border border-slateBorder flex flex-col gap-1 w-56 font-sans\">\n  <span class=\"text-xs text-muted uppercase font-mono tracking-wider\">Facturación 3T</span>\n  <span class=\"text-2xl font-bold text-white font-mono tabular-nums\">14.850 €</span>\n  <span class=\"text-xs text-pistachio font-mono\">↑ +12.4% vs anterior</span>\n</div>"
     },
     "angular": {
       "available": true,

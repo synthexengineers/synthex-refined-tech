@@ -1,12 +1,11 @@
 ---
-// Navbar con doble selector desacoplado y espaciado: Búsqueda + Filtro por Tecnología (Tier 1) y Filtro por Categorías (Tier 2)
+// Navbar con doble selector desacoplado: Búsqueda + Filtro por Tecnología (Tier 1) y Categorías (Tier 2)
 ---
 
-<nav class="px-4 sm:px-6 md:px-8 py-2.5 sm:py-3" aria-label="Filtros del catálogo">
+<nav id="catalog-filter-navbar" class="px-4 sm:px-6 md:px-8 py-2.5 sm:py-3" aria-label="Filtros del catálogo">
   <div class="max-w-7xl mx-auto flex flex-col gap-2.5">
     <!-- Nivel 1: Buscador Reactivo y Selector de Tecnología Activa -->
     <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5">
-      <!-- Buscador Espacioso -->
       <div class="relative flex-1 max-w-md">
         <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-muted">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -16,9 +15,9 @@
         <input
           type="text"
           id="search-input"
-          placeholder="Buscar por nombre o categoría..."
+          placeholder="Buscar por nombre o categoría…"
           aria-label="Buscar componentes por nombre o categoría"
-          class="w-full bg-charcoal-surface border border-slateBorder rounded-lg pl-10 pr-12 py-2 text-sm text-white placeholder-muted focus:outline-none focus:border-pistachio transition-colors font-mono"
+          class="w-full h-input bg-charcoal-surface border border-slateBorder rounded-lg pl-10 pr-12 py-2 text-sm text-white placeholder-muted focus:outline-none focus:border-pistachio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60 transition-colors font-mono"
         />
         <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
           <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-xs font-mono bg-slateSurface border border-slateBorder text-muted rounded">
@@ -35,35 +34,40 @@
         <button
           type="button"
           data-tech="all"
-          class="tech-pill active text-xs sm:text-sm px-3 py-1.5 rounded-md font-semibold transition-colors bg-pistachio text-charcoal cursor-pointer shadow-sm select-none shrink-0 whitespace-nowrap"
+          aria-pressed="true"
+          class="tech-pill active text-xs sm:text-sm px-3 py-1.5 rounded-md font-semibold transition-colors bg-pistachio text-charcoal cursor-pointer shadow-sm select-none shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
         >
           Todas
         </button>
         <button
           type="button"
           data-tech="angular"
-          class="tech-pill text-xs sm:text-sm px-3 py-1.5 rounded-md font-medium transition-colors text-muted hover:text-white cursor-pointer select-none shrink-0 whitespace-nowrap"
+          aria-pressed="false"
+          class="tech-pill text-xs sm:text-sm px-3 py-1.5 rounded-md font-medium transition-colors text-muted hover:text-white cursor-pointer select-none shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
         >
           Angular
         </button>
         <button
           type="button"
           data-tech="react"
-          class="tech-pill text-xs sm:text-sm px-3 py-1.5 rounded-md font-medium transition-colors text-muted hover:text-white cursor-pointer select-none shrink-0 whitespace-nowrap"
+          aria-pressed="false"
+          class="tech-pill text-xs sm:text-sm px-3 py-1.5 rounded-md font-medium transition-colors text-muted hover:text-white cursor-pointer select-none shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
         >
           React
         </button>
         <button
           type="button"
           data-tech="astro"
-          class="tech-pill text-xs sm:text-sm px-3 py-1.5 rounded-md font-medium transition-colors text-muted hover:text-white cursor-pointer select-none shrink-0 whitespace-nowrap"
+          aria-pressed="false"
+          class="tech-pill text-xs sm:text-sm px-3 py-1.5 rounded-md font-medium transition-colors text-muted hover:text-white cursor-pointer select-none shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
         >
           Astro
         </button>
         <button
           type="button"
           data-tech="html"
-          class="tech-pill text-xs sm:text-sm px-3 py-1.5 rounded-md font-medium transition-colors text-muted hover:text-white cursor-pointer select-none shrink-0 whitespace-nowrap"
+          aria-pressed="false"
+          class="tech-pill text-xs sm:text-sm px-3 py-1.5 rounded-md font-medium transition-colors text-muted hover:text-white cursor-pointer select-none shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
         >
           HTML
         </button>
@@ -79,70 +83,80 @@
         <button
           type="button"
           data-cat="all"
-          class="cat-pill active text-xs sm:text-sm px-3 py-1 rounded-md font-medium transition-colors bg-white text-charcoal cursor-pointer shadow-sm select-none shrink-0 whitespace-nowrap"
+          aria-pressed="true"
+          class="cat-pill active text-xs sm:text-sm px-3 py-1 rounded-md font-medium transition-colors bg-white text-charcoal cursor-pointer shadow-sm select-none shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
         >
           Todas
         </button>
         <button
           type="button"
           data-cat="actions"
-          class="cat-pill text-xs sm:text-sm px-3 py-1 rounded-md font-medium transition-colors text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none shrink-0 whitespace-nowrap"
+          aria-pressed="false"
+          class="cat-pill text-xs sm:text-sm px-3 py-1 rounded-md font-medium transition-colors text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
         >
           Acciones
         </button>
         <button
           type="button"
           data-cat="inputs"
-          class="cat-pill text-xs sm:text-sm px-3 py-1 rounded-md font-medium transition-colors text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none shrink-0 whitespace-nowrap"
+          aria-pressed="false"
+          class="cat-pill text-xs sm:text-sm px-3 py-1 rounded-md font-medium transition-colors text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
         >
           Entradas
         </button>
         <button
           type="button"
           data-cat="forms"
-          class="cat-pill text-xs sm:text-sm px-3 py-1 rounded-md font-medium transition-colors text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none shrink-0 whitespace-nowrap"
+          aria-pressed="false"
+          class="cat-pill text-xs sm:text-sm px-3 py-1 rounded-md font-medium transition-colors text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
         >
           Formularios
         </button>
         <button
           type="button"
           data-cat="data-display"
-          class="cat-pill text-xs sm:text-sm px-3 py-1 rounded-md font-medium transition-colors text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none shrink-0 whitespace-nowrap"
+          aria-pressed="false"
+          class="cat-pill text-xs sm:text-sm px-3 py-1 rounded-md font-medium transition-colors text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
         >
           Datos
         </button>
         <button
           type="button"
           data-cat="navigation"
-          class="cat-pill text-xs sm:text-sm px-3 py-1 rounded-md font-medium transition-colors text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none shrink-0 whitespace-nowrap"
+          aria-pressed="false"
+          class="cat-pill text-xs sm:text-sm px-3 py-1 rounded-md font-medium transition-colors text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
         >
           Navegación
         </button>
         <button
           type="button"
           data-cat="feedback"
-          class="cat-pill text-xs sm:text-sm px-3 py-1 rounded-md font-medium transition-colors text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none shrink-0 whitespace-nowrap"
+          aria-pressed="false"
+          class="cat-pill text-xs sm:text-sm px-3 py-1 rounded-md font-medium transition-colors text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
         >
           Feedback
         </button>
         <button
           type="button"
           data-cat="cards"
-          class="cat-pill text-xs sm:text-sm px-3 py-1 rounded-md font-medium transition-colors text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none shrink-0 whitespace-nowrap"
+          aria-pressed="false"
+          class="cat-pill text-xs sm:text-sm px-3 py-1 rounded-md font-medium transition-colors text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
         >
           Tarjetas &amp; Bento
         </button>
         <button
           type="button"
           data-cat="overlays"
-          class="cat-pill text-xs sm:text-sm px-3 py-1 rounded-md font-medium transition-colors text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none shrink-0 whitespace-nowrap"
+          aria-pressed="false"
+          class="cat-pill text-xs sm:text-sm px-3 py-1 rounded-md font-medium transition-colors text-muted hover:text-white hover:bg-slateSurface cursor-pointer select-none shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
         >
           Overlays
         </button>
         <button
           type="button"
           data-cat="animations"
-          class="cat-pill text-xs sm:text-sm px-3 py-1 rounded-md font-medium transition-colors text-muted hover:text-pistachio hover:bg-slateSurface cursor-pointer select-none shrink-0 whitespace-nowrap"
+          aria-pressed="false"
+          class="cat-pill text-xs sm:text-sm px-3 py-1 rounded-md font-medium transition-colors text-muted hover:text-pistachio hover:bg-slateSurface cursor-pointer select-none shrink-0 whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
         >
           Animaciones GSAP
         </button>
@@ -150,14 +164,3 @@
     </div>
   </div>
 </nav>
-
-<style>
-  /* Ocultar barra de scroll pero mantener funcionalidad táctil/rueda */
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-</style>

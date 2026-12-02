@@ -5,6 +5,10 @@ export interface MagneticOptions {
 }
 
 export function initMagneticElement(element: HTMLElement, options: MagneticOptions = {}) {
+  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    return () => {};
+  }
+
   const strength = options.strength || 0.35;
   const xTo = gsap.quickTo(element, 'x', { duration: 0.3, ease: 'power2.out' });
   const yTo = gsap.quickTo(element, 'y', { duration: 0.3, ease: 'power2.out' });

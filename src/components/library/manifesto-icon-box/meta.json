@@ -7,7 +7,7 @@
   "frameworks": {
     "html": {
       "available": true,
-      "snippet": "<div class=\"w-10 h-10 rounded-xl bg-pistachio flex items-center justify-center shadow-sm\">\r\n  <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"24\" height=\"24\">\r\n    <g stroke=\"#111111\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" transform=\"translate(41, 56)\">\r\n      <polyline points=\"40,24 14,46 40,68\" />\r\n      <line x1=\"53\" y1=\"72\" x2=\"69\" y2=\"20\" />\r\n      <polyline points=\"82,24 108,46 82,68\" />\r\n    </g>\r\n  </svg>\r\n</div>"
+      "snippet": "<div class=\"w-10 h-10 rounded-xl bg-pistachio flex items-center justify-center shadow-sm\">\r\n  <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 200 200\" width=\"24\" height=\"24\" aria-hidden=\"true\">\r\n    <g stroke=\"#111111\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\" transform=\"translate(41, 56)\">\r\n      <polyline points=\"40,24 14,46 40,68\" />\r\n      <line x1=\"53\" y1=\"72\" x2=\"69\" y2=\"20\" />\r\n      <polyline points=\"82,24 108,46 82,68\" />\r\n    </g>\r\n  </svg>\r\n</div>"
     },
     "angular": {
       "available": true,

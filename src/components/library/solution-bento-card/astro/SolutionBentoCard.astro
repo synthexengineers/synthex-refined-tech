@@ -30,7 +30,7 @@ const {
 } = Astro.props;
 ---
 
-<article class={`p-8 sm:p-10 rounded-3xl bg-slateSurface/80 border border-slateBorder hover:border-pistachio/40 transition-[border-color,background-color,box-shadow] duration-300 flex flex-col justify-between group shadow-sm font-sans h-full ${className}`}>
+<article class={`p-8 sm:p-10 rounded-3xl bg-slateSurface/80 border border-slateBorder hover:border-pistachio/40 transition-surface duration-300 flex flex-col justify-between group shadow-sm font-sans h-full ${className}`}>
   <div>
     <div class="flex items-center justify-between mb-6">
       <div class="w-12 h-12 rounded-xl bg-pistachio/10 border border-pistachio/20 flex items-center justify-center text-pistachio group-hover:scale-105 transition-transform">
@@ -79,7 +79,7 @@ const {
   <div>
     <a
       href={ctaHref}
-      class="inline-flex items-center justify-between w-full px-5 py-3.5 rounded-xl bg-slateCard hover:bg-slateBorder/80 text-white hover:text-pistachio border border-slateBorder hover:border-pistachio/50 font-display font-semibold text-sm sm:text-base transition-all duration-200 group/btn"
+      class="inline-flex items-center justify-between w-full px-5 py-3.5 rounded-xl bg-slateCard hover:bg-slateBorder/80 text-white hover:text-pistachio border border-slateBorder hover:border-pistachio/50 font-display font-semibold text-sm sm:text-base transition-colors duration-200 group/btn focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
     >
       <span data-i18n={ctaI18nKey}>{ctaText}</span>
       <svg class="w-4 h-4 text-pistachio transform group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">

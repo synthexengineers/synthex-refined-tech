@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-E0F9B5?style=flat-square&labelColor=111111" alt="Licencia MIT" /></a>
-  <a href="https://www.npmjs.com/package/@synthex-engineers/refined-tech"><img src="https://img.shields.io/npm/v/@synthex-engineers/refined-tech?style=flat-square&labelColor=111111&color=CCF586" alt="Versión en NPM" /></a>
+  <a href="https://www.npmjs.com/package/@synthex-engineers/refined-tech"><img src="https://img.shields.io/npm/v/@synthex-engineers/refined-tech?style=flat-square&labelColor=111111&color=E0F9B5" alt="Versión en NPM" /></a>
   <a href="https://github.com/synthexengineers/synthex-refined-tech/issues"><img src="https://img.shields.io/github/issues/synthexengineers/synthex-refined-tech?style=flat-square&labelColor=111111&color=2A2A2A" alt="Incidencias abiertas" /></a>
   <a href="https://synthex-refined-tech.netlify.app"><img src="https://img.shields.io/badge/Catálogo%20Vivo-En%20Línea-111111?style=flat-square&labelColor=E0F9B5" alt="Catálogo en línea" /></a>
 </p>
@@ -30,7 +30,8 @@ Proporciona tokens de diseño canónicos, configuración compartida de Tailwind 
 ## Características Principales
 
 - **Paridad multi-framework:** Componentes independientes de Angular 19+ compilados con metadatos parciales de Ivy, componentes React 19+ con tipado completo, componentes nativos de Astro y fragmentos HTML/Tailwind listos para copiar.
-- **Tokens de diseño canónicos:** Paleta oscura sobria (`charcoal` `#111111`, `pistachio` `#E0F9B5`, `electric` `#CCF586`, `slateSurface` `#1E1E1E`, `slateBorder` `#2A2A2A`, `gold` `#D4AF37`, `snow` `#F4FDE4`) sin clases arbitrarias.
+- **Tokens Dual Editorial canónicos:** Paletas completas Oscura (`charcoal` `#111111`, `slateSurface` `#1E1E1E`, `slateBorder` `#2A2A2A`) y Clara (`canvasLight` `#F7F8F5`, `surfaceLight` `#FFFFFF`, `borderLight` `#E4E7DF`, `inkLight` `#111111`), acentos `pistachio` (`#E0F9B5` / `#D2F29D`), colores semánticos, escala tipográfica (`Outfit`, `Inter`, `JetBrains Mono`), espaciados, alturas, sombras, movimiento y breakpoints sin clases arbitrarias.
+- **Portal Interactivo de Fundamentos y Componentes:** Conmuta la previsualización entre Modo Oscuro y Claro Editorial y copia tokens o snippets en un clic.
 - **Primitivas GSAP adaptativas:** Componentes `Preloader`, `FooterBounceCurve`, `WavyUnderlineHeading`, `SlidingPillTabs` y `MagneticButton` con degradación automática para pantallas táctiles, iOS Safari y preferencia de movimiento reducido.
 - **Registro y barriles automatizados:** Fuente única de verdad en `registry/components.json` generada por `scripts/sync-components.js`.
 

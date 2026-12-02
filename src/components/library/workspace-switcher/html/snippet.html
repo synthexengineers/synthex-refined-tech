@@ -3,30 +3,30 @@
     type="button"
     aria-haspopup="listbox"
     aria-expanded="false"
-    class="flex items-center justify-between gap-2 bg-charcoal border border-slateBorder hover:border-pistachio/40 px-3 py-1.5 rounded-lg text-snow transition-colors cursor-pointer"
+    class="flex items-center justify-between gap-2 bg-charcoal border border-slateBorder hover:border-pistachio/40 px-3 py-1.5 rounded-lg text-snow transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
   >
     <span class="flex items-center gap-2 min-w-0">
-      <div class="w-4 h-4 rounded bg-pistachio flex items-center justify-center shrink-0">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="12" height="12">
+      <span class="w-4 h-4 rounded bg-pistachio flex items-center justify-center shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="12" height="12" aria-hidden="true">
           <g stroke="#111111" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(41, 56)">
             <polyline points="40,24 14,46 40,68" />
             <line x1="53" y1="72" x2="69" y2="20" />
             <polyline points="82,24 108,46 82,68" />
           </g>
         </svg>
-      </div>
+      </span>
       <span class="font-medium text-snow truncate">Synthex Matriz</span>
     </span>
     <span class="text-muted text-xs font-mono shrink-0">▾</span>
   </button>
   <!-- Panel desplegable con footer opcional (añadir w-full al contenedor y botón para modo sidebar fullWidth) -->
   <div class="hidden absolute left-0 mt-1 w-52 bg-slateSurface-card border border-slateBorder rounded-lg shadow-xl z-50 py-1 overflow-hidden" role="listbox">
-    <button type="button" role="option" aria-selected="true" class="w-full text-left px-3 py-2 hover:bg-slateBorder text-snow flex items-center justify-between text-xs transition-colors cursor-pointer">
+    <button type="button" role="option" aria-selected="true" class="w-full text-left px-3 py-2 hover:bg-slateBorder text-snow flex items-center justify-between text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60">
       <span class="truncate">Synthex Matriz</span>
       <span class="text-pistachio shrink-0">✓</span>
     </button>
     <div class="border-t border-slateBorder pt-1 mt-1">
-      <button type="button" class="w-full text-left px-3 py-2 hover:bg-slateBorder text-muted hover:text-snow text-xs transition-colors cursor-pointer">
+      <button type="button" class="w-full text-left px-3 py-2 hover:bg-slateBorder text-muted hover:text-snow text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60">
         + Crear workspace
       </button>
     </div>

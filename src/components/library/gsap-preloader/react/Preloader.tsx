@@ -40,6 +40,22 @@ export const Preloader: React.FC<PreloaderProps> = ({ onFinish, className = '' }
     const el = containerRef.current;
     if (!el) return;
 
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      targets.forEach((targetSelector, i) => {
+        const shape = el.querySelector(`.st-shape-${i}`);
+        const targetD = el.querySelector(targetSelector)?.getAttribute('d');
+        if (shape && targetD) {
+          shape.setAttribute('d', targetD);
+        }
+      });
+      const group = el.querySelector('.st-morph-group') as HTMLElement | null;
+      if (group) {
+        group.style.opacity = '1';
+      }
+      onFinish?.();
+      return;
+    }
+
     try {
       gsap.registerPlugin(MorphSVGPlugin);
     } catch {
@@ -83,7 +99,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onFinish, className = '' }
       ref={containerRef}
       className={`p-6 bg-charcoal border border-slateBorder rounded-xl flex flex-col items-center justify-center gap-4 w-full ${className}`}
     >
-      <svg viewBox="0 0 350 100" className="w-full max-w-[360px] overflow-visible select-none">
+      <svg viewBox="0 0 350 100" className="w-full max-w-preloader-sm overflow-visible select-none" aria-hidden="true">
         <defs>
           <path id="st-target-bracket-left" d="M 40 29 L 18 50 L 40 71 L 44.5 66.5 L 27 50 L 44.5 33.5 Z" />
           <path id="st-target-slash" d="M 50.5 70 L 64.5 30 L 68.5 31.5 L 54.5 71.5 Z" />
@@ -128,9 +144,9 @@ export const Preloader: React.FC<PreloaderProps> = ({ onFinish, className = '' }
       <button
         type="button"
         onClick={restart}
-        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slateSurface hover:bg-slateBorder text-white border border-slateBorder hover:border-pistachio/50 text-xs font-mono transition-all cursor-pointer shadow-sm active:scale-95"
+        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slateSurface hover:bg-slateBorder text-white border border-slateBorder hover:border-pistachio/50 text-xs font-mono transition-colors cursor-pointer shadow-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
       >
-        <svg className="w-3.5 h-3.5 text-pistachio" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+        <svg className="w-3.5 h-3.5 text-pistachio" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
           <path strokeLinecap="round" strokeLinejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
         </svg>
         <span>Recargar animación</span>

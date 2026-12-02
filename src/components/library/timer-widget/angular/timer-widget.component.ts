@@ -11,11 +11,11 @@ import { Component, ChangeDetectionStrategy, input, output } from '@angular/core
         [class.bg-pistachio]="active()"
         [class.bg-muted]="!active()"
       ></span>
-      <span class="text-white font-bold tracking-wider">{{ time() }}</span>
+      <span class="text-white font-bold tracking-wider tabular-nums">{{ time() }}</span>
       <button
         type="button"
         (click)="onToggle.emit()"
-        class="text-xs font-medium text-pistachio hover:text-pistachio-hover hover:underline cursor-pointer"
+        class="text-xs font-medium text-pistachio hover:text-pistachio-hover hover:underline cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
       >
         {{ active() ? 'Pausar' : 'Reanudar' }}
       </button>

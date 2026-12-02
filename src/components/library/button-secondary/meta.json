@@ -19,7 +19,7 @@
     },
     "html": {
       "available": true,
-      "snippet": "<button class=\"bg-slateSurface text-white border border-slateBorder hover:bg-slateBorder hover:border-slateBorder-focus px-4 py-2 rounded-md font-medium text-xs transition-colors shadow-sm inline-flex items-center justify-center gap-1.5 cursor-pointer font-sans\">\r\n  Cancelar\r\n</button>"
+      "snippet": "<button type=\"button\" class=\"bg-slateSurface text-white border border-slateBorder hover:bg-slateBorder hover:border-slateBorder-focus min-h-btn-secondary px-4 py-2 rounded-lg font-medium text-sm transition-colors duration-base shadow-sm inline-flex items-center justify-center gap-2 cursor-pointer font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60\">\n  Cancelar\n</button>"
     },
     "astro": {
       "available": true,

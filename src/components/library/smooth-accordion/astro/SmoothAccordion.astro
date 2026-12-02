@@ -10,6 +10,7 @@ export interface SmoothAccordionItem {
 
 interface Props {
   items?: SmoothAccordionItem[];
+  theme?: 'dark' | 'light';
   className?: string;
 }
 
@@ -27,25 +28,46 @@ const defaultItems: SmoothAccordionItem[] = [
   },
 ];
 
-const { items = defaultItems, className = '' } = Astro.props;
+const { items = defaultItems, theme = 'dark', className = '' } = Astro.props;
+const isLight = theme === 'light';
 ---
 
 <div class={`space-y-3.5 font-sans ${className}`}>
   {items.map((item) => (
     <details
       open={item.defaultOpen}
-      class="smooth-details group rounded-2xl bg-slateSurface/70 border border-slateBorder hover:border-pistachio/30 transition-colors duration-200 overflow-hidden text-left"
+      class={`smooth-details group rounded-2xl border transition-colors duration-200 overflow-hidden text-left ${
+        isLight
+          ? 'bg-surfaceLight border-borderLight hover:border-borderLightStrong shadow-card-light'
+          : 'bg-slateSurface/70 border-slateBorder hover:border-pistachio/30'
+      }`}
     >
-      <summary class="p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer select-none list-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-pistachio/50 rounded-2xl">
+      <summary
+        class={`p-5 sm:p-6 flex items-center justify-between gap-4 cursor-pointer select-none list-none focus-visible:outline-none focus-visible:ring-2 rounded-2xl ${
+          isLight ? 'focus-visible:ring-pistachio-ink/40' : 'focus-visible:ring-pistachio/60'
+        }`}
+      >
         <span
-          class="text-base sm:text-lg font-display font-bold text-white group-open:text-pistachio transition-colors"
+          class={`text-base sm:text-lg font-display font-bold transition-colors ${
+            isLight
+              ? 'text-inkLight group-open:text-pistachio-ink'
+              : 'text-white group-open:text-pistachio'
+          }`}
           data-i18n={item.titleI18nKey}
         >
           {item.title}
         </span>
-        <div class="w-8 h-8 rounded-full bg-charcoal border border-slateBorder flex items-center justify-center shrink-0 group-open:bg-pistachio/15 group-open:border-pistachio/30 transition-colors">
+        <div
+          class={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-colors ${
+            isLight
+              ? 'bg-canvasLight border-borderLight group-open:bg-pistachio-tint group-open:border-borderLightStrong'
+              : 'bg-charcoal border-slateBorder group-open:bg-pistachio/15 group-open:border-pistachio/30'
+          }`}
+        >
           <svg
-            class="w-4 h-4 text-muted group-open:text-pistachio group-open:rotate-180 transform transition-transform duration-300 ease-out"
+            class={`w-4 h-4 group-open:rotate-180 transform transition-transform duration-300 ease-out motion-reduce:transition-none ${
+              isLight ? 'text-mutedLight group-open:text-pistachio-ink' : 'text-muted group-open:text-pistachio'
+            }`}
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -56,7 +78,11 @@ const { items = defaultItems, className = '' } = Astro.props;
           </svg>
         </div>
       </summary>
-      <div class="smooth-details-content px-5 sm:px-6 pb-5 sm:pb-6 pt-3 text-sm sm:text-base text-white/80 font-sans leading-relaxed border-t border-slateBorder/50">
+      <div
+        class={`smooth-details-content px-5 sm:px-6 pb-5 sm:pb-6 pt-3 text-sm sm:text-base font-sans leading-relaxed border-t ${
+          isLight ? 'text-mutedLight border-borderLight' : 'text-white/80 border-slateBorder/50'
+        }`}
+      >
         <p data-i18n={item.contentI18nKey}>{item.content}</p>
       </div>
     </details>
@@ -84,6 +110,10 @@ const { items = defaultItems, className = '' } = Astro.props;
 
     onClick(e: MouseEvent) {
       e.preventDefault();
+      if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+        this.el.open = !this.el.open;
+        return;
+      }
       this.el.style.overflow = 'hidden';
       if (this.isClosing || !this.el.open) {
         this.open();

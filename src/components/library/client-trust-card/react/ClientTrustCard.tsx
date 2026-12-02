@@ -23,7 +23,7 @@ export const ClientTrustCard: React.FC<ClientTrustCardProps> = ({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${clientName} - ${kicker}`}
-      className={`group block rounded-2xl bg-slateSurface/70 border border-slateBorder hover:border-pistachio/40 p-6 sm:p-8 shadow-sm transition-colors transition-shadow duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60 font-sans ${className}`}
+      className={`group block rounded-2xl bg-slateSurface/70 border border-slateBorder hover:border-pistachio/40 p-6 sm:p-8 shadow-sm transition-surface duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60 font-sans ${className}`}
     >
       <div className="flex items-center justify-between gap-3 pb-4 mb-6 border-b border-slateBorder">
         <span className="font-mono text-xs uppercase tracking-widest text-pistachio font-semibold">
@@ -31,7 +31,7 @@ export const ClientTrustCard: React.FC<ClientTrustCardProps> = ({
         </span>
         <span
           aria-hidden="true"
-          className="font-mono text-xs text-muted group-hover:text-pistachio transition-transform transition-colors duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          className="font-mono text-xs text-muted group-hover:text-pistachio transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
         >
           ↗
         </span>

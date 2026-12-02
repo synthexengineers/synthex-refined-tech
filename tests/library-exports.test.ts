@@ -26,7 +26,10 @@ describe('Synthex Refined Tech: Integridad del Registro y Módulos de Librería'
     expect(tokens.colors).toBeDefined();
     expect(tokens.colors.charcoal).toBe('#111111');
     expect(tokens.colors.pistachio).toBe('#E0F9B5');
-    expect(tokens.colors.electric).toBe('#CCF586');
+    expect(tokens.colors.pistachioHover).toBe('#D2F29D');
+    expect((tokens.colors as Record<string, unknown>).electric).toBeUndefined();
+    expect(tokens.colors.canvasLight).toBe('#F7F8F5');
+    expect(tokens.colors.surfaceLight).toBe('#FFFFFF');
     expect(tokens.colors.slateSurface).toBe('#1E1E1E');
     expect(tokens.colors.slateBorder).toBe('#2A2A2A');
     expect(tokens.colors.gold).toBe('#D4AF37');
@@ -54,8 +57,8 @@ describe('Synthex Refined Tech: Integridad del Registro y Módulos de Librería'
     expect(angularExports.PreloaderComponent).toBeDefined();
     expect(angularExports.FooterBounceComponent).toBeDefined();
     expect(angularExports.MagneticButtonComponent).toBeDefined();
-    expect(angularExports.DropdownSelectComponent).toBeDefined();
     expect(angularExports.ModalDialogComponent).toBeDefined();
+    expect((angularExports as Record<string, unknown>).DropdownSelectComponent).toBeUndefined();
     expect(angularExports.AnimatedDropdownComponent).toBeDefined();
     expect(angularExports.HelpTooltipComponent).toBeDefined();
     expect(angularExports.LanguageSelectorPillComponent).toBeDefined();
@@ -72,7 +75,7 @@ describe('Synthex Refined Tech: Integridad del Registro y Módulos de Librería'
 
   it('debe existir el barril de React con los componentes canónicos', async () => {
     const reactExports = await import('../src/components/library/react/index');
-    expect(Object.keys(reactExports).length).toBeGreaterThanOrEqual(33);
+    expect(Object.keys(reactExports).length).toBeGreaterThanOrEqual(32);
     expect(reactExports.ButtonPrimary).toBeDefined();
     expect(reactExports.ButtonSecondary).toBeDefined();
     expect(reactExports.ButtonOutline).toBeDefined();
@@ -90,8 +93,8 @@ describe('Synthex Refined Tech: Integridad del Registro y Módulos de Librería'
     expect(reactExports.Preloader).toBeDefined();
     expect(reactExports.FooterBounce).toBeDefined();
     expect(reactExports.MagneticButton).toBeDefined();
-    expect(reactExports.DropdownSelect).toBeDefined();
     expect(reactExports.ModalDialog).toBeDefined();
+    expect((reactExports as Record<string, unknown>).DropdownSelect).toBeUndefined();
     expect(reactExports.AnimatedDropdown).toBeDefined();
     expect(reactExports.HelpTooltip).toBeDefined();
     expect(reactExports.LanguageSelectorPill).toBeDefined();

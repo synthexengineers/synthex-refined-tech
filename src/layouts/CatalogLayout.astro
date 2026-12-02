@@ -4,7 +4,10 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'Librería oficial de componentes UI, tokens y animaciones de Synthex' } = Astro.props;
+const {
+  title,
+  description = 'Sistema de diseño Dual Editorial, tokens, componentes multi-framework y animaciones oficiales de Synthex',
+} = Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -12,17 +15,24 @@ const { title, description = 'Librería oficial de componentes UI, tokens y anim
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
     <title>{title} — Synthex Refined Tech</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
   </head>
   <body class="bg-charcoal text-white min-h-screen flex flex-col font-sans selection:bg-pistachio selection:text-charcoal antialiased">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-pistachio focus:text-charcoal focus:font-semibold focus:text-xs"
+    >
+      Saltar al contenido principal
+    </a>
     <slot />
   </body>
 </html>

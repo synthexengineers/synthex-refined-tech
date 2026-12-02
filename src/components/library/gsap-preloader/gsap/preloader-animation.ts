@@ -25,12 +25,28 @@ export function initSynthexPreloader(container: HTMLElement | string, options: P
     '#target-char-x',
   ];
 
+  const group = root.querySelector(options.groupSelector || '#preloader-morph-group') as HTMLElement | null;
+
+  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    targets.forEach((targetSelector, index) => {
+      const shape = root.querySelector(`#morph-shape-${index}`);
+      const targetD = root.querySelector(targetSelector)?.getAttribute('d');
+      if (shape && targetD) {
+        shape.setAttribute('d', targetD);
+      }
+    });
+    if (group) {
+      group.style.opacity = '1';
+    }
+    options.onComplete?.();
+    return null;
+  }
+
   const tl = gsap.timeline({
     onComplete: options.onComplete,
     overwrite: 'auto',
   });
 
-  const group = root.querySelector(options.groupSelector || '#preloader-morph-group');
   if (group) {
     tl.to(group, { opacity: 1, duration: 0.35, ease: 'power2.out' });
   }

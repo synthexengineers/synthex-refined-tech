@@ -84,7 +84,7 @@ describe('AnimatedDropdown Searchable (Fase 1)', () => {
     it('mantiene valores por defecto retrocompatibles para searchable y searchPlaceholder', () => {
       const { component, envInjector } = createComponent();
       expect(component.searchable()).toBe(false);
-      expect(component.searchPlaceholder()).toBe('Buscar...');
+      expect(component.searchPlaceholder()).toBe('Buscar…');
       expect(component.searchQuery()).toBe('');
       expect(component.isOpen()).toBe(false);
       envInjector.destroy();

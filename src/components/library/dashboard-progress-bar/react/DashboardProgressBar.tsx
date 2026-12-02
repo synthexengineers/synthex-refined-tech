@@ -70,7 +70,7 @@ export const DashboardProgressBar: React.FC<DashboardProgressBarProps> = ({
         aria-valuemax={max}
       >
         <div
-          className={`h-full rounded-full transition-all duration-300 ease-out ${toneClasses.barClass}`}
+          className={`h-full rounded-full transition-width duration-300 ease-out motion-reduce:transition-none ${toneClasses.barClass}`}
           style={{ width: `${barWidth}%` }}
         ></div>
       </div>

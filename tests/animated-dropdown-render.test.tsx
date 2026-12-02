@@ -51,7 +51,7 @@ describe('AnimatedDropdown React', () => {
 
     expect(html).toContain('<input');
     expect(html).toContain('type="search"');
-    expect(html).toContain('placeholder="Buscar..."');
+    expect(html).toContain('placeholder="Buscar…"');
     expect(html).toContain('max-h-64');
     expect(html).toContain('overflow-y-auto');
     expect(html).not.toContain('Sin resultados');

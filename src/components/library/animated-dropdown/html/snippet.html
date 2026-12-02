@@ -2,7 +2,7 @@
   <!-- Botón Trigger con Chevron animado -->
   <button
     type="button"
-    class="w-full flex items-center justify-between gap-3 bg-charcoal border border-slateBorder hover:border-slateBorder-focus px-4 py-2.5 rounded-xl text-sm text-white focus:outline-none focus:border-pistachio transition-all cursor-pointer shadow-inner group"
+    class="w-full flex items-center justify-between gap-3 bg-charcoal border border-slateBorder hover:border-slateBorder-focus px-4 py-2.5 rounded-xl text-sm text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60 focus-visible:border-pistachio transition-colors cursor-pointer shadow-inner group"
     aria-haspopup="listbox"
     aria-expanded="false"
   >
@@ -16,6 +16,7 @@
       stroke="currentColor"
       stroke-width="2"
       viewBox="0 0 24 24"
+      aria-hidden="true"
     >
       <path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" />
     </svg>
@@ -23,7 +24,7 @@
 
   <!-- Panel Desplegable Flotante con animación suave -->
   <div
-    class="absolute left-0 mt-2 w-full bg-slateSurface-card border border-slateBorder rounded-xl shadow-2xl py-1.5 z-40 overflow-hidden transition-all duration-200 ease-out origin-top opacity-0 scale-95 pointer-events-none js-dropdown-panel"
+    class="absolute left-0 mt-2 w-full bg-slateSurface-card border border-slateBorder rounded-xl shadow-2xl py-1.5 z-40 overflow-hidden transition-opacity duration-200 ease-out origin-top opacity-0 scale-95 pointer-events-none js-dropdown-panel motion-reduce:transition-none"
     role="listbox"
   >
     <div class="px-3.5 py-1.5 text-xs font-mono text-muted uppercase tracking-wider border-b border-slateBorder/50">
@@ -31,7 +32,7 @@
     </div>
     <button
       type="button"
-      class="w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-white flex items-center justify-between text-xs transition-colors cursor-pointer js-dropdown-item"
+      class="w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-white flex items-center justify-between text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60 js-dropdown-item"
       data-value="opt-1"
     >
       <span class="font-medium text-white">Opción Primaria A</span>
@@ -39,14 +40,14 @@
     </button>
     <button
       type="button"
-      class="w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-muted hover:text-white flex items-center justify-between text-xs transition-colors cursor-pointer js-dropdown-item"
+      class="w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-muted hover:text-white flex items-center justify-between text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60 js-dropdown-item"
       data-value="opt-2"
     >
       <span>Opción Secundaria B</span>
     </button>
     <button
       type="button"
-      class="w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-muted hover:text-white flex items-center justify-between text-xs transition-colors cursor-pointer js-dropdown-item"
+      class="w-full text-left px-3.5 py-2.5 hover:bg-slateBorder text-muted hover:text-white flex items-center justify-between text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60 js-dropdown-item"
       data-value="opt-3"
     >
       <span>Opción Extendida C</span>

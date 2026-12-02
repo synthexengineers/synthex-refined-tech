@@ -24,7 +24,7 @@ const {
 } = Astro.props;
 ---
 
-<div class={`w-full text-center ${className}`}>
+<div class={`w-full text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60 ${className}`}>
   <Tag class={headingClass}>
     {prefixText && (
       <span class="inline relative z-10" data-i18n={prefixI18nKey}>{prefixText}</span>
@@ -39,6 +39,7 @@ const {
         preserveAspectRatio="none"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
       >
         <path
           id={`${id}-path`}

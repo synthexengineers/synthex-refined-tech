@@ -10,7 +10,7 @@ import { Component, ChangeDetectionStrategy, output, input } from '@angular/core
       data-open-cmd
       (click)="onOpen.emit()"
       [attr.aria-label]="placeholder() + ' ' + shortcut()"
-      class="inline-flex items-center gap-2 h-8 px-2.5 sm:px-3 rounded-lg text-xs font-mono leading-none text-muted hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-colors cursor-pointer shadow-sm shrink-0 group active:scale-95 box-border"
+      class="inline-flex items-center gap-2 h-8 px-2.5 sm:px-3 rounded-lg text-xs font-mono leading-none text-muted hover:text-white bg-slateSurface hover:bg-slateBorder/80 border border-slateBorder hover:border-pistachio/50 transition-colors cursor-pointer shadow-sm shrink-0 group active:scale-95 box-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
     >
       <svg
         class="w-3.5 h-3.5 text-pistachio group-hover:scale-110 transition-transform"
@@ -32,7 +32,7 @@ import { Component, ChangeDetectionStrategy, output, input } from '@angular/core
   `,
 })
 export class CommandKTriggerComponent {
-  placeholder = input<string>('Buscar...');
+  placeholder = input<string>('Buscar…');
   shortcut = input<string>('⌘K');
   onOpen = output<void>();
 }

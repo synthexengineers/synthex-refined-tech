@@ -10,7 +10,8 @@ import { MorphSVGPlugin } from 'gsap/MorphSVGPlugin';
     <div #container class="p-6 bg-charcoal border border-slateBorder rounded-xl flex flex-col items-center justify-center gap-4 w-full">
       <svg
         viewBox="0 0 350 100"
-        class="w-full max-w-[360px] overflow-visible select-none"
+        class="w-full max-w-preloader-sm overflow-visible select-none"
+        aria-hidden="true"
       >
         <defs>
           <path id="st-target-bracket-left" d="M 40 29 L 18 50 L 40 71 L 44.5 66.5 L 27 50 L 44.5 33.5 Z" />
@@ -41,9 +42,9 @@ import { MorphSVGPlugin } from 'gsap/MorphSVGPlugin';
       <button
         type="button"
         (click)="restart()"
-        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slateSurface hover:bg-slateBorder text-white border border-slateBorder hover:border-pistachio/50 text-xs font-mono transition-all cursor-pointer shadow-sm active:scale-95"
+        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slateSurface hover:bg-slateBorder text-white border border-slateBorder hover:border-pistachio/50 text-xs font-mono transition-colors cursor-pointer shadow-sm active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pistachio/60"
       >
-        <svg class="w-3.5 h-3.5 text-pistachio" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <svg class="w-3.5 h-3.5 text-pistachio" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
         </svg>
         <span>Recargar animación</span>
@@ -92,6 +93,22 @@ export class PreloaderComponent {
   restart(): void {
     const el = this.containerRef()?.nativeElement;
     if (!el) return;
+
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      this.targets.forEach((targetSelector, i) => {
+        const shape = el.querySelector(`.st-shape-${i}`);
+        const targetD = el.querySelector(targetSelector)?.getAttribute('d');
+        if (shape && targetD) {
+          shape.setAttribute('d', targetD);
+        }
+      });
+      const group = el.querySelector('.st-morph-group') as HTMLElement | null;
+      if (group) {
+        group.style.opacity = '1';
+      }
+      this.onFinish.emit();
+      return;
+    }
 
     // Resetear a las formas geométricas iniciales
     this.initialPaths.forEach((path, i) => {
