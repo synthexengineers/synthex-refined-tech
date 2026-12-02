@@ -236,26 +236,38 @@ export function syncComponents() {
   console.log(`  - Registry actualizado en: ${registryFile}`);
 }
 
-// Ejecución directa o modo --watch
-const isWatchMode = process.argv.includes('--watch');
+// Ejecución directa o modo --watch (solo si se invoca como CLI principal)
+const isDirectRun =
+  Boolean(process.argv[1]) && path.resolve(process.argv[1]) === path.resolve(__filename);
 
-syncComponents();
+if (isDirectRun) {
+  const isWatchMode = process.argv.includes('--watch');
 
-if (isWatchMode) {
-  console.log('[SRT Sync] Vigilando cambios en src/components/library/ para sincronización en tiempo real...');
-  let debounceTimer = null;
+  syncComponents();
 
-  fs.watch(libraryDir, { recursive: true }, (eventType, filename) => {
-    if (!filename) return;
-    // Ignorar cambios en los barriles autogenerados
-    if (filename.includes('angular\\index.ts') || filename.includes('react\\index.ts') || filename.includes('astro\\index.ts') || filename.includes('angular/index.ts') || filename.includes('react/index.ts') || filename.includes('astro/index.ts')) {
-      return;
-    }
+  if (isWatchMode) {
+    console.log('[SRT Sync] Vigilando cambios en src/components/library/ para sincronización en tiempo real...');
+    let debounceTimer = null;
 
-    if (debounceTimer) clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(() => {
-      console.log(`[SRT Sync] Cambio detectado (${eventType}: ${filename}), resincronizando...`);
-      syncComponents();
-    }, 250);
-  });
+    fs.watch(libraryDir, { recursive: true }, (eventType, filename) => {
+      if (!filename) return;
+      // Ignorar cambios en los barriles autogenerados
+      if (
+        filename.includes('angular\\index.ts') ||
+        filename.includes('react\\index.ts') ||
+        filename.includes('astro\\index.ts') ||
+        filename.includes('angular/index.ts') ||
+        filename.includes('react/index.ts') ||
+        filename.includes('astro/index.ts')
+      ) {
+        return;
+      }
+
+      if (debounceTimer) clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        console.log(`[SRT Sync] Cambio detectado (${eventType}: ${filename}), resincronizando...`);
+        syncComponents();
+      }, 250);
+    });
+  }
 }
